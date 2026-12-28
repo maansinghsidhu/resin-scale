@@ -32,7 +32,8 @@
 -keep class com.google.firebase.firestore.** { *; }
 -keep class com.google.firebase.components.ComponentRegistrar { *; }
 -keep class * implements io.ktor.client.HttpClientEngineContainer { *; }
--keep class io.ktor.** { *; }
+-dontwarn java.lang.management.**
+-dontwarn org.slf4j.**
 
 # Jetpack Glance
 -keep class com.northfield.resinscale.widget.** { *; }
