@@ -7,6 +7,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.content.ContextCompat
+import com.northfield.resinscale.data.local.PreferencesRepository
 import com.northfield.resinscale.domain.model.TimerState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +20,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class PotLifeTimerController(context: Context) {
+class PotLifeTimerController(
+    context: Context,
+    private val prefsRepo: PreferencesRepository? = null,
+) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -46,6 +50,32 @@ class PotLifeTimerController(context: Context) {
 
         startForegroundNotificationService()
         launchTickLoop()
+        scope.launch {
+            prefsRepo?.saveActiveTimer(
+                batchName = _timerState.value.batchName,
+                totalSeconds = totalSec,
+                targetEpochMs = targetEpoch,
+            )
+        }
+    }
+
+    fun restoreFromSaved(batchName: String, totalSeconds: Int, targetEpochMs: Long) {
+        if (targetEpochMs <= 0L || totalSeconds <= 0) return
+        val remaining = ((targetEpochMs - System.currentTimeMillis()) / 1000L).toInt()
+        if (remaining <= 0) {
+            scope.launch { prefsRepo?.clearActiveTimer() }
+            return
+        }
+        _timerState.value = TimerState(
+            isRunning = true,
+            batchName = batchName.ifBlank { "Epoxy Pour" },
+            remainingSeconds = remaining,
+            totalSeconds = totalSeconds.coerceAtLeast(remaining),
+            targetEpochMs = targetEpochMs,
+            isGelWarning = remaining <= (totalSeconds * 0.2f).toInt().coerceAtLeast(60),
+            isCompleted = false,
+        )
+        launchTickLoop()
     }
 
     fun extendFiveMinutes() {
@@ -68,6 +98,13 @@ class PotLifeTimerController(context: Context) {
         if (tickJob?.isActive != true) {
             launchTickLoop()
         }
+        scope.launch {
+            prefsRepo?.saveActiveTimer(
+                batchName = current.batchName,
+                totalSeconds = newTotal,
+                targetEpochMs = newTarget,
+            )
+        }
     }
 
     fun markPoured() {
@@ -77,6 +114,7 @@ class PotLifeTimerController(context: Context) {
         runCatching {
             appContext.stopService(Intent(appContext, PotLifeTimerService::class.java))
         }
+        scope.launch { prefsRepo?.clearActiveTimer() }
     }
 
     private fun launchTickLoop() {

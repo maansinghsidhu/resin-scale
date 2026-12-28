@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Lifetime Shop Unlock</string>
     <string name="plan_lifetime_price">$49.99 once</string>
     <string name="billing_subscribe_cta">Continue with Plan</string>
+    <string name="billing_subscription_disclosure">Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period in Google Play Settings. Lifetime is a one-time purchase.</string>
     <string name="billing_restore">Restore Purchases</string>
     <string name="billing_pending_msg">Purchase pending Play confirmation…</string>
     <string name="billing_preview_switch">Preview Pro Tier (Offline/Test Mode)</string>

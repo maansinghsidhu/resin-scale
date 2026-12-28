@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -28,6 +29,9 @@ data class StudioPreferences(
     val lastSyncedEpochMs: Long = 0L,
     val widgetBatchSummary: String = "",
     val widgetGramsSummary: String = "",
+    val activeTimerBatchName: String = "",
+    val activeTimerTotalSeconds: Int = 0,
+    val activeTimerTargetEpochMs: Long = 0L,
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -40,6 +44,9 @@ class PreferencesRepository(private val context: Context) {
         val LAST_SYNCED = longPreferencesKey("last_synced_ms")
         val WIDGET_BATCH = stringPreferencesKey("widget_batch")
         val WIDGET_GRAMS = stringPreferencesKey("widget_grams")
+        val TIMER_BATCH = stringPreferencesKey("timer_batch")
+        val TIMER_TOTAL_SEC = intPreferencesKey("timer_total_sec")
+        val TIMER_TARGET_MS = longPreferencesKey("timer_target_ms")
     }
 
     val preferencesFlow: Flow<StudioPreferences> = context.studioDataStore.data.map { prefs ->
@@ -56,6 +63,9 @@ class PreferencesRepository(private val context: Context) {
             lastSyncedEpochMs = prefs[Keys.LAST_SYNCED] ?: 0L,
             widgetBatchSummary = prefs[Keys.WIDGET_BATCH] ?: "",
             widgetGramsSummary = prefs[Keys.WIDGET_GRAMS] ?: "",
+            activeTimerBatchName = prefs[Keys.TIMER_BATCH] ?: "",
+            activeTimerTotalSeconds = prefs[Keys.TIMER_TOTAL_SEC] ?: 0,
+            activeTimerTargetEpochMs = prefs[Keys.TIMER_TARGET_MS] ?: 0L,
         )
     }
 
@@ -98,6 +108,26 @@ class PreferencesRepository(private val context: Context) {
             context.studioDataStore.edit {
                 it[Keys.WIDGET_BATCH] = batchTitle
                 it[Keys.WIDGET_GRAMS] = gramsLine
+            }
+        }
+    }
+
+    suspend fun saveActiveTimer(batchName: String, totalSeconds: Int, targetEpochMs: Long) {
+        withContext(Dispatchers.IO) {
+            context.studioDataStore.edit {
+                it[Keys.TIMER_BATCH] = batchName
+                it[Keys.TIMER_TOTAL_SEC] = totalSeconds
+                it[Keys.TIMER_TARGET_MS] = targetEpochMs
+            }
+        }
+    }
+
+    suspend fun clearActiveTimer() {
+        withContext(Dispatchers.IO) {
+            context.studioDataStore.edit {
+                it.remove(Keys.TIMER_BATCH)
+                it.remove(Keys.TIMER_TOTAL_SEC)
+                it.remove(Keys.TIMER_TARGET_MS)
             }
         }
     }

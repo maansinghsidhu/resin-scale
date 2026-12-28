@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,12 +32,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.resinscale.BuildConfig
 import com.northfield.resinscale.R
 import com.northfield.resinscale.domain.model.ThemeMode
 import com.northfield.resinscale.ui.ResinWorkbenchUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StudioScreen(
     state: ResinWorkbenchUiState,
@@ -84,6 +88,7 @@ fun StudioScreen(
                         text = stringResource(R.string.studio_pro_card_title),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.weight(1f),
                     )
                     if (state.entitlement.isPro) {
                         Surface(
@@ -117,7 +122,11 @@ fun StudioScreen(
                             .weight(1f)
                             .testTag("open_paywall_button"),
                     ) {
-                        Text(stringResource(R.string.action_upgrade_pro))
+                        Text(
+                            text = stringResource(R.string.action_upgrade_pro),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                     OutlinedButton(
                         onClick = onRestorePurchases,
@@ -125,32 +134,38 @@ fun StudioScreen(
                             .weight(1f)
                             .testTag("restore_purchases_button"),
                     ) {
-                        Text(stringResource(R.string.billing_restore))
+                        Text(
+                            text = stringResource(R.string.billing_restore),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.billing_preview_switch),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        )
-                        Text(
-                            text = stringResource(R.string.billing_preview_caption),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                if (BuildConfig.DEBUG) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.billing_preview_switch),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                            Text(
+                                text = stringResource(R.string.billing_preview_caption),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            )
+                        }
+                        Switch(
+                            checked = state.entitlement.previewProActive,
+                            onCheckedChange = onTogglePreviewPro,
+                            modifier = Modifier.testTag("preview_pro_switch"),
                         )
                     }
-                    Switch(
-                        checked = state.entitlement.previewProActive,
-                        onCheckedChange = onTogglePreviewPro,
-                        modifier = Modifier.testTag("preview_pro_switch"),
-                    )
                 }
             }
         }
@@ -209,7 +224,9 @@ fun StudioScreen(
                         }
                         OutlinedButton(
                             onClick = onSignOut,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("google_signout_button"),
                         ) {
                             Text(stringResource(R.string.sync_sign_out))
                         }
@@ -246,7 +263,10 @@ fun StudioScreen(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     listOf(
                         ThemeMode.SYSTEM to R.string.prefs_theme_system,
                         ThemeMode.LIGHT to R.string.prefs_theme_light,
@@ -269,6 +289,7 @@ fun StudioScreen(
                     Text(
                         text = stringResource(R.string.prefs_dynamic_color),
                         style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f),
                     )
                     Switch(
                         checked = state.preferences.dynamicColorEnabled,
@@ -284,7 +305,9 @@ fun StudioScreen(
                         )
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("privacy_policy_button"),
                 ) {
                     Text(stringResource(R.string.prefs_privacy_policy))
                 }

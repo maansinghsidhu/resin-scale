@@ -1,7 +1,7 @@
 # ResinScale ProGuard / R8 Full-Mode Rules
 
-# Keep kotlinx.serialization serializers & @Serializable models
--keepattributes *Annotation*,InnerClasses
+# Keep kotlinx.serialization serializers & @Serializable models & enums
+-keepattributes *Annotation*,InnerClasses,EnclosingMethod,Signature,Exceptions,SourceFile,LineNumberTable
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** {
     *** Companion;
@@ -16,6 +16,7 @@
 -keepclasseswithmembers class com.northfield.resinscale.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+-keepclassmembers enum com.northfield.resinscale.domain.model.** { *; }
 
 # Room entities and database
 -keep class * extends androidx.room.RoomDatabase
@@ -25,11 +26,13 @@
 # Google Play Billing Library v8
 -keep class com.android.billingclient.api.** { *; }
 
-# Firebase AI Logic, Auth & Firestore
+# Firebase AI Logic, Ktor, Auth & Firestore
 -keep class com.google.firebase.ai.** { *; }
 -keep class com.google.firebase.auth.** { *; }
 -keep class com.google.firebase.firestore.** { *; }
--keepattributes Signature,Exceptions
+-keep class com.google.firebase.components.ComponentRegistrar { *; }
+-keep class * implements io.ktor.client.HttpClientEngineContainer { *; }
+-keep class io.ktor.** { *; }
 
 # Jetpack Glance
 -keep class com.northfield.resinscale.widget.** { *; }

@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Buka Kunci Bengkel Seumur Hidup</string>
     <string name="plan_lifetime_price">$49.99 sekali</string>
     <string name="billing_subscribe_cta">Lanjutkan dengan Paket</string>
+    <string name="billing_subscription_disclosure">Langganan diperpanjang secara otomatis kecuali dibatalkan setidaknya 24 jam sebelum akhir periode saat ini di Setelan Google Play. Seumur hidup adalah pembelian satu kali.</string>
     <string name="billing_restore">Pulihkan Pembelian</string>
     <string name="billing_pending_msg">Pembelian tertunda konfirmasi Play…</string>
     <string name="billing_preview_switch">Pratinjau Tingkat Pro (Mode Offline/Uji)</string>

@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Sblocco Studio a Vita</string>
     <string name="plan_lifetime_price">$49.99 una tantum</string>
     <string name="billing_subscribe_cta">Continua con il Piano</string>
+    <string name="billing_subscription_disclosure">Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo corrente nelle impostazioni di Google Play. La versione a vita è un acquisto una tantum.</string>
     <string name="billing_restore">Ripristina Acquisti</string>
     <string name="billing_pending_msg">Acquisto in attesa di conferma Play…</string>
     <string name="billing_preview_switch">Anteprima Livello Pro (Modalità Offline/Test)</string>

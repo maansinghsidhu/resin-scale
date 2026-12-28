@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Déblocage Atelier à Vie</string>
     <string name="plan_lifetime_price">49,99 $ unique</string>
     <string name="billing_subscribe_cta">Continuer avec le Plan</string>
+    <string name="billing_subscription_disclosure">Les abonnements se renouvellent automatiquement sauf en cas d\'annulation au moins 24 heures avant la fin de la période en cours dans les paramètres Google Play. L\'achat à vie est un achat unique.</string>
     <string name="billing_restore">Restaurer les Achats</string>
     <string name="billing_pending_msg">Achat en attente de confirmation Play…</string>
     <string name="billing_preview_switch">Aperçu Niveau Pro (Mode Test)</string>

@@ -1,0 +1,42 @@
+appId: com.northfield.resinscale
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "pour_depth_canvas"
+- tapOn:
+    id: "resin_chip_sys_tabletop_1_1"
+- assertVisible:
+    id: "exotherm_badge"
+- scrollUntilVisible:
+    element:
+      id: "auto_split_layers_button"
+    direction: DOWN
+- tapOn:
+    id: "auto_split_layers_button"
+- tapOn:
+    id: "nav_catalyst"
+- assertVisible:
+    id: "scale_part_a_target"
+- assertVisible:
+    id: "scale_total_target"
+- scrollUntilVisible:
+    element:
+      id: "start_timer_button"
+    direction: DOWN
+- tapOn:
+    id: "start_timer_button"
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible:
+      id: "pot_life_countdown_text"
+    timeout: 5000
+- tapOn:
+    id: "timer_extend_button"
+- takeScreenshot: "maestro-artifacts/02-catalyst-ratio-exotherm"
+- tapOn:
+    id: "timer_poured_button"

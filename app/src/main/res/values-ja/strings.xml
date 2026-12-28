@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">生涯工房アンロック</string>
     <string name="plan_lifetime_price">$49.99 一括</string>
     <string name="billing_subscribe_cta">プランで続行</string>
+    <string name="billing_subscription_disclosure">Google Play の設定で現在の期間が終了する少なくとも 24 時間前までに解約されない限り、サブスクリプションは自動的に更新されます。ライフタイムは一度限りの購入です。</string>
     <string name="billing_restore">購入を復元</string>
     <string name="billing_pending_msg">Playストアの確認を待っています…</string>
     <string name="billing_preview_switch">Proプランをプレビュー (オフライン/テストモード)</string>

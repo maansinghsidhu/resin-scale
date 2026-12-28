@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -20,7 +22,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -30,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.resinscale.BuildConfig
 import com.northfield.resinscale.R
 import com.northfield.resinscale.domain.model.EntitlementState
 import com.northfield.resinscale.domain.model.ProPlanTier
@@ -44,12 +47,13 @@ fun PaywallBottomSheet(
     onRestorePurchases: () -> Unit,
     onEnablePreviewPro: () -> Unit,
 ) {
-    var selectedPlan by remember { mutableStateOf(ProPlanTier.YEARLY) }
+    var selectedPlan by rememberSaveable { mutableStateOf(ProPlanTier.YEARLY) }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .semantics { testTagsAsResourceId = true }
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -92,6 +96,12 @@ fun PaywallBottomSheet(
                 modifier = Modifier.testTag("plan_lifetime_card"),
             )
 
+            Text(
+                text = stringResource(R.string.billing_subscription_disclosure),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
             Button(
                 onClick = { onSelectPlan(selectedPlan) },
                 modifier = Modifier
@@ -111,14 +121,16 @@ fun PaywallBottomSheet(
                 ) {
                     Text(stringResource(R.string.billing_restore))
                 }
-                OutlinedButton(
-                    onClick = {
-                        onEnablePreviewPro()
-                        onDismiss()
-                    },
-                    modifier = Modifier.testTag("paywall_preview_pro_button"),
-                ) {
-                    Text(stringResource(R.string.billing_preview_switch))
+                if (BuildConfig.DEBUG) {
+                    OutlinedButton(
+                        onClick = {
+                            onEnablePreviewPro()
+                            onDismiss()
+                        },
+                        modifier = Modifier.testTag("paywall_preview_pro_button"),
+                    ) {
+                        Text(stringResource(R.string.billing_preview_switch))
+                    }
                 }
             }
 

@@ -7,7 +7,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FolderSpecial
@@ -32,6 +34,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.resinscale.ui.ResinWorkbenchUiState
 import com.northfield.resinscale.ui.ResinWorkbenchViewModel
@@ -49,7 +52,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        handleShortcutIntent(intent)
+        if (savedInstanceState == null) {
+            handleShortcutIntent(intent)
+        }
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             ResinScaleTheme(
@@ -71,6 +76,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         handleShortcutIntent(intent)
     }
 
@@ -107,6 +113,7 @@ fun ResinScaleRoot(
         modifier = Modifier
             .fillMaxSize()
             .semantics { testTagsAsResourceId = true },
+        contentWindowInsets = WindowInsets.navigationBars,
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
             NavigationBar {
@@ -121,7 +128,13 @@ fun ResinScaleRoot(
                         selected = state.activeStation == station,
                         onClick = { viewModel.selectStation(station) },
                         icon = { Icon(imageVector = icon, contentDescription = null) },
-                        label = { Text(text = stringResource(labelRes)) },
+                        label = {
+                            Text(
+                                text = stringResource(labelRes),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
                         modifier = Modifier.testTag("nav_${station.name.lowercase()}"),
                     )
                 }
@@ -141,7 +154,8 @@ fun ResinScaleRoot(
                 onAutoSplitLayers = viewModel::autoSplitLayers,
                 onSavePour = viewModel::saveCurrentPourToVault,
                 onOpenCatalyst = { viewModel.selectStation(WorkbenchStation.CATALYST) },
-                onAnalyzeSlabPhoto = viewModel::analyzeSlabPhoto,
+                onAnalyzeSlabPhoto = { viewModel.analyzeSlabPhoto(null) },
+                onAnalyzeSlabPhotoUri = viewModel::analyzeSlabPhotoUri,
                 onApplySlabEstimate = viewModel::applySlabEstimateToWorkbench,
                 onRequirePro = viewModel::openPaywall,
                 modifier = contentModifier,
@@ -167,8 +181,8 @@ fun ResinScaleRoot(
                 onSelectSystem = viewModel::selectResinSystem,
                 onLoadMold = viewModel::applyMoldPreset,
                 onSaveCurrentMold = viewModel::saveCurrentAsMoldPreset,
-                onExportJsonBackup = viewModel::exportVaultBackupJson,
-                onImportJsonBackup = viewModel::importVaultBackupJson,
+                onExportJsonBackupUri = viewModel::exportVaultBackupToUri,
+                onImportJsonBackupUri = viewModel::importVaultBackupFromUri,
                 onGoToPourLab = { viewModel.selectStation(WorkbenchStation.POUR_LAB) },
                 onRequirePro = viewModel::openPaywall,
                 modifier = contentModifier,

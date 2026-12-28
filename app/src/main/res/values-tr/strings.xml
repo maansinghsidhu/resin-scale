@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Ömür Boyu Atölye Kilidi</string>
     <string name="plan_lifetime_price">$49.99 tek seferlik</string>
     <string name="billing_subscribe_cta">Plan ile Devam Et</string>
+    <string name="billing_subscription_disclosure">Abonelikler, Google Play Ayarları\'nda mevcut dönemin bitişinden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Ömür boyu sürüm tek seferlik bir satın almadır.</string>
     <string name="billing_restore">Satın Alımları Geri Yükle</string>
     <string name="billing_pending_msg">Satın alma Play onayı bekleniyor…</string>
     <string name="billing_preview_switch">Pro Seviyesini Önizle (Çevrimdışı/Test Modu)</string>

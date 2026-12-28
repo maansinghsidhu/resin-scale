@@ -1,0 +1,37 @@
+appId: com.northfield.resinscale
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "pour_depth_canvas"
+- scrollUntilVisible:
+    element:
+      id: "total_volume_readout"
+    direction: DOWN
+- assertVisible:
+    id: "part_a_readout"
+- assertVisible:
+    id: "part_b_readout"
+- scrollUntilVisible:
+    element:
+      id: "geom_rectangular_slab"
+    direction: DOWN
+- tapOn:
+    id: "geom_rectangular_slab"
+- tapOn:
+    id: "geom_river_channel"
+- scrollUntilVisible:
+    element:
+      id: "unit_toggle_button"
+    direction: UP
+- tapOn:
+    id: "unit_toggle_button"
+- tapOn:
+    id: "unit_toggle_button"
+- scrollUntilVisible:
+    element:
+      id: "save_pour_button"
+    direction: DOWN
+- tapOn:
+    id: "save_pour_button"
+- takeScreenshot: "maestro-artifacts/01-river-table-void-calc"

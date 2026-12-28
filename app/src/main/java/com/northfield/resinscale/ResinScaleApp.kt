@@ -41,12 +41,19 @@ class ResinScaleApp : Application() {
         billingManager = PlayBillingManager(this)
         slabAnalyzerRepository = SlabVoidAnalyzerRepository(this)
         cloudSyncRepository = CloudSyncRepository(this, database, preferencesRepository)
-        timerController = PotLifeTimerController(this)
+        timerController = PotLifeTimerController(this, preferencesRepository)
 
         appScope.launch {
             database.ensureSeedData()
             val prefs = preferencesRepository.getSnapshot()
-            billingManager.setPreviewPro(prefs.previewProEnabled)
+            if (BuildConfig.DEBUG) {
+                billingManager.setPreviewPro(prefs.previewProEnabled)
+            }
+            timerController.restoreFromSaved(
+                batchName = prefs.activeTimerBatchName,
+                totalSeconds = prefs.activeTimerTotalSeconds,
+                targetEpochMs = prefs.activeTimerTargetEpochMs,
+            )
             cloudSyncRepository.refreshState()
         }
     }

@@ -1,0 +1,59 @@
+appId: com.northfield.resinscale
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_studio"
+- scrollUntilVisible:
+    element:
+      id: "preview_pro_switch"
+    direction: DOWN
+- tapOn:
+    id: "preview_pro_switch"
+- scrollUntilVisible:
+    element:
+      id: "pro_active_badge"
+    direction: UP
+- assertVisible:
+    id: "pro_active_badge"
+- tapOn:
+    id: "nav_pour_lab"
+- scrollUntilVisible:
+    element:
+      id: "ai_sample_analyze_button"
+    direction: DOWN
+- tapOn:
+    id: "ai_sample_analyze_button"
+- extendedWaitUntil:
+    visible:
+      id: "ai_apply_estimate_button"
+    timeout: 8000
+- tapOn:
+    id: "ai_apply_estimate_button"
+- tapOn:
+    id: "nav_vault"
+- tapOn:
+    id: "vault_tab_molds"
+- tapOn:
+    id: "vault_add_mold_button"
+- extendedWaitUntil:
+    visible:
+      id: "save_new_mold_confirm"
+    timeout: 5000
+- tapOn:
+    id: "save_new_mold_confirm"
+- tapOn:
+    id: "nav_catalyst"
+- scrollUntilVisible:
+    element:
+      id: "export_pdf_button"
+    direction: DOWN
+- takeScreenshot: "maestro-artifacts/03-pro-pour-schedule-pdf"
+- tapOn:
+    id: "export_pdf_button"
+- runFlow:
+    when:
+      notVisible:
+        id: "export_pdf_button"
+    commands:
+      - back
