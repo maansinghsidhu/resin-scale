@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Estúdio de Moldagem em Resina Âmbar Translúcida</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Lab de Vazamento</string>
+    <string name="nav_catalyst">Catalisador</string>
+    <string name="nav_vault">Cofre</string>
+    <string name="nav_studio">Estúdio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperial (in / fl oz)</string>
+    <string name="unit_metric">Métrico (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Sistema de Resina</string>
+    <string name="resin_tabletop_1_1">Superfície 1:1</string>
+    <string name="resin_deep_pour_2_1">Vazamento Profundo 2:1</string>
+    <string name="resin_casting_3_1">Moldagem 3:1</string>
+    <string name="resin_high_build_100_45">Alto Espessamento 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Geometria do Molde</string>
+    <string name="geom_river_channel">Canal de Rio</string>
+    <string name="geom_rectangular_slab">Laje Retangular</string>
+    <string name="geom_cylinder">Cilindro</string>
+    <string name="geom_sphere">Esfera</string>
+    <string name="geom_custom_polygon">Polígono Personalizado</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Título do Projeto</string>
+    <string name="batch_title_default">Vazamento de Mesa de Rio em Nogueira</string>
+    <string name="dim_length">Comprimento</string>
+    <string name="dim_width">Largura</string>
+    <string name="dim_width_start">Largura Inicial do Canal</string>
+    <string name="dim_width_end">Largura Final do Canal</string>
+    <string name="dim_depth">Profundidade do Vazamento</string>
+    <string name="dim_diameter">Diâmetro</string>
+    <string name="dim_polygon_area">Área da Pegada do Molde</string>
+    <string name="dim_wood_displacement" formatted="false">% de Deslocamento de Madeira</string>
+    <string name="dim_waste_margin" formatted="false">% de Margem de Desperdício</string>
+    <string name="dim_shop_temp">Temp da Oficina</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Seção Transversal de Vazamento em Camadas</string>
+    <string name="canvas_subtitle">Arraste a profundidade ou divida camadas para evitar fuga térmica</string>
+    <string name="canvas_max_ceiling">Profundidade Máx Segura: %1$s</string>
+    <string name="canvas_layer_label">C%1$d · %2$s</string>
+    <string name="auto_split_layers">Auto-Dividir Camadas</string>
+    <string name="layer_count_label">Camadas de Vazamento: %1$d</string>
+    <string name="exotherm_safe">Zona de Cura Segura</string>
+    <string name="exotherm_caution">Aproximando-se da Profundidade Máx</string>
+    <string name="exotherm_danger">Risco de Exotermia — Dividir Vazamento</string>
+    <string name="exotherm_warning_detail">Passada única de %1$s excede o limite de %2$s (%3$s). Divida em %4$d vazamentos.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Epóxi Total (com desperdício)</string>
+    <string name="output_part_a">Resina Parte A</string>
+    <string name="output_part_b">Endurecedor Parte B</string>
+    <string name="output_mix_ratio">Proporção %1$s</string>
+    <string name="output_per_layer">Por Camada (%1$d vazamentos)</string>
+    <string name="output_est_cogs">Custo de Material do Lote</string>
+    <string name="save_to_vault">Salvar Vazamento</string>
+    <string name="open_catalyst_lab">Abrir Lab de Catalisador</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Analisador de Lajes Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analise foto de laje rústica + régua de escala para % de vazios, camadas e orçamento</string>
+    <string name="ai_pick_photo">Selecionar Foto da Laje</string>
+    <string name="ai_run_sample">Analisar Laje de Rio de Exemplo</string>
+    <string name="ai_analyzing">Estimando geometria de vazios com Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Aplicar Estimativa ao Workbench</string>
+    <string name="ai_preview_badge">Modo de Pré-visualização Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Ao Vivo</string>
+    <string name="ai_result_summary">Vazio: %1$.1f%% · %2$d camadas · %3$s</string>
+    <string name="ai_error_fallback">Modelo em nuvem indisponível; gerada estimativa determinística.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Mistura Estequiométrica e Alvos de Balança</string>
+    <string name="scale_tare_title">Sequência de Tara da Balança Digital</string>
+    <string name="scale_step_zero">1. Tarar balde de mistura na balança em gramas</string>
+    <string name="scale_step_part_a">2. Despejar Resina Parte A até %1$.0f g</string>
+    <string name="scale_step_part_b">3. Adicionar Endurecedor Parte B até %1$.0f g total</string>
+    <string name="pigment_section_title">Custos de Pigmento, Mica e COGS</string>
+    <string name="pigment_mica_label">Dose de Pó de Mica</string>
+    <string name="pigment_alcohol_label">Gotas de Tinta a Álcool</string>
+    <string name="cost_resin_per_kg">Kit de Resina ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigmento / Prep de Molde ($)</string>
+    <string name="cost_total_batch">COGS Total do Lote</string>
+    <string name="cost_per_layer">Custo / Camada</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Contagem Regressiva de Pot-Life e Gel</string>
+    <string name="timer_effective_pot_life">Pot-Life Ajustado por Temp: %1$d min</string>
+    <string name="timer_start">Iniciar Timer de Pot-Life</string>
+    <string name="timer_extend_5m">+5m Estender</string>
+    <string name="timer_mark_poured">Marcar como Despejado</string>
+    <string name="timer_running">Contagem Regressiva de Mistura Ativa</string>
+    <string name="timer_gel_warning">Estágio de gel chegando — despeje agora!</string>
+    <string name="timer_complete">Pot-life esgotado — pare de despejar</string>
+    <string name="notif_channel_name">Timer de Mistura de Resina</string>
+    <string name="notif_channel_desc">Contagem regressiva de pot-life com ações de extensão e despejo</string>
+    <string name="notif_title">Pot-Life ResinScale Ativo</string>
+    <string name="notif_body">%1$s · %2$d min restantes antes do gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Despejado</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Tickets de Mistura e Entregáveis para Clientes</string>
+    <string name="export_mix_ticket">Compartilhar Ticket de Mistura</string>
+    <string name="export_csv">Exportar Relatório CSV</string>
+    <string name="export_pdf_pro">Exportar Orçamento em PDF com Marca (Pro)</string>
+    <string name="export_success_msg">Preparado %1$s para compartilhamento</string>
+    <string name="export_error_msg">Não foi possível exportar arquivo: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Pesquisar vazamentos, moldes ou sistemas…</string>
+    <string name="vault_tab_pours">Vazamentos Salvos</string>
+    <string name="vault_tab_systems">Sistemas de Resina</string>
+    <string name="vault_tab_molds">Cofre de Moldes</string>
+    <string name="vault_empty_title">Nenhum Vazamento Salvo Ainda</string>
+    <string name="vault_empty_body">Salve um vazamento do Lab para criar seu histórico de receitas e desperdício.</string>
+    <string name="vault_empty_cta">Ir para o Lab de Vazamento</string>
+    <string name="vault_load_pour">Carregar</string>
+    <string name="vault_delete_pour">Excluir</string>
+    <string name="vault_confirm_delete_title">Excluir Vazamento Salvo?</string>
+    <string name="vault_confirm_delete_body">Remover \"%1$s\" permanentemente do cofre local?</string>
+    <string name="vault_add_mold">Adicionar Molde Personalizado</string>
+    <string name="vault_waste_analytics_title">Análise de Desperdício Pro</string>
+    <string name="vault_waste_analytics_summary">Desperdício méd: %1$.1f%% · Total vazado: %2$.1f L · Econ. est: $%3$.2f</string>
+    <string name="vault_backup_export">Exportar Backup JSON</string>
+    <string name="vault_backup_import">Importar Backup JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Desbloqueie estimador de lajes Gemini 2.5, orçamentos PDF, cofre de moldes e sincronização.</string>
+    <string name="studio_pro_active">Pro Desbloqueado</string>
+    <string name="plan_monthly_title">Estúdio Mensal</string>
+    <string name="plan_monthly_price">$3.99 / mês</string>
+    <string name="plan_yearly_title">Anual Melhor Valor</string>
+    <string name="plan_yearly_price">$24.99 / ano</string>
+    <string name="plan_yearly_badge" formatted="false">MELHOR VALOR · ECONOMIZE 48%</string>
+    <string name="plan_lifetime_title">Desbloqueio Vitalício da Oficina</string>
+    <string name="plan_lifetime_price">$49.99 único</string>
+    <string name="billing_subscribe_cta">Continuar com o Plano</string>
+    <string name="billing_restore">Restaurar Compras</string>
+    <string name="billing_pending_msg">Compra pendente de confirmação da Play…</string>
+    <string name="billing_preview_switch">Pré-visualizar Nível Pro (Modo Teste)</string>
+    <string name="billing_preview_caption">Alterna a habilitação local entre Free e Pro para testes sem cobranças da Play Store.</string>
+
+    <string name="sync_section_title">Sincronização em Nuvem (Opcional)</string>
+    <string name="sync_signed_out_desc" formatted="false">Funciona 100% offline. Entre com o Google apenas se desejar backup no Firestore.</string>
+    <string name="sync_sign_in_google">Entrar com o Google</string>
+    <string name="sync_now">Sincronizar Agora</string>
+    <string name="sync_sign_out">Sair</string>
+    <string name="sync_last_time">Última sincronização: %1$s</string>
+    <string name="sync_status_offline">Offline / Pré-visualização Local Ativa</string>
+
+    <string name="prefs_section_title">Aparência da Oficina e Padrões</string>
+    <string name="prefs_theme_label">Tema</string>
+    <string name="prefs_theme_system">Sistema</string>
+    <string name="prefs_theme_light">Claro</string>
+    <string name="prefs_theme_dark">Escuro</string>
+    <string name="prefs_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="prefs_privacy_policy">Política de Privacidade</string>
+    <string name="prefs_version">Versão %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_upgrade_pro">Atualizar para Pro</string>
+    <string name="pro_locked_message">Este recurso requer ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Mistura Rápida ResinScale</string>
+    <string name="widget_description">Mostra proporção de epóxi, alvos de gramas Parte A/B e contagem regressiva.</string>
+    <string name="widget_empty">Abra o ResinScale para misturar um vazamento</string>
+    <string name="shortcut_river_short">Vazamento de Rio</string>
+    <string name="shortcut_river_long">Abrir Workbench de Canal de Rio</string>
+    <string name="shortcut_timer_short">Timer de Mistura</string>
+    <string name="shortcut_timer_long">Abrir Timer de Contagem Regressiva</string>
+</resources>

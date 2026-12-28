@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_timer"
+        android:shortcutId="new_river_pour"
+        android:shortcutLongLabel="@string/shortcut_river_long"
+        android:shortcutShortLabel="@string/shortcut_river_short">
+        <intent
+            android:action="com.northfield.resinscale.ACTION_RIVER_POUR"
+            android:targetClass="com.northfield.resinscale.MainActivity"
+            android:targetPackage="com.northfield.resinscale" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_notification_timer"
+        android:shortcutId="start_pot_timer"
+        android:shortcutLongLabel="@string/shortcut_timer_long"
+        android:shortcutShortLabel="@string/shortcut_timer_short">
+        <intent
+            android:action="com.northfield.resinscale.ACTION_CATALYST_TIMER"
+            android:targetClass="com.northfield.resinscale.MainActivity"
+            android:targetPackage="com.northfield.resinscale" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,1 @@
+Initial 1.0.0 release of ResinScale: interactive layered pour-depth exotherm canvas, multi-geometry epoxy & stoichiometric Part A/B gram calculator, foreground pot-life countdown notification, CSV/PDF exports, and optional Gemini 2.5 Flash slab void estimator.

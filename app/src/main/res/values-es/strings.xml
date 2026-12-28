@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Estudio de Colados de Resina Ámbar Translúcida</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Lab de Colados</string>
+    <string name="nav_catalyst">Catalizador</string>
+    <string name="nav_vault">Bóveda</string>
+    <string name="nav_studio">Estudio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperial (in / fl oz)</string>
+    <string name="unit_metric">Métrico (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Sistema de Resina</string>
+    <string name="resin_tabletop_1_1">Superficies 1:1</string>
+    <string name="resin_deep_pour_2_1">Colado Profundo 2:1</string>
+    <string name="resin_casting_3_1">Moldeo 3:1</string>
+    <string name="resin_high_build_100_45">Alto Espesor 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Geometría del Molde</string>
+    <string name="geom_river_channel">Canal de Río</string>
+    <string name="geom_rectangular_slab">Losa Rectangular</string>
+    <string name="geom_cylinder">Cilindro</string>
+    <string name="geom_sphere">Esfera</string>
+    <string name="geom_custom_polygon">Polígono Personalizado</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Título del Proyecto</string>
+    <string name="batch_title_default">Colado de Mesa de Río de Nogal</string>
+    <string name="dim_length">Largo</string>
+    <string name="dim_width">Ancho</string>
+    <string name="dim_width_start">Ancho Inicial del Canal</string>
+    <string name="dim_width_end">Ancho Final del Canal</string>
+    <string name="dim_depth">Profundidad de Colado</string>
+    <string name="dim_diameter">Diámetro</string>
+    <string name="dim_polygon_area">Área de Huella del Molde</string>
+    <string name="dim_wood_displacement" formatted="false">% de Desplazamiento de Madera</string>
+    <string name="dim_waste_margin" formatted="false">% de Margen de Desperdicio</string>
+    <string name="dim_shop_temp">Temp del Taller</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Sección Transversal de Colado por Capas</string>
+    <string name="canvas_subtitle">Arrastra la profundidad o divide capas para evitar el descontrol térmico</string>
+    <string name="canvas_max_ceiling">Profundidad Segura Máx: %1$s</string>
+    <string name="canvas_layer_label">C%1$d · %2$s</string>
+    <string name="auto_split_layers">Auto-Dividir Capas</string>
+    <string name="layer_count_label">Capas de Colado: %1$d</string>
+    <string name="exotherm_safe">Zona de Curado Seguro</string>
+    <string name="exotherm_caution">Acercándose a la Profundidad Máx</string>
+    <string name="exotherm_danger">Riesgo de Exotermia — Dividir Colado</string>
+    <string name="exotherm_warning_detail">Pasada única de %1$s supera el límite de %2$s (%3$s). Dividir en %4$d colados.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Epoxi Total (con desperdicio)</string>
+    <string name="output_part_a">Resina Parte A</string>
+    <string name="output_part_b">Endurecedor Parte B</string>
+    <string name="output_mix_ratio">Relación %1$s</string>
+    <string name="output_per_layer">Por Capa (%1$d colados)</string>
+    <string name="output_est_cogs">Costo de Material del Lote</string>
+    <string name="save_to_vault">Guardar Colado</string>
+    <string name="open_catalyst_lab">Abrir Lab de Catalizador</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Analizador de Placas Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analiza foto de losa con borde vivo + escala de regla para % de huecos, capas y presupuesto</string>
+    <string name="ai_pick_photo">Seleccionar Foto de Losa</string>
+    <string name="ai_run_sample">Analizar Losa de Río de Ejemplo</string>
+    <string name="ai_analyzing">Estimando geometría de huecos con Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Aplicar Estimación al Banco de Trabajo</string>
+    <string name="ai_preview_badge">Modo de Vista Previa Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash En Vivo</string>
+    <string name="ai_result_summary">Hueco: %1$.1f%% · %2$d capas · %3$s</string>
+    <string name="ai_error_fallback">Modelo en la nube no disponible; se generó estimación determinista.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Mezcla Estequiométrica y Objetivos de Báscula</string>
+    <string name="scale_tare_title">Secuencia de Tara de Báscula Digital</string>
+    <string name="scale_step_zero">1. Tarar recipiente de mezcla en báscula de gramos</string>
+    <string name="scale_step_part_a">2. Verter Resina Parte A hasta %1$.0f g</string>
+    <string name="scale_step_part_b">3. Agregar Endurecedor Parte B hasta %1$.0f g total</string>
+    <string name="pigment_section_title">Costos de Pigmento, Mica y COGS</string>
+    <string name="pigment_mica_label">Dosis de Polvo de Mica</string>
+    <string name="pigment_alcohol_label">Gotas de Tinta de Alcohol</string>
+    <string name="cost_resin_per_kg">Kit de Resina ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigmento / Prep de Molde ($)</string>
+    <string name="cost_total_batch">COGS Total del Lote</string>
+    <string name="cost_per_layer">Costo / Capa</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Cuenta Regresiva de Vida Útil y Gelificación</string>
+    <string name="timer_effective_pot_life">Vida Útil Ajustada por Temp: %1$d min</string>
+    <string name="timer_start">Iniciar Temporizador de Vida Útil</string>
+    <string name="timer_extend_5m">+5m Extender</string>
+    <string name="timer_mark_poured">Marcar como Colado</string>
+    <string name="timer_running">Cuenta Regresiva de Mezcla Activa</string>
+    <string name="timer_gel_warning">Etapa de gel acercándose — ¡verter ahora!</string>
+    <string name="timer_complete">Vida útil transcurrida — detener vertido</string>
+    <string name="notif_channel_name">Temporizador de Mezcla de Resina</string>
+    <string name="notif_channel_desc">Cuenta regresiva de vida útil de epoxi con acciones de extensión y colado</string>
+    <string name="notif_title">Vida Útil ResinScale Activa</string>
+    <string name="notif_body">%1$s · %2$d min restantes antes de gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Colado</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Tickets de Mezcla y Entregables para Clientes</string>
+    <string name="export_mix_ticket">Compartir Ticket de Mezcla</string>
+    <string name="export_csv">Exportar Desglose CSV</string>
+    <string name="export_pdf_pro">Exportar Cotización PDF con Marca (Pro)</string>
+    <string name="export_success_msg">Preparado %1$s para compartir</string>
+    <string name="export_error_msg">No se pudo exportar el archivo: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Buscar colados, moldes o sistemas de resina…</string>
+    <string name="vault_tab_pours">Colados Guardados</string>
+    <string name="vault_tab_systems">Sistemas de Resina</string>
+    <string name="vault_tab_molds">Bóveda de Moldes</string>
+    <string name="vault_empty_title">Aún No Hay Colados Guardados</string>
+    <string name="vault_empty_body">Guarda un colado desde el Lab para crear tu historial de recetas y desperdicios.</string>
+    <string name="vault_empty_cta">Ir al Lab de Colados</string>
+    <string name="vault_load_pour">Cargar</string>
+    <string name="vault_delete_pour">Eliminar</string>
+    <string name="vault_confirm_delete_title">¿Eliminar Colado Guardado?</string>
+    <string name="vault_confirm_delete_body">¿Eliminar \"%1$s\" permanentemente de la bóveda local?</string>
+    <string name="vault_add_mold">Agregar Molde Personalizado</string>
+    <string name="vault_waste_analytics_title">Analítica de Desperdicio Pro</string>
+    <string name="vault_waste_analytics_summary">Desperdicio prom: %1$.1f%% · Total colado: %2$.1f L · Ahorro est: $%3$.2f</string>
+    <string name="vault_backup_export">Exportar Respaldo JSON</string>
+    <string name="vault_backup_import">Importar Respaldo JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Desbloquea estimador de losas con Gemini 2.5, cotizaciones PDF, bóveda y sincronización en la nube.</string>
+    <string name="studio_pro_active">Pro Desbloqueado</string>
+    <string name="plan_monthly_title">Estudio Mensual</string>
+    <string name="plan_monthly_price">$3.99 / mes</string>
+    <string name="plan_yearly_title">Anual Mejor Valor</string>
+    <string name="plan_yearly_price">$24.99 / año</string>
+    <string name="plan_yearly_badge" formatted="false">MEJOR VALOR · AHORRA 48%</string>
+    <string name="plan_lifetime_title">Desbloqueo de Taller de Por Vida</string>
+    <string name="plan_lifetime_price">$49.99 pago único</string>
+    <string name="billing_subscribe_cta">Continuar con el Plan</string>
+    <string name="billing_restore">Restaurar Compras</string>
+    <string name="billing_pending_msg">Compra pendiente de confirmación de Play…</string>
+    <string name="billing_preview_switch">Vista Previa Nivel Pro (Modo Prueba)</string>
+    <string name="billing_preview_caption">Cambia la habilitación local entre Free y Pro para pruebas sin cargos de Google Play.</string>
+
+    <string name="sync_section_title">Sincronización en la Nube (Opcional)</string>
+    <string name="sync_signed_out_desc" formatted="false">Funciona 100% offline. Inicia sesión con Google solo si deseas respaldo en Firestore.</string>
+    <string name="sync_sign_in_google">Iniciar Sesión con Google</string>
+    <string name="sync_now">Sincronizar Ahora</string>
+    <string name="sync_sign_out">Cerrar Sesión</string>
+    <string name="sync_last_time">Última sincronización: %1$s</string>
+    <string name="sync_status_offline">Offline / Vista Previa Local Activa</string>
+
+    <string name="prefs_section_title">Apariencia del Taller y Valores Predeterminados</string>
+    <string name="prefs_theme_label">Tema</string>
+    <string name="prefs_theme_system">Sistema</string>
+    <string name="prefs_theme_light">Claro</string>
+    <string name="prefs_theme_dark">Oscuro</string>
+    <string name="prefs_dynamic_color">Color Dinámico Material You</string>
+    <string name="prefs_privacy_policy">Política de Privacidad</string>
+    <string name="prefs_version">Versión %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_upgrade_pro">Actualizar a Pro</string>
+    <string name="pro_locked_message">Esta función requiere ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Mezcla Rápida ResinScale</string>
+    <string name="widget_description">Muestra la relación de epoxi, objetivos de gramos Parte A/B y cuenta regresiva.</string>
+    <string name="widget_empty">Abre ResinScale para preparar un colado</string>
+    <string name="shortcut_river_short">Colado de Río</string>
+    <string name="shortcut_river_long">Abrir Banco de Trabajo de Canal de Río</string>
+    <string name="shortcut_timer_short">Temporizador</string>
+    <string name="shortcut_timer_long">Abrir Temporizador de Vida Útil</string>
+</resources>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Studio de Coulée en Résine Ambre Translucide</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Lab de Coulée</string>
+    <string name="nav_catalyst">Catalyseur</string>
+    <string name="nav_vault">Coffre</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Impérial (in / fl oz)</string>
+    <string name="unit_metric">Métrique (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Système de Résine</string>
+    <string name="resin_tabletop_1_1">Surface 1:1</string>
+    <string name="resin_deep_pour_2_1">Coulée Profonde 2:1</string>
+    <string name="resin_casting_3_1">Moulage 3:1</string>
+    <string name="resin_high_build_100_45">Haute Épaisseur 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Géométrie du Moule</string>
+    <string name="geom_river_channel">Canal de Rivière</string>
+    <string name="geom_rectangular_slab">Dalle Rectangulaire</string>
+    <string name="geom_cylinder">Cylindre</string>
+    <string name="geom_sphere">Sphère</string>
+    <string name="geom_custom_polygon">Polygone Personnalisé</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Titre du Projet</string>
+    <string name="batch_title_default">Coulée Table Rivière Noyer</string>
+    <string name="dim_length">Longueur</string>
+    <string name="dim_width">Largeur</string>
+    <string name="dim_width_start">Largeur de Début du Canal</string>
+    <string name="dim_width_end">Largeur de Fin du Canal</string>
+    <string name="dim_depth">Profondeur de Coulée</string>
+    <string name="dim_diameter">Diamètre</string>
+    <string name="dim_polygon_area">Surface d’Empreinte du Moule</string>
+    <string name="dim_wood_displacement" formatted="false">% de Déplacement du Bois</string>
+    <string name="dim_waste_margin" formatted="false">% de Marge de Déchet</string>
+    <string name="dim_shop_temp">Temp de l’Atelier</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Coupe Transversale de Coulée par Couches</string>
+    <string name="canvas_subtitle">Glissez la profondeur ou divisez les couches pour éviter l’emballement thermique</string>
+    <string name="canvas_max_ceiling">Profondeur Sûre Max : %1$s</string>
+    <string name="canvas_layer_label">C%1$d · %2$s</string>
+    <string name="auto_split_layers">Diviser les Couches Auto</string>
+    <string name="layer_count_label">Couches de Coulée : %1$d</string>
+    <string name="exotherm_safe">Zone de Durcissement Sûre</string>
+    <string name="exotherm_caution">Approche de la Profondeur Max</string>
+    <string name="exotherm_danger">Risque d’Exothermie — Diviser la Coulée</string>
+    <string name="exotherm_warning_detail">Passe unique de %1$s dépasse la limite de %2$s (%3$s). Diviser en %4$d coulées.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Époxy Total (avec déchets)</string>
+    <string name="output_part_a">Résine Partie A</string>
+    <string name="output_part_b">Durcisseur Partie B</string>
+    <string name="output_mix_ratio">Rapport %1$s</string>
+    <string name="output_per_layer">Par Couche (%1$d coulées)</string>
+    <string name="output_est_cogs">Coût des Matériaux du Lot</string>
+    <string name="save_to_vault">Enregistrer la Coulée</string>
+    <string name="open_catalyst_lab">Ouvrir le Lab Catalyseur</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Analyseur de Dalles Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analysez photo de dalle brute + règle pour % de vides, couches et budget</string>
+    <string name="ai_pick_photo">Sélectionner la Photo de la Dalle</string>
+    <string name="ai_run_sample">Analyser l’Exemple de Dalle Rivière</string>
+    <string name="ai_analyzing">Estimation de la géométrie des vides avec Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Appliquer l’Estimation à l’Atelier</string>
+    <string name="ai_preview_badge">Mode Aperçu Hors Ligne</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash en Direct</string>
+    <string name="ai_result_summary">Vide : %1$.1f%% · %2$d couches · %3$s</string>
+    <string name="ai_error_fallback">Modèle cloud indisponible ; estimation déterministe générée.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Mélange Stœchiométrique et Cibles de Balance</string>
+    <string name="scale_tare_title">Séquence de Tare de la Balance Numérique</string>
+    <string name="scale_step_zero">1. Tarer le seau de mélange sur la balance en grammes</string>
+    <string name="scale_step_part_a">2. Verser la Résine Partie A jusqu’à %1$.0f g</string>
+    <string name="scale_step_part_b">3. Ajouter le Durcisseur Partie B jusqu’à %1$.0f g total</string>
+    <string name="pigment_section_title">Coûts des Pigments, Mica et COGS</string>
+    <string name="pigment_mica_label">Dose de Poudre de Mica</string>
+    <string name="pigment_alcohol_label">Gouttes d’Encre à l’Alcool</string>
+    <string name="cost_resin_per_kg">Kit de Résine ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigment / Préparation du Moule ($)</string>
+    <string name="cost_total_batch">COGS Total du Lot</string>
+    <string name="cost_per_layer">Coût / Couche</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Compte à Rebours de Vie en Pot et Gel</string>
+    <string name="timer_effective_pot_life">Vie en Pot Ajustée par Temp : %1$d min</string>
+    <string name="timer_start">Démarrer le Minuteur de Vie en Pot</string>
+    <string name="timer_extend_5m">+5m Prolonger</string>
+    <string name="timer_mark_poured">Marquer comme Coulé</string>
+    <string name="timer_running">Compte à Rebours de Mélange Actif</string>
+    <string name="timer_gel_warning">Phase de gel imminente — coulez maintenant !</string>
+    <string name="timer_complete">Vie en pot écoulée — arrêtez de couler</string>
+    <string name="notif_channel_name">Minuteur de Mélange de Résine</string>
+    <string name="notif_channel_desc">Compte à rebours de vie en pot avec actions de prolongation et de coulée</string>
+    <string name="notif_title">Vie en Pot ResinScale Active</string>
+    <string name="notif_body">%1$s · %2$d min restantes avant le gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Coulé</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Tickets de Mélange et Livrables Client</string>
+    <string name="export_mix_ticket">Partager le Ticket de Mélange</string>
+    <string name="export_csv">Exporter le Rapport CSV</string>
+    <string name="export_pdf_pro">Exporter le Devis PDF Pro</string>
+    <string name="export_success_msg">Préparation de %1$s pour le partage</string>
+    <string name="export_error_msg">Impossible d’exporter le fichier : %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Rechercher coulées, moules ou systèmes…</string>
+    <string name="vault_tab_pours">Coulées Enregistrées</string>
+    <string name="vault_tab_systems">Systèmes de Résine</string>
+    <string name="vault_tab_molds">Coffre de Moules</string>
+    <string name="vault_empty_title">Aucune Coulée Enregistrée</string>
+    <string name="vault_empty_body">Enregistrez une coulée depuis le Lab pour créer votre historique de recettes et de déchets.</string>
+    <string name="vault_empty_cta">Aller au Lab de Coulée</string>
+    <string name="vault_load_pour">Charger</string>
+    <string name="vault_delete_pour">Supprimer</string>
+    <string name="vault_confirm_delete_title">Supprimer la Coulée ?</string>
+    <string name="vault_confirm_delete_body">Supprimer définitivement \"%1$s\" du coffre local ?</string>
+    <string name="vault_add_mold">Ajouter un Moule Personnalisé</string>
+    <string name="vault_waste_analytics_title">Analyse des Déchets Pro</string>
+    <string name="vault_waste_analytics_summary">Déchet moy : %1$.1f%% · Total coulé : %2$.1f L · Éco est : $%3$.2f</string>
+    <string name="vault_backup_export">Exporter la Sauvegarde JSON</string>
+    <string name="vault_backup_import">Importer la Sauvegarde JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Débloquez l’estimateur Gemini 2.5, les devis PDF, le coffre de moules et la synchro cloud.</string>
+    <string name="studio_pro_active">Pro Débloqué</string>
+    <string name="plan_monthly_title">Studio Mensuel</string>
+    <string name="plan_monthly_price">3,99 $ / mois</string>
+    <string name="plan_yearly_title">Annuel Meilleure Valeur</string>
+    <string name="plan_yearly_price">24,99 $ / an</string>
+    <string name="plan_yearly_badge" formatted="false">MEILLEURE VALOR · ÉCONOMISEZ 48%</string>
+    <string name="plan_lifetime_title">Déblocage Atelier à Vie</string>
+    <string name="plan_lifetime_price">49,99 $ unique</string>
+    <string name="billing_subscribe_cta">Continuer avec le Plan</string>
+    <string name="billing_restore">Restaurer les Achats</string>
+    <string name="billing_pending_msg">Achat en attente de confirmation Play…</string>
+    <string name="billing_preview_switch">Aperçu Niveau Pro (Mode Test)</string>
+    <string name="billing_preview_caption">Bascule l’habilitation locale entre Free et Pro pour les tests sans frais Google Play.</string>
+
+    <string name="sync_section_title">Synchronisation Cloud (Facultatif)</string>
+    <string name="sync_signed_out_desc" formatted="false">Fonctionne 100% hors ligne. Connectez-vous avec Google uniquement pour la sauvegarde Firestore.</string>
+    <string name="sync_sign_in_google">Se Connecter avec Google</string>
+    <string name="sync_now">Synchroniser Maintenant</string>
+    <string name="sync_sign_out">Se Déconnecter</string>
+    <string name="sync_last_time">Dernière synchro : %1$s</string>
+    <string name="sync_status_offline">Hors Ligne / Aperçu Local Actif</string>
+
+    <string name="prefs_section_title">Apparence de l’Atelier et Paramètres</string>
+    <string name="prefs_theme_label">Thème</string>
+    <string name="prefs_theme_system">Système</string>
+    <string name="prefs_theme_light">Clair</string>
+    <string name="prefs_theme_dark">Sombre</string>
+    <string name="prefs_dynamic_color">Couleur Dynamique Material You</string>
+    <string name="prefs_privacy_policy">Politique de Confidentialité</string>
+    <string name="prefs_version">Version %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Annuler</string>
+    <string name="action_confirm">Confirmer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_upgrade_pro">Passer à Pro</string>
+    <string name="pro_locked_message">Cette fonctionnalité nécessite ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Mélange Rapide ResinScale</string>
+    <string name="widget_description">Affiche le ratio d’époxy, les cibles en grammes A/B et le compte à rebours.</string>
+    <string name="widget_empty">Ouvrez ResinScale pour préparer une coulée</string>
+    <string name="shortcut_river_short">Coulée Rivière</string>
+    <string name="shortcut_river_long">Ouvrir l’Atelier Canal de Rivière</string>
+    <string name="shortcut_timer_short">Minuteur</string>
+    <string name="shortcut_timer_long">Ouvrir le Minuteur de Vie en Pot</string>
+</resources>

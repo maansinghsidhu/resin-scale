@@ -1,0 +1,1 @@
+Primo rilascio 1.0.0 di ResinScale: canvas esotermico multi-strato interattivo, calcolatore epossidico e rapporti A/B, notifica conto alla rovescia pot-life e stima vuoti Gemini 2.5 Flash.

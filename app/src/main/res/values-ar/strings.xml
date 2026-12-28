@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">استوديو صب الراتنج الكهرماني الشفاف</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">مختبر الصب</string>
+    <string name="nav_catalyst">المحفز</string>
+    <string name="nav_vault">الخزنة</string>
+    <string name="nav_studio">الاستوديو</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">إمبراطوري (in / fl oz)</string>
+    <string name="unit_metric">متري (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">نظام الراتنج</string>
+    <string name="resin_tabletop_1_1">سطح الطاولة 1:1</string>
+    <string name="resin_deep_pour_2_1">صب عميق 2:1</string>
+    <string name="resin_casting_3_1">سبك 3:1</string>
+    <string name="resin_high_build_100_45">سُمك عالٍ 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">هندسة القالب</string>
+    <string name="geom_river_channel">قناة النهر</string>
+    <string name="geom_rectangular_slab">لوح مستطيل</string>
+    <string name="geom_cylinder">اسطوانة</string>
+    <string name="geom_sphere">كرة</string>
+    <string name="geom_custom_polygon">مضلع مخصص</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">عنوان المشروع</string>
+    <string name="batch_title_default">صب طاولة طعام نهر الجوز</string>
+    <string name="dim_length">الطول</string>
+    <string name="dim_width">العرض</string>
+    <string name="dim_width_start">عرض بداية القناة</string>
+    <string name="dim_width_end">عرض نهاية القناة</string>
+    <string name="dim_depth">عمق الصب</string>
+    <string name="dim_diameter">القطر</string>
+    <string name="dim_polygon_area">مساحة بصمة القالب</string>
+    <string name="dim_wood_displacement" formatted="false">إزاحة الخشب %</string>
+    <string name="dim_waste_margin" formatted="false">هامش هدر الخليط %</string>
+    <string name="dim_shop_temp">درجة حرارة الورشة</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">مقطع عرضي للصب الطبقي</string>
+    <string name="canvas_subtitle">اسحب العمق أو قم بتقسيم الطبقات للبقاء تحت الحرارة المفرطة</string>
+    <string name="canvas_max_ceiling">العمق الآمن الأقصى: %1$s</string>
+    <string name="canvas_layer_label">ط%1$d · %2$s</string>
+    <string name="auto_split_layers">تقسيم الطبقات تلقائياً</string>
+    <string name="layer_count_label">طبقات الصب: %1$d</string>
+    <string name="exotherm_safe">منطقة المعالجة الآمنة</string>
+    <string name="exotherm_caution">الاقتراب من العمق الأقصى</string>
+    <string name="exotherm_danger">خطر حراري مفرط — قم بتقسيم الصب</string>
+    <string name="exotherm_warning_detail">التمريرة الواحدة %1$s تتجاوز حد %2$s (%3$s). قم التقسيم إلى %4$d صبات.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">إجمالي الإيبوكسي (مع الهدر)</string>
+    <string name="output_part_a">راتنج الجزء A</string>
+    <string name="output_part_b">مصلب الجزء B</string>
+    <string name="output_mix_ratio">النسبة %1$s</string>
+    <string name="output_per_layer">لكل طبقة (%1$d صبات)</string>
+    <string name="output_est_cogs">تكلفة مواد الدفعة</string>
+    <string name="save_to_vault">حفظ الصب</string>
+    <string name="open_catalyst_lab">فتح مختبر المحفز</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">محلل فراغات الألواح Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">تحليل صورة اللوح ذو الحافة الحية + مقياس المسطرة لنسبة الفراغات، عدد الطبقات وميزانية الراتنج</string>
+    <string name="ai_pick_photo">اختر صورة اللوح</string>
+    <string name="ai_run_sample">تحليل عينة لوح النهر</string>
+    <string name="ai_analyzing">جاري تقدير هندسة الفراغات باستخدام Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">تطبيق التقدير على طاولة العمل</string>
+    <string name="ai_preview_badge">وضع معاينة عدم الاتصال</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash مباشر</string>
+    <string name="ai_result_summary">الفراغ: %1$.1f%% · %2$d طبقات · %3$s</string>
+    <string name="ai_error_fallback">نموذج السحابة المباشر غير متوفر؛ تم إنشاء تقدير حتمي للورشة.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">الخلط المتكافئ وأهداف الميزان</string>
+    <string name="scale_tare_title">تسلسل تصفير الميزان الرقمي</string>
+    <string name="scale_step_zero">1. تصفير وعاء الخلط على ميزان الأترام</string>
+    <string name="scale_step_part_a">2. صب راتنج الجزء A حتى %1$.0f g</string>
+    <string name="scale_step_part_b">3. أضف مصلب الجزء B حتى إجمالي %1$.0f g</string>
+    <string name="pigment_section_title">تكلفة الصبغات، الميكا والتكلفة</string>
+    <string name="pigment_mica_label">جرعة مسحوق الميكا</string>
+    <string name="pigment_alcohol_label">قطرات حبر الكحول</string>
+    <string name="cost_resin_per_kg">مجموعة الراتنج ($ / kg)</string>
+    <string name="cost_pigment_per_batch">الصبغة / إعداد القالب ($)</string>
+    <string name="cost_total_batch">إجمالي تكلفة الدفعة</string>
+    <string name="cost_per_layer">التكلفة / الطبقة</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">عد تنازلي لعمر الوعاء ووقت الجل</string>
+    <string name="timer_effective_pot_life">عمر الوعاء المعدل حسب الحرارة: %1$d دقيقة</string>
+    <string name="timer_start">بدء مؤقت عمر الوعاء</string>
+    <string name="timer_extend_5m">+5د تمديد</string>
+    <string name="timer_mark_poured">تم الصب</string>
+    <string name="timer_running">العد التنازلي للخليط النشط</string>
+    <string name="timer_gel_warning">مرحلة الجل اقتربت — صب الآن!</string>
+    <string name="timer_complete">انتهى عمر الوعاء — توقف عن الصب</string>
+    <string name="notif_channel_name">مؤقت خلط عمر الوعاء</string>
+    <string name="notif_channel_desc">العد التنازلي المباشر لعمر وعاء الإيبوكسي مع إجراءات التمديد والصب</string>
+    <string name="notif_title">عمر وعاء ResinScale نشط</string>
+    <string name="notif_body">%1$s · %2$d دقيقة متبقية قبل الجل</string>
+    <string name="notif_action_extend">+5د</string>
+    <string name="notif_action_poured">تم الصب</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">تذاكر الخلط وتسليمات العملاء</string>
+    <string name="export_mix_ticket">مشاركة تذكيرة الخلط</string>
+    <string name="export_csv">تصدير تفاصيل CSV</string>
+    <string name="export_pdf_pro">تصدير عرض أسعار PDF معتمد (Pro)</string>
+    <string name="export_success_msg">تم إعداد %1$s للمشاركة</string>
+    <string name="export_error_msg">تعذر تصدير الملف: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">بحث في الصبات، القوالب أو أنظمة الراتنج…</string>
+    <string name="vault_tab_pours">الصبات المحفوظة</string>
+    <string name="vault_tab_systems">أنظمة الراتنج</string>
+    <string name="vault_tab_molds">خزنة القوالب</string>
+    <string name="vault_empty_title">لا توجد صبات محفوظة بعد</string>
+    <string name="vault_empty_body">احفظ صبة من مختبر الصب لبناء وصفة ورشتك وتاريخ الهدر.</string>
+    <string name="vault_empty_cta">الانتقال لمختبر الصب</string>
+    <string name="vault_load_pour">تحميل</string>
+    <string name="vault_delete_pour">حذف</string>
+    <string name="vault_confirm_delete_title">حذف الصبة المحفوظة؟</string>
+    <string name="vault_confirm_delete_body">إزالة \"%1$s\" نهائياً من الخزنة المحلية؟</string>
+    <string name="vault_add_mold">إضافة قالب مخصص</string>
+    <string name="vault_waste_analytics_title">تحليلات هدر الدفعات Pro</string>
+    <string name="vault_waste_analytics_summary">متوسط الهدر: %1$.1f%% · إجمالي المصبوب: %2$.1f L · التوفير المقدر: $%3$.2f</string>
+    <string name="vault_backup_export">تصدير نسخة احتياطية JSON</string>
+    <string name="vault_backup_import">استيراد نسخة احتياطية JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">افتح مقدر صور الألواح Gemini 2.5 وعروض أسعار PDF المعتمدة وخزنة القوالب ومزامنة السحابة متعددة الأجهزة.</string>
+    <string name="studio_pro_active">Pro مفعل</string>
+    <string name="plan_monthly_title">الاستوديو الشهري</string>
+    <string name="plan_monthly_price">$3.99 / شهر</string>
+    <string name="plan_yearly_title">السنوي الأفضل قيمة</string>
+    <string name="plan_yearly_price">$24.99 / سنة</string>
+    <string name="plan_yearly_badge" formatted="false">الأفضل قيمة · توفير 48%</string>
+    <string name="plan_lifetime_title">فتح الورشة مدى الحياة</string>
+    <string name="plan_lifetime_price">$49.99 مرة واحدة</string>
+    <string name="billing_subscribe_cta">المتابعة مع الخطة</string>
+    <string name="billing_restore">استعادة المشتريات</string>
+    <string name="billing_pending_msg">الشراء في انتظار تأكيد Google Play…</string>
+    <string name="billing_preview_switch">معاينة مستوى Pro (وضع عدم الاتصال/الاختبار)</string>
+    <string name="billing_preview_caption">تبديل الاستحقاق المحلي بين المجاني و Pro للاختبار بدون رسوم Google Play Billing.</string>
+
+    <string name="sync_section_title">مزامنة سحابية متعددة الأجهزة (اختياري)</string>
+    <string name="sync_signed_out_desc" formatted="false">يعمل 100% بدون إنترنت. سجل الدخول بـ Google فقط عندما تريد نسخاً احتياطياً معزولاً في Firestore.</string>
+    <string name="sync_sign_in_google">تسجيل الدخول بواسطة Google</string>
+    <string name="sync_now">مزامنة الان</string>
+    <string name="sync_sign_out">تسجيل الخروج</string>
+    <string name="sync_last_time">آخر مزامنة: %1$s</string>
+    <string name="sync_status_offline">غير متصل / المعاينة المحلية نشطة</string>
+
+    <string name="prefs_section_title">مظهر الورشة والافتراضيات</string>
+    <string name="prefs_theme_label">السمة</string>
+    <string name="prefs_theme_system">النظام</string>
+    <string name="prefs_theme_light">فاتح</string>
+    <string name="prefs_theme_dark">داكن</string>
+    <string name="prefs_dynamic_color">لون Material You الديناميكي</string>
+    <string name="prefs_privacy_policy">سياسة الخصوصية</string>
+    <string name="prefs_version">الإصدار %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_upgrade_pro">الترقية إلى Pro</string>
+    <string name="pro_locked_message">تتطلب هذه الميزة اشتراك ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">خلطة ResinScale السريعة</string>
+    <string name="widget_description">يعرض أحدث نسبة إيبوكسي، أهداف جرامات الجزء A/B، والعد التنازلي النشط لعمر الوعاء.</string>
+    <string name="widget_empty">افتح ResinScale لخلط صبة</string>
+    <string name="shortcut_river_short">صب نهر</string>
+    <string name="shortcut_river_long">فتح طاولة عمل صب قناة النهر</string>
+    <string name="shortcut_timer_short">مؤقت الخلط</string>
+    <string name="shortcut_timer_long">فتح مؤقت العد التنازلي لعمر الوعاء</string>
+</resources>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">半透明琥珀浇筑工作室</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">浇筑实验室</string>
+    <string name="nav_catalyst">催化剂</string>
+    <string name="nav_vault">宝库</string>
+    <string name="nav_studio">工作室</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">英制 (in / fl oz)</string>
+    <string name="unit_metric">公制 (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">树脂系统</string>
+    <string name="resin_tabletop_1_1">桌面级 1:1</string>
+    <string name="resin_deep_pour_2_1">深浇筑 2:1</string>
+    <string name="resin_casting_3_1">模具铸造 3:1</string>
+    <string name="resin_high_build_100_45">高厚度 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">模具几何形状</string>
+    <string name="geom_river_channel">河流桌槽</string>
+    <string name="geom_rectangular_slab">矩形大板</string>
+    <string name="geom_cylinder">圆柱体</string>
+    <string name="geom_sphere">球体</string>
+    <string name="geom_custom_polygon">自定义多边形</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">项目标题</string>
+    <string name="batch_title_default">胡桃木河流餐桌浇筑</string>
+    <string name="dim_length">长度</string>
+    <string name="dim_width">宽度</string>
+    <string name="dim_width_start">河道起始宽度</string>
+    <string name="dim_width_end">河道末端宽度</string>
+    <string name="dim_depth">浇筑深度</string>
+    <string name="dim_diameter">直径</string>
+    <string name="dim_polygon_area">模具底面积</string>
+    <string name="dim_wood_displacement" formatted="false">木材体积置换率 %</string>
+    <string name="dim_waste_margin" formatted="false">混合损耗余量 %</string>
+    <string name="dim_shop_temp">车间温度</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">分层浇筑截面</string>
+    <string name="canvas_subtitle">拖动深度或拆分层数以保持在热失控安全线以下</string>
+    <string name="canvas_max_ceiling">最大安全深度: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">自动分层</string>
+    <string name="layer_count_label">浇筑层数: %1$d</string>
+    <string name="exotherm_safe">安全固化区</string>
+    <string name="exotherm_caution">接近最大深度</string>
+    <string name="exotherm_danger">放热风险 — 请分层浇筑</string>
+    <string name="exotherm_warning_detail">单次浇筑 %1$s 超过 %2$s 限制 (%3$s)。请分为 %4$d 次浇筑。</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">总环氧树脂（含损耗）</string>
+    <string name="output_part_a">A组分树脂</string>
+    <string name="output_part_b">B组分固化剂</string>
+    <string name="output_mix_ratio">配比 %1$s</string>
+    <string name="output_per_layer">每层 (%1$d 次浇筑)</string>
+    <string name="output_est_cogs">批次材料成本</string>
+    <string name="save_to_vault">保存浇筑记录</string>
+    <string name="open_catalyst_lab">打开催化剂实验室</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 大板空洞分析仪</string>
+    <string name="ai_analyzer_subtitle" formatted="false">通过自然边大板照片 + 比例尺分析空洞 %、层数及树脂预算</string>
+    <string name="ai_pick_photo">选择大板照片</string>
+    <string name="ai_run_sample">分析示例河流大板</string>
+    <string name="ai_analyzing">正在使用 Gemini 2.5 Flash 估算空洞几何形状…</string>
+    <string name="ai_apply_to_workbench">将估算应用至工作台</string>
+    <string name="ai_preview_badge">离线预览模式</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 实时</string>
+    <string name="ai_result_summary">空洞: %1$.1f%% · %2$d 层 · %3$s</string>
+    <string name="ai_error_fallback">无法连接实时云端模型，已生成确定性车间估算。</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">化学计量混合与克数称量目标</string>
+    <string name="scale_tare_title">电子秤去皮（Tare）步骤</string>
+    <string name="scale_step_zero">1. 在克秤上将混合容器归零</string>
+    <string name="scale_step_part_a">2. 倒入 A 组分树脂至 %1$.0f g</string>
+    <string name="scale_step_part_b">3. 添加 B 组分固化剂使总重达到 %1$.0f g</string>
+    <string name="pigment_section_title">颜料、云母粉与 COGS 成本核算</string>
+    <string name="pigment_mica_label">云母粉剂量</string>
+    <string name="pigment_alcohol_label">酒精墨水滴数</string>
+    <string name="cost_resin_per_kg">树脂套装 ($ / kg)</string>
+    <string name="cost_pigment_per_batch">颜料 / 模具准备 ($)</string>
+    <string name="cost_total_batch">批次总成本 (COGS)</string>
+    <string name="cost_per_layer">每层成本</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">适用期与凝胶时间倒计时</string>
+    <string name="timer_effective_pot_life">温度修正适用期: %1$d 分钟</string>
+    <string name="timer_start">启动适用期计时器</string>
+    <string name="timer_extend_5m">+5分钟延长</string>
+    <string name="timer_mark_poured">标记已浇筑</string>
+    <string name="timer_running">混合倒计时进行中</string>
+    <string name="timer_gel_warning">即将到达凝胶阶段 — 请立即浇筑！</string>
+    <string name="timer_complete">适用期已过 — 停止浇筑</string>
+    <string name="notif_channel_name">适用期混合计时器</string>
+    <string name="notif_channel_desc">带有延长和已浇筑操作的实时环氧树脂适用期倒计时通知</string>
+    <string name="notif_title">ResinScale 适用期进行中</string>
+    <string name="notif_body">%1$s · 距离凝胶还有 %2$d 分钟</string>
+    <string name="notif_action_extend">+5分钟</string>
+    <string name="notif_action_poured">已浇筑</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">混合工单与客户交付物</string>
+    <string name="export_mix_ticket">分享混合工单</string>
+    <string name="export_csv">导出 CSV 明细</string>
+    <string name="export_pdf_pro">导出品牌 PDF 报价单 (Pro)</string>
+    <string name="export_success_msg">已准备好分享 %1$s</string>
+    <string name="export_error_msg">无法导出文件: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">搜索浇筑记录、模具或树脂系统…</string>
+    <string name="vault_tab_pours">已保存的浇筑</string>
+    <string name="vault_tab_systems">树脂系统</string>
+    <string name="vault_tab_molds">模具宝库</string>
+    <string name="vault_empty_title">暂无保存的浇筑记录</string>
+    <string name="vault_empty_body">从浇筑实验室保存一次浇筑，建立您的车间配方与损耗历史。</string>
+    <string name="vault_empty_cta">前往浇筑实验室</string>
+    <string name="vault_load_pour">加载</string>
+    <string name="vault_delete_pour">删除</string>
+    <string name="vault_confirm_delete_title">删除保存的浇筑记录？</string>
+    <string name="vault_confirm_delete_body">是否从本地宝库中永久移除 \"%1$s\"？</string>
+    <string name="vault_add_mold">添加自定义模具</string>
+    <string name="vault_waste_analytics_title">专业批次损耗分析</string>
+    <string name="vault_waste_analytics_summary">平均损耗: %1$.1f%% · 总浇筑量: %2$.1f L · 预估节省: $%3$.2f</string>
+    <string name="vault_backup_export">导出 JSON 备份</string>
+    <string name="vault_backup_import">导入 JSON 备份</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">解锁 Gemini 2.5 大板照片估算器、品牌 PDF 报价单、模具宝库及多设备云同步。</string>
+    <string name="studio_pro_active">Pro 已解锁</string>
+    <string name="plan_monthly_title">包月工作室</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_yearly_title">年度超值版</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">超值推荐 · 省 48%</string>
+    <string name="plan_lifetime_title">永久工作室解锁</string>
+    <string name="plan_lifetime_price">$49.99 买断</string>
+    <string name="billing_subscribe_cta">继续使用此方案</string>
+    <string name="billing_restore">恢复购买</string>
+    <string name="billing_pending_msg">正在等待 Google Play 确认购买…</string>
+    <string name="billing_preview_switch">预览 Pro 权益（离线/测试模式）</string>
+    <string name="billing_preview_caption">在本地免费版与专业版之间切换，以便在不产生 Google Play 扣费的情况下进行测试。</string>
+
+    <string name="sync_section_title">多设备云同步（可选）</string>
+    <string name="sync_signed_out_desc" formatted="false">100% 离线运行。仅在需要租户隔离的 Firestore 备份时使用 Google 账号登录。</string>
+    <string name="sync_sign_in_google">使用 Google 登录</string>
+    <string name="sync_now">立即同步</string>
+    <string name="sync_sign_out">退出登录</string>
+    <string name="sync_last_time">最后同步: %1$s</string>
+    <string name="sync_status_offline">离线 / 本地预览已激活</string>
+
+    <string name="prefs_section_title">车间外观与默认设置</string>
+    <string name="prefs_theme_label">主题</string>
+    <string name="prefs_theme_system">跟随系统</string>
+    <string name="prefs_theme_light">浅色</string>
+    <string name="prefs_theme_dark">深色</string>
+    <string name="prefs_dynamic_color">Material You 动态色彩</string>
+    <string name="prefs_privacy_policy">隐私政策</string>
+    <string name="prefs_version">版本 %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_save">保存</string>
+    <string name="action_close">关闭</string>
+    <string name="action_upgrade_pro">升级至 Pro 版</string>
+    <string name="pro_locked_message">此功能需要 ResinScale Pro。</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale 快速混合</string>
+    <string name="widget_description">显示最新环氧树脂比例、A/B 组分克数目标及活跃适用期倒计时。</string>
+    <string name="widget_empty">打开 ResinScale 以开始混合浇筑</string>
+    <string name="shortcut_river_short">河流桌浇筑</string>
+    <string name="shortcut_river_long">打开河流桌槽浇筑工作台</string>
+    <string name="shortcut_timer_short">混合计时器</string>
+    <string name="shortcut_timer_long">打开适用期倒计时计时器</string>
+</resources>

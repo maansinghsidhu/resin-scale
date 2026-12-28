@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Translucent Amber Pour Studio</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Pour Lab</string>
+    <string name="nav_catalyst">Catalyst</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperial (in / fl oz)</string>
+    <string name="unit_metric">Metric (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Resin System</string>
+    <string name="resin_tabletop_1_1">Tabletop 1:1</string>
+    <string name="resin_deep_pour_2_1">Deep Pour 2:1</string>
+    <string name="resin_casting_3_1">Casting 3:1</string>
+    <string name="resin_high_build_100_45">High-Build 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Mold Geometry</string>
+    <string name="geom_river_channel">River Channel</string>
+    <string name="geom_rectangular_slab">Rectangular Slab</string>
+    <string name="geom_cylinder">Cylinder</string>
+    <string name="geom_sphere">Sphere</string>
+    <string name="geom_custom_polygon">Custom Polygon</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Project Title</string>
+    <string name="batch_title_default">Walnut River Dining Pour</string>
+    <string name="dim_length">Length</string>
+    <string name="dim_width">Width</string>
+    <string name="dim_width_start">Channel Start Width</string>
+    <string name="dim_width_end">Channel End Width</string>
+    <string name="dim_depth">Pour Depth</string>
+    <string name="dim_diameter">Diameter</string>
+    <string name="dim_polygon_area">Mold Footprint Area</string>
+    <string name="dim_wood_displacement" formatted="false">Wood Displacement %</string>
+    <string name="dim_waste_margin" formatted="false">Mix Waste Margin %</string>
+    <string name="dim_shop_temp">Shop Temp</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Layered Pour Cross-Section</string>
+    <string name="canvas_subtitle">Drag depth or split layers to stay below thermal runaway</string>
+    <string name="canvas_max_ceiling">Max Safe Depth: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">Auto-Split Layers</string>
+    <string name="layer_count_label">Pour Layers: %1$d</string>
+    <string name="exotherm_safe">Safe Cure Zone</string>
+    <string name="exotherm_caution">Approaching Max Depth</string>
+    <string name="exotherm_danger">Exotherm Risk — Split Pour</string>
+    <string name="exotherm_warning_detail">Single pass %1$s exceeds %2$s limit (%3$s). Split into %4$d pours.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Total Epoxy (with waste)</string>
+    <string name="output_part_a">Part A Resin</string>
+    <string name="output_part_b">Part B Hardener</string>
+    <string name="output_mix_ratio">Ratio %1$s</string>
+    <string name="output_per_layer">Per Layer (%1$d pours)</string>
+    <string name="output_est_cogs">Batch Material Cost</string>
+    <string name="save_to_vault">Save Pour</string>
+    <string name="open_catalyst_lab">Open Catalyst Lab</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 Slab Void Analyzer</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analyze live-edge slab photo + ruler scale for void %, layer count &amp; resin budget</string>
+    <string name="ai_pick_photo">Select Slab Photo</string>
+    <string name="ai_run_sample">Analyze Sample River Slab</string>
+    <string name="ai_analyzing">Estimating void geometry with Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Apply Estimate to Workbench</string>
+    <string name="ai_preview_badge">Offline Preview Mode</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="ai_result_summary">Void: %1$.1f%% · %2$d layers · %3$s</string>
+    <string name="ai_error_fallback">Live cloud model unavailable; generated deterministic shop estimate.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Stoichiometric Mix &amp; Scale Targets</string>
+    <string name="scale_tare_title">Digital Scale Tare Sequence</string>
+    <string name="scale_step_zero">1. Zero mixing bucket on gram scale</string>
+    <string name="scale_step_part_a">2. Pour Part A Resin to %1$.0f g</string>
+    <string name="scale_step_part_b">3. Add Part B Hardener to %1$.0f g total</string>
+    <string name="pigment_section_title">Pigment, Mica &amp; COGS Costing</string>
+    <string name="pigment_mica_label">Mica Powder Dose</string>
+    <string name="pigment_alcohol_label">Alcohol Ink Drops</string>
+    <string name="cost_resin_per_kg">Resin Kit ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigment / Mold Prep ($)</string>
+    <string name="cost_total_batch">Total Batch COGS</string>
+    <string name="cost_per_layer">Cost / Layer</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Pot-Life &amp; Gel-Time Countdown</string>
+    <string name="timer_effective_pot_life">Temp-Adjusted Pot Life: %1$d min</string>
+    <string name="timer_start">Start Pot-Life Timer</string>
+    <string name="timer_extend_5m">+5m Extend</string>
+    <string name="timer_mark_poured">Mark Poured</string>
+    <string name="timer_running">Active Mix Countdown</string>
+    <string name="timer_gel_warning">Gel stage approaching — pour now!</string>
+    <string name="timer_complete">Pot life elapsed — stop pouring</string>
+    <string name="notif_channel_name">Pot-Life Mix Timer</string>
+    <string name="notif_channel_desc">Live epoxy pot-life countdown with extend and poured actions</string>
+    <string name="notif_title">ResinScale Pot-Life Active</string>
+    <string name="notif_body">%1$s · %2$d min remaining before gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Poured</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Mix Tickets &amp; Client Deliverables</string>
+    <string name="export_mix_ticket">Share Mix Ticket</string>
+    <string name="export_csv">Export CSV Breakdown</string>
+    <string name="export_pdf_pro">Export Branded PDF Quote (Pro)</string>
+    <string name="export_success_msg">Prepared %1$s for sharing</string>
+    <string name="export_error_msg">Could not export file: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Search pours, molds or resin systems…</string>
+    <string name="vault_tab_pours">Saved Pours</string>
+    <string name="vault_tab_systems">Resin Systems</string>
+    <string name="vault_tab_molds">Mold Vault</string>
+    <string name="vault_empty_title">No Saved Pours Yet</string>
+    <string name="vault_empty_body">Save a pour from Pour Lab to build your shop recipe &amp; waste history.</string>
+    <string name="vault_empty_cta">Go to Pour Lab</string>
+    <string name="vault_load_pour">Load</string>
+    <string name="vault_delete_pour">Delete</string>
+    <string name="vault_confirm_delete_title">Delete Saved Pour?</string>
+    <string name="vault_confirm_delete_body">Remove \"%1$s\" permanently from local vault?</string>
+    <string name="vault_add_mold">Add Custom Mold</string>
+    <string name="vault_waste_analytics_title">Pro Batch Waste Analytics</string>
+    <string name="vault_waste_analytics_summary">Avg waste: %1$.1f%% · Total poured: %2$.1f L · Est. savings: $%3$.2f</string>
+    <string name="vault_backup_export">Export JSON Backup</string>
+    <string name="vault_backup_import">Import JSON Backup</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Unlock Gemini 2.5 slab photo estimator, branded PDF quotes, mold vault &amp; multi-device cloud sync.</string>
+    <string name="studio_pro_active">Pro Unlocked</string>
+    <string name="plan_monthly_title">Monthly Studio</string>
+    <string name="plan_monthly_price">$3.99 / mo</string>
+    <string name="plan_yearly_title">Annual Best Value</string>
+    <string name="plan_yearly_price">$24.99 / yr</string>
+    <string name="plan_yearly_badge" formatted="false">BEST VALUE · SAVE 48%</string>
+    <string name="plan_lifetime_title">Lifetime Shop Unlock</string>
+    <string name="plan_lifetime_price">$49.99 once</string>
+    <string name="billing_subscribe_cta">Continue with Plan</string>
+    <string name="billing_restore">Restore Purchases</string>
+    <string name="billing_pending_msg">Purchase pending Play confirmation…</string>
+    <string name="billing_preview_switch">Preview Pro Tier (Offline/Test Mode)</string>
+    <string name="billing_preview_caption">Switches local entitlement between Free and Pro for testing without Play Billing charges.</string>
+
+    <string name="sync_section_title">Multi-Device Cloud Sync (Optional)</string>
+    <string name="sync_signed_out_desc" formatted="false">Works 100% offline. Sign in with Google only when you want tenant-isolated Firestore backup.</string>
+    <string name="sync_sign_in_google">Sign In with Google</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="sync_sign_out">Sign Out</string>
+    <string name="sync_last_time">Last synced: %1$s</string>
+    <string name="sync_status_offline">Offline / Local Preview Active</string>
+
+    <string name="prefs_section_title">Shop Appearance &amp; Defaults</string>
+    <string name="prefs_theme_label">Theme</string>
+    <string name="prefs_theme_system">System</string>
+    <string name="prefs_theme_light">Light</string>
+    <string name="prefs_theme_dark">Dark</string>
+    <string name="prefs_dynamic_color">Material You Dynamic Color</string>
+    <string name="prefs_privacy_policy">Privacy Policy</string>
+    <string name="prefs_version">Version %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+    <string name="pro_locked_message">This capability requires ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale Quick Mix</string>
+    <string name="widget_description">Shows latest epoxy ratio, Part A/B gram targets, and active pot-life countdown.</string>
+    <string name="widget_empty">Open ResinScale to mix a pour</string>
+    <string name="shortcut_river_short">River Pour</string>
+    <string name="shortcut_river_long">Open River Channel Pour Workbench</string>
+    <string name="shortcut_timer_short">Mix Timer</string>
+    <string name="shortcut_timer_long">Open Pot-Life Countdown Timer</string>
+</resources>

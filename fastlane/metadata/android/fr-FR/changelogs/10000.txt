@@ -1,0 +1,1 @@
+Première version 1.0.0 de ResinScale : coupe transversale interactive, calculateur stœchiométrique A/B, minuteur de vie en pot, exportations CSV/PDF et estimateur Gemini 2.5 Flash.

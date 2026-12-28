@@ -1,0 +1,12 @@
+ResinScale est un calculateur de résine époxy de précision et studio de profondeur de coulée pour artisans et artistes.
+
+Calculez fl oz exacts, mL, pouces cubes et grammes avant de couler une seule goutte — 100% hors ligne et sans publicité.
+
+FONCTIONNALITÉS CLÉS :
+• Moteur de moules multi-géométrie : canaux de rivière avec % de déplacement du bois, dalles rectangulaires, cylindres et sphères.
+• Coupe transversale interactive : visualisez les couches par rapport à la limite thermique sûre de chaque résine pour éviter l’emballement.
+• Rapports stœchiométriques : convertit les proportions 1:1, 2:1, 3:1 et 100:45 en cibles de balance exactes.
+• Notification de compte à rebours de vie en pot : ajustement de température ambiante, actions interactives et alertes haptiques.
+• Estimateur de vides photo Gemini 2.5 Flash (Pro) : analyse les photos de dalles pour estimer le pourcentage de vides et les couches.
+
+Sans connexion obligatoire, sans traceur et vos recettes restent sur votre appareil sauf si vous activez la synchro cloud.

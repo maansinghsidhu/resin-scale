@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Şeffaf Kehribar Döküm Stüdyosu</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Döküm Laboratuvarı</string>
+    <string name="nav_catalyst">Katalizör</string>
+    <string name="nav_vault">Kasa</string>
+    <string name="nav_studio">Stüdyo</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">İmperyal (in / fl oz)</string>
+    <string name="unit_metric">Metrik (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Reçine Sistemi</string>
+    <string name="resin_tabletop_1_1">Masa Üstü 1:1</string>
+    <string name="resin_deep_pour_2_1">Derin Döküm 2:1</string>
+    <string name="resin_casting_3_1">Döküm 3:1</string>
+    <string name="resin_high_build_100_45">Yüksek Katman 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Kalıp Geometrisi</string>
+    <string name="geom_river_channel">Nehir Kanalı</string>
+    <string name="geom_rectangular_slab">Dikdörtgen Plaka</string>
+    <string name="geom_cylinder">Silindir</string>
+    <string name="geom_sphere">Küre</string>
+    <string name="geom_custom_polygon">Özel Çokgen</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Proje Adı</string>
+    <string name="batch_title_default">Ceviz Nehir Yemek Masası Dökümü</string>
+    <string name="dim_length">Uzunluk</string>
+    <string name="dim_width">Genişlik</string>
+    <string name="dim_width_start">Kanal Başlangıç Genişliği</string>
+    <string name="dim_width_end">Kanal Bitiş Genişliği</string>
+    <string name="dim_depth">Döküm Derinliği</string>
+    <string name="dim_diameter">Çap</string>
+    <string name="dim_polygon_area">Kalıp Taban Alanı</string>
+    <string name="dim_wood_displacement" formatted="false">Ahşap Yer Değiştirme %</string>
+    <string name="dim_waste_margin" formatted="false">Karışım Fire Payı %</string>
+    <string name="dim_shop_temp">Atölye Sıcaklığı</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Katmanlı Döküm Kesiti</string>
+    <string name="canvas_subtitle">Termal kaçağın altında kalmak için derinliği sürükleyin veya katmanları bölün</string>
+    <string name="canvas_max_ceiling">Maks Güvenli Derinlik: %1$s</string>
+    <string name="canvas_layer_label">K%1$d · %2$s</string>
+    <string name="auto_split_layers">Katmanları Otomatik Böl</string>
+    <string name="layer_count_label">Döküm Katmanı: %1$d</string>
+    <string name="exotherm_safe">Güvenli Kürlenme Bölgesi</string>
+    <string name="exotherm_caution">Maks Derinliğe Yaklaşılıyor</string>
+    <string name="exotherm_danger">Eksoterm Riski — Dökümü Bölün</string>
+    <string name="exotherm_warning_detail">Tek geçişli %1$s, %2$s sınırını aşıyor (%3$s). %4$d döküme bölün.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Toplam Epoksi (fire dahil)</string>
+    <string name="output_part_a">A Kısmı Reçine</string>
+    <string name="output_part_b">B Kısmı Sertleştirici</string>
+    <string name="output_mix_ratio">Oran %1$s</string>
+    <string name="output_per_layer">Katman Başına (%1$d döküm)</string>
+    <string name="output_est_cogs">Parti Malzeme Maliyeti</string>
+    <string name="save_to_vault">Dökümü Kaydet</string>
+    <string name="open_catalyst_lab">Katalizör Laboratuvarını Aç</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 Plaka Boşluk Analizörü</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Boşluk %\'si, katman sayısı ve reçine bütçesi için canlı kenar plaka fotoğrafını + cetvel ölçeğini analiz edin</string>
+    <string name="ai_pick_photo">Plaka Fotoğrafı Seç</string>
+    <string name="ai_run_sample">Örnek Nehir Plakasını Analiz Et</string>
+    <string name="ai_analyzing">Gemini 2.5 Flash ile boşluk geometrisi tahmin ediliyor…</string>
+    <string name="ai_apply_to_workbench">Tahmini Çalışma Tezgahına Uygula</string>
+    <string name="ai_preview_badge">Çevrimdışı Önizleme Modu</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Canlı</string>
+    <string name="ai_result_summary">Boşluk: %1$.1f%% · %2$d katman · %3$s</string>
+    <string name="ai_error_fallback">Canlı bulut modeli kullanılamıyor; belirleyici atölye tahmini üretildi.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Stokiyometrik Karışım &amp; Tartı Hedefleri</string>
+    <string name="scale_tare_title">Dijital Terazi Dara Sıralaması</string>
+    <string name="scale_step_zero">1. Karıştırma kabını gram terazisinde daralayın</string>
+    <string name="scale_step_part_a">2. A Kısmı Reçineyi %1$.0f g\'a kadar dökün</string>
+    <string name="scale_step_part_b">3. Toplam %1$.0f g\'a ulaşana kadar B Kısmı Sertleştirici ekleyin</string>
+    <string name="pigment_section_title">Pigment, Mika &amp; Maliyet Hesabı</string>
+    <string name="pigment_mica_label">Mika Tozu Dozu</string>
+    <string name="pigment_alcohol_label">Alkol Mürekkebi Damlası</string>
+    <string name="cost_resin_per_kg">Reçine Kiti ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigment / Kalıp Hazırlığı ($)</string>
+    <string name="cost_total_batch">Toplam Parti Maliyeti</string>
+    <string name="cost_per_layer">Katman Başına Maliyet</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Çalışma Ömrü &amp; Jelleşme Geri Sayımı</string>
+    <string name="timer_effective_pot_life">Sıcaklık Ayarlı Çalışma Ömrü: %1$d dk</string>
+    <string name="timer_start">Çalışma Ömrü Sayacını Başlat</string>
+    <string name="timer_extend_5m">+5dk Uzat</string>
+    <string name="timer_mark_poured">Döküldü olarak İşaretle</string>
+    <string name="timer_running">Aktif Karışım Geri Sayımı</string>
+    <string name="timer_gel_warning">Jel aşamasına yaklaşılıyor — şimdi dökün!</string>
+    <string name="timer_complete">Çalışma süresi doldu — dökümü durdurun</string>
+    <string name="notif_channel_name">Çalışma Ömrü Karışım Sayacı</string>
+    <string name="notif_channel_desc">Uzatma ve döküldü eylemleriyle canlı epoksi çalışma ömrü geri sayımı</string>
+    <string name="notif_title">ResinScale Çalışma Ömrü Aktif</string>
+    <string name="notif_body">%1$s · Jellerden önce %2$d dk kaldı</string>
+    <string name="notif_action_extend">+5dk</string>
+    <string name="notif_action_poured">Döküldü</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Karışım Fişleri &amp; Müşteri Teslimatları</string>
+    <string name="export_mix_ticket">Karışım Fişini Paylaş</string>
+    <string name="export_csv">CSV Dökümünü Dışarı Aktar</string>
+    <string name="export_pdf_pro">Markalı PDF Teklifi Dışarı Aktar (Pro)</string>
+    <string name="export_success_msg">Paylaşım için %1$s hazırlandı</string>
+    <string name="export_error_msg">Dosya dışarı aktarılamadı: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Dökümleri, kalıpları veya reçine sistemlerini arayın…</string>
+    <string name="vault_tab_pours">Kaydedilen Dökümler</string>
+    <string name="vault_tab_systems">Reçine Sistemleri</string>
+    <string name="vault_tab_molds">Kalıp Kasası</string>
+    <string name="vault_empty_title">Henüz Kaydedilen Döküm Yok</string>
+    <string name="vault_empty_body">Atölye reçetenizi ve fire geçmişinizi oluşturmak için Döküm Laboratuvarı\'ndan bir döküm kaydedin.</string>
+    <string name="vault_empty_cta">Döküm Laboratuvarı\'na Git</string>
+    <string name="vault_load_pour">Yükle</string>
+    <string name="vault_delete_pour">Sil</string>
+    <string name="vault_confirm_delete_title">Kaydedilen Döküm Silinsin mi?</string>
+    <string name="vault_confirm_delete_body">\"%1$s\" yerel kasadan kalıcı olarak kaldırılsın mı?</string>
+    <string name="vault_add_mold">Özel Kalıp Ekle</string>
+    <string name="vault_waste_analytics_title">Pro Parti Fire Analitiği</string>
+    <string name="vault_waste_analytics_summary">Ort. fire: %1$.1f%% · Toplam dökülen: %2$.1f L · Tahmini tasarruf: $%3$.2f</string>
+    <string name="vault_backup_export">JSON Yedeğini Dışarı Aktar</string>
+    <string name="vault_backup_import">JSON Yedeğini İçeri Aktar</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Gemini 2.5 plaka foto tahmincisini, markalı PDF tekliflerini, kalıp kasasını ve çoklu cihaz bulut senkronizasyonunu açın.</string>
+    <string name="studio_pro_active">Pro Kilidi Açık</string>
+    <string name="plan_monthly_title">Aylık Stüdyo</string>
+    <string name="plan_monthly_price">$3.99 / ay</string>
+    <string name="plan_yearly_title">Yıllık En İyi Değer</string>
+    <string name="plan_yearly_price">$24.99 / yıl</string>
+    <string name="plan_yearly_badge" formatted="false">EN İYİ DEĞER · %48 TASARRUF</string>
+    <string name="plan_lifetime_title">Ömür Boyu Atölye Kilidi</string>
+    <string name="plan_lifetime_price">$49.99 tek seferlik</string>
+    <string name="billing_subscribe_cta">Plan ile Devam Et</string>
+    <string name="billing_restore">Satın Alımları Geri Yükle</string>
+    <string name="billing_pending_msg">Satın alma Play onayı bekleniyor…</string>
+    <string name="billing_preview_switch">Pro Seviyesini Önizle (Çevrimdışı/Test Modu)</string>
+    <string name="billing_preview_caption">Play Faturalandırma ücretleri olmadan test etmek için yerel yetkiyi Ücretsiz ve Pro arasında değiştirir.</string>
+
+    <string name="sync_section_title">Çoklu Cihaz Bulut Senkronizasyonu (İsteğe Bağlı)</string>
+    <string name="sync_signed_out_desc" formatted="false">%100 çevrimdışı çalışır. Yalnızca kiracı izole Firestore yedeği istediğinizde Google ile oturum açın.</string>
+    <string name="sync_sign_in_google">Google ile Oturum Aç</string>
+    <string name="sync_now">Şimdi Senkronize Et</string>
+    <string name="sync_sign_out">Oturumu Kapat</string>
+    <string name="sync_last_time">Son senkronizasyon: %1$s</string>
+    <string name="sync_status_offline">Çevrimdışı / Yerel Önizleme Aktif</string>
+
+    <string name="prefs_section_title">Atölye Görünümü &amp; Varsayılanları</string>
+    <string name="prefs_theme_label">Tema</string>
+    <string name="prefs_theme_system">Sistem</string>
+    <string name="prefs_theme_light">Açık</string>
+    <string name="prefs_theme_dark">Koyu</string>
+    <string name="prefs_dynamic_color">Material You Dinamik Renk</string>
+    <string name="prefs_privacy_policy">Gizlilik Politikası</string>
+    <string name="prefs_version">Sürüm %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_confirm">Onayla</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
+    <string name="pro_locked_message">Bu özellik ResinScale Pro gerektirir.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale Hızlı Karışım</string>
+    <string name="widget_description">En son epoksi oranını, A/B kısmı gram hedeflerini ve aktif çalışma ömrü geri sayımını gösterir.</string>
+    <string name="widget_empty">Döküm karıştırmak için ResinScale\'i açın</string>
+    <string name="shortcut_river_short">Nehir Dökümü</string>
+    <string name="shortcut_river_long">Nehir Kanalı Döküm Tezgahını Aç</string>
+    <string name="shortcut_timer_short">Karışım Sayacı</string>
+    <string name="shortcut_timer_long">Çalışma Ömrü Geri Sayım Sayacını Aç</string>
+</resources>

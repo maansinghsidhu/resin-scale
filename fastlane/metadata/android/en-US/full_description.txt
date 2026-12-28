@@ -1,0 +1,18 @@
+ResinScale is a precision epoxy resin calculator and pour-depth studio built for river-table woodworkers, countertop fabricators, and resin artists.
+
+Calculate exact fl oz, mL, cubic inches, and gram scale targets before you mix a single drop — with zero ads and full offline reliability.
+
+CORE EPOXY CALCULATOR (100% OFFLINE, ZERO ADS)
+• Multi-Geometry Mold Engine: Tapered river channels with live-edge wood displacement %, rectangular slabs, cylinders, spheres, and custom polygon footprints.
+• Interactive Layered Pour Cross-Section Canvas: Visualize pour layers against each resin system's max safe single-pour depth, spot exotherm thermal-runaway warnings early, and auto-split deep pours into safe layers.
+• Stoichiometric Weight & Volume Ratios: Accurately converts 1:1, 2:1, 3:1 volume and 100:45 weight ratios using Part A & Part B specific gravities into sequential digital scale tare targets.
+• Pot-Life & Gel-Time Countdown Notification: Ambient shop temperature adjusts pot life automatically, with a live foreground countdown notification offering +5m extend and Poured actions plus haptic gel alerts.
+• Pigment & COGS Breakdown: Estimate mica powder grams, alcohol ink drops, waste margin %, and per-layer material cost, then share mix tickets or formula-safe CSV spreadsheets.
+
+RESINSCALE PRO FEATURES
+• Gemini 2.5 Flash Slab Void Photo Estimator: Analyze a live-edge slab photo to estimate void percentage, channel width, and recommended pour layers.
+• Branded PDF Pour Quotes: Export client-ready multi-layer pour schedules and cost breakdowns.
+• Saved Mold Vault & Batch Waste Analytics: Store reusable molds and track shop waste efficiency.
+• Optional Multi-Device Cloud Sync: Sign in with Google for tenant-isolated Firestore backup whenever you choose.
+
+Privacy first: No forced login, no ad trackers, and your shop recipes stay on your device unless you opt into cloud sync.
