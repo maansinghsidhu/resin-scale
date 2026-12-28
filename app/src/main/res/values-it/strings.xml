@@ -131,7 +131,7 @@
     <string name="vault_load_pour">Carica</string>
     <string name="vault_delete_pour">Elimina</string>
     <string name="vault_confirm_delete_title">Eliminare Colata Salvata?</string>
-    <string name="vault_confirm_delete_body">Rimuovere permanentemente \"%1$s\" dall'archivio locale?</string>
+    <string name="vault_confirm_delete_body">Rimuovere permanentemente \"%1$s\" dall\'archivio locale?</string>
     <string name="vault_add_mold">Aggiungi Stampo Personalizzato</string>
     <string name="vault_waste_analytics_title">Analisi Scarti Lotti Pro</string>
     <string name="vault_waste_analytics_summary">Scarto medio: %1$.1f%% · Totale colato: %2$.1f L · Risparmio est.: $%3$.2f</string>
@@ -153,7 +153,7 @@
     <string name="billing_restore">Ripristina Acquisti</string>
     <string name="billing_pending_msg">Acquisto in attesa di conferma Play…</string>
     <string name="billing_preview_switch">Anteprima Livello Pro (Modalità Offline/Test)</string>
-    <string name="billing_preview_caption">Commuta l'abilitazione locale tra Free e Pro per il test senza addebiti Play Billing.</string>
+    <string name="billing_preview_caption">Commuta l\'abilitazione locale tra Free e Pro per il test senza addebiti Play Billing.</string>
 
     <string name="sync_section_title">Sincronizzazione Cloud Multi-Dispositivo (Opzionale)</string>
     <string name="sync_signed_out_desc" formatted="false">Funziona al 100% offline. Accedi con Google solo quando desideri un backup Firestore isolato per tenant.</string>
@@ -182,7 +182,7 @@
 
     <!-- Widget & Shortcuts -->
     <string name="widget_name">Mix Rapido ResinScale</string>
-    <string name="widget_description">Mostra l'ultimo rapporto epossidico, obiettivi grammi Parte A/B e conto alla rovescia pot-life.</string>
+    <string name="widget_description">Mostra l\'ultimo rapporto epossidico, obiettivi grammi Parte A/B e conto alla rovescia pot-life.</string>
     <string name="widget_empty">Apri ResinScale per miscelare una colata</string>
     <string name="shortcut_river_short">Colata Fiume</string>
     <string name="shortcut_river_long">Apri Banco Colata Canale Fiume</string>

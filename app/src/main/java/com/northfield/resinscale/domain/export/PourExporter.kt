@@ -151,52 +151,89 @@ object PourExporter {
         val doc = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
         val page = doc.startPage(pageInfo)
-        val canvas = page.canvas
+        val paints = createPdfPaints()
+        drawPdfHeader(page.canvas, input.projectTitle, paints)
+        val afterSpecY = drawPdfSpecs(page.canvas, input, result, paints, startY = 130f)
+        val afterScheduleY = drawPdfLayerSchedule(page.canvas, result, paints, startY = afterSpecY + 16f)
+        drawPdfCosts(page.canvas, result, paints, startY = afterScheduleY + 18f)
 
-        val headerPaint = Paint().apply {
+        doc.finishPage(page)
+        FileOutputStream(file).use { out ->
+            doc.writeTo(out)
+        }
+        doc.close()
+        return file
+    }
+
+    private data class PdfPaints(
+        val header: Paint,
+        val accent: Paint,
+        val title: Paint,
+        val subtitle: Paint,
+        val section: Paint,
+        val body: Paint,
+        val mono: Paint,
+    )
+
+    private fun createPdfPaints(): PdfPaints = PdfPaints(
+        header = Paint().apply {
             color = Color.rgb(14, 124, 134)
             style = Paint.Style.FILL
-        }
-        val accentPaint = Paint().apply {
+        },
+        accent = Paint().apply {
             color = Color.rgb(212, 140, 42)
             style = Paint.Style.FILL
-        }
-        val titlePaint = Paint().apply {
+        },
+        title = Paint().apply {
             color = Color.WHITE
             textSize = 20f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             isAntiAlias = true
-        }
-        val subtitlePaint = Paint().apply {
+        },
+        subtitle = Paint().apply {
             color = Color.rgb(230, 245, 247)
             textSize = 11f
             isAntiAlias = true
-        }
-        val sectionPaint = Paint().apply {
+        },
+        section = Paint().apply {
             color = Color.rgb(17, 24, 28)
             textSize = 13f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
             isAntiAlias = true
-        }
-        val bodyPaint = Paint().apply {
+        },
+        body = Paint().apply {
             color = Color.rgb(42, 54, 60)
             textSize = 11f
             isAntiAlias = true
-        }
-        val monoPaint = Paint().apply {
+        },
+        mono = Paint().apply {
             color = Color.rgb(17, 24, 28)
             textSize = 10.5f
             typeface = Typeface.MONOSPACE
             isAntiAlias = true
-        }
+        },
+    )
 
-        canvas.drawRect(0f, 0f, 595f, 88f, headerPaint)
-        canvas.drawRect(0f, 88f, 595f, 94f, accentPaint)
-        canvas.drawText("ResinScale Studio — Pour Quote & Schedule", 36f, 42f, titlePaint)
-        canvas.drawText("Project: ${input.projectTitle}", 36f, 66f, subtitlePaint)
+    private fun drawPdfHeader(
+        canvas: android.graphics.Canvas,
+        projectTitle: String,
+        paints: PdfPaints,
+    ) {
+        canvas.drawRect(0f, 0f, 595f, 88f, paints.header)
+        canvas.drawRect(0f, 88f, 595f, 94f, paints.accent)
+        canvas.drawText("ResinScale Studio — Pour Quote & Schedule", 36f, 42f, paints.title)
+        canvas.drawText("Project: $projectTitle", 36f, 66f, paints.subtitle)
+    }
 
-        var y = 130f
-        canvas.drawText("1. Resin System & Geometry Specification", 36f, y, sectionPaint)
+    private fun drawPdfSpecs(
+        canvas: android.graphics.Canvas,
+        input: PourCalculationInput,
+        result: PourCalculationResult,
+        paints: PdfPaints,
+        startY: Float,
+    ): Float {
+        var y = startY
+        canvas.drawText("1. Resin System & Geometry Specification", 36f, y, paints.section)
         y += 22f
         val specLines = listOf(
             "Resin System: ${input.resinSystem.name} (${input.resinSystem.brand})",
@@ -220,12 +257,20 @@ object PourExporter {
             ),
         )
         specLines.forEach { line ->
-            canvas.drawText(line, 36f, y, bodyPaint)
+            canvas.drawText(line, 36f, y, paints.body)
             y += 18f
         }
+        return y
+    }
 
-        y += 16f
-        canvas.drawText("2. Multi-Layer Pour & Thermal Safety Schedule", 36f, y, sectionPaint)
+    private fun drawPdfLayerSchedule(
+        canvas: android.graphics.Canvas,
+        result: PourCalculationResult,
+        paints: PdfPaints,
+        startY: Float,
+    ): Float {
+        var y = startY
+        canvas.drawText("2. Multi-Layer Pour & Thermal Safety Schedule", 36f, y, paints.section)
         y += 20f
         val exothermLine = String.format(
             Locale.US,
@@ -234,10 +279,9 @@ object PourExporter {
             result.passDepthMm,
             result.effectiveMaxDepthMm,
         )
-        canvas.drawText(exothermLine, 36f, y, bodyPaint)
+        canvas.drawText(exothermLine, 36f, y, paints.body)
         y += 22f
-
-        canvas.drawText("Layer   Depth(mm)   Vol(cm3)   Part A(g)   Part B(g)   Cure Wait", 36f, y, monoPaint)
+        canvas.drawText("Layer   Depth(mm)   Vol(cm3)   Part A(g)   Part B(g)   Cure Wait", 36f, y, paints.mono)
         y += 16f
         result.layers.take(15).forEach { layer ->
             val row = String.format(
@@ -250,12 +294,20 @@ object PourExporter {
                 layer.partBGrams,
                 layer.cureWaitHours,
             )
-            canvas.drawText(row, 36f, y, monoPaint)
+            canvas.drawText(row, 36f, y, paints.mono)
             y += 16f
         }
+        return y
+    }
 
-        y += 18f
-        canvas.drawText("3. Material Costing (COGS)", 36f, y, sectionPaint)
+    private fun drawPdfCosts(
+        canvas: android.graphics.Canvas,
+        result: PourCalculationResult,
+        paints: PdfPaints,
+        startY: Float,
+    ) {
+        var y = startY
+        canvas.drawText("3. Material Costing (COGS)", 36f, y, paints.section)
         y += 20f
         canvas.drawText(
             String.format(
@@ -267,15 +319,8 @@ object PourExporter {
             ),
             36f,
             y,
-            bodyPaint,
+            paints.body,
         )
-
-        doc.finishPage(page)
-        FileOutputStream(file).use { out ->
-            doc.writeTo(out)
-        }
-        doc.close()
-        return file
     }
 
     fun exportVaultJson(pours: List<SavedPourRecord>): String {

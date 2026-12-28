@@ -48,6 +48,18 @@ enum class WorkbenchStation {
     STUDIO,
 }
 
+enum class PourNumericField {
+    LENGTH,
+    WIDTH_START,
+    WIDTH_END,
+    DEPTH,
+    DIAMETER,
+    POLYGON_AREA,
+    WOOD_DISPLACEMENT,
+    WASTE_MARGIN,
+    SHOP_TEMP,
+}
+
 data class PourInputFields(
     val projectTitle: String = "Walnut River Dining Pour",
     val lengthText: String = "48.0",
@@ -205,52 +217,60 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
         recalculate(current.input.copy(projectTitle = title), current.fields.copy(projectTitle = title))
     }
 
-    fun updateLengthText(text: String) {
+    fun updateNumericField(field: PourNumericField, text: String) {
         val current = _uiState.value
         val parsed = text.toDoubleOrNull()
-        val lengthMm = if (parsed != null) {
-            if (current.input.unitSystem == UnitSystem.IMPERIAL) {
-                ResinCalculatorEngine.inchesToMm(parsed)
-            } else {
-                parsed
-            }
-        } else {
-            current.input.lengthMm
+        val unit = current.input.unitSystem
+        val nextInput = when (field) {
+            PourNumericField.LENGTH -> current.input.copy(
+                lengthMm = parsed?.let { toMm(it, unit) } ?: current.input.lengthMm,
+            )
+            PourNumericField.WIDTH_START -> current.input.copy(
+                widthStartMm = parsed?.let { toMm(it, unit) } ?: current.input.widthStartMm,
+            )
+            PourNumericField.WIDTH_END -> current.input.copy(
+                widthEndMm = parsed?.let { toMm(it, unit) } ?: current.input.widthEndMm,
+            )
+            PourNumericField.DEPTH -> current.input.copy(
+                depthMm = parsed?.let { toMm(it, unit) } ?: current.input.depthMm,
+            )
+            PourNumericField.DIAMETER -> current.input.copy(
+                diameterMm = parsed?.let { toMm(it, unit) } ?: current.input.diameterMm,
+            )
+            PourNumericField.POLYGON_AREA -> current.input.copy(
+                polygonAreaCm2 = parsed?.let {
+                    if (unit == UnitSystem.IMPERIAL) it * 6.4516 else it
+                } ?: current.input.polygonAreaCm2,
+            )
+            PourNumericField.WOOD_DISPLACEMENT -> current.input.copy(
+                woodDisplacementPct = parsed?.coerceIn(0.0, 95.0) ?: current.input.woodDisplacementPct,
+            )
+            PourNumericField.WASTE_MARGIN -> current.input.copy(
+                wasteMarginPct = parsed?.coerceIn(0.0, 50.0) ?: current.input.wasteMarginPct,
+            )
+            PourNumericField.SHOP_TEMP -> current.input.copy(
+                shopTempCelsius = parsed?.let {
+                    val tempC = if (unit == UnitSystem.IMPERIAL) {
+                        ResinCalculatorEngine.fahrenheitToCelsius(it)
+                    } else {
+                        it
+                    }
+                    tempC.coerceIn(5.0, 45.0)
+                } ?: current.input.shopTempCelsius,
+            )
         }
-        recalculate(
-            current.input.copy(lengthMm = lengthMm),
-            current.fields.copy(lengthText = text),
-        )
-    }
-
-    fun updateWidthStartText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val mm = if (parsed != null) toMm(parsed, current.input.unitSystem) else current.input.widthStartMm
-        recalculate(
-            current.input.copy(widthStartMm = mm),
-            current.fields.copy(widthStartText = text),
-        )
-    }
-
-    fun updateWidthEndText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val mm = if (parsed != null) toMm(parsed, current.input.unitSystem) else current.input.widthEndMm
-        recalculate(
-            current.input.copy(widthEndMm = mm),
-            current.fields.copy(widthEndText = text),
-        )
-    }
-
-    fun updateDepthText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val mm = if (parsed != null) toMm(parsed, current.input.unitSystem) else current.input.depthMm
-        recalculate(
-            current.input.copy(depthMm = mm),
-            current.fields.copy(depthText = text),
-        )
+        val nextFields = when (field) {
+            PourNumericField.LENGTH -> current.fields.copy(lengthText = text)
+            PourNumericField.WIDTH_START -> current.fields.copy(widthStartText = text)
+            PourNumericField.WIDTH_END -> current.fields.copy(widthEndText = text)
+            PourNumericField.DEPTH -> current.fields.copy(depthText = text)
+            PourNumericField.DIAMETER -> current.fields.copy(diameterText = text)
+            PourNumericField.POLYGON_AREA -> current.fields.copy(polygonAreaText = text)
+            PourNumericField.WOOD_DISPLACEMENT -> current.fields.copy(woodDisplacementText = text)
+            PourNumericField.WASTE_MARGIN -> current.fields.copy(wasteMarginText = text)
+            PourNumericField.SHOP_TEMP -> current.fields.copy(shopTempText = text)
+        }
+        recalculate(nextInput, nextFields)
     }
 
     fun scrubDepthMm(depthMm: Double) {
@@ -263,66 +283,6 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
         recalculate(
             current.input.copy(depthMm = depthMm),
             current.fields.copy(depthText = depthText),
-        )
-    }
-
-    fun updateDiameterText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val mm = if (parsed != null) toMm(parsed, current.input.unitSystem) else current.input.diameterMm
-        recalculate(
-            current.input.copy(diameterMm = mm),
-            current.fields.copy(diameterText = text),
-        )
-    }
-
-    fun updatePolygonAreaText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val areaCm2 = if (parsed != null) {
-            if (current.input.unitSystem == UnitSystem.IMPERIAL) parsed * 6.4516 else parsed
-        } else {
-            current.input.polygonAreaCm2
-        }
-        recalculate(
-            current.input.copy(polygonAreaCm2 = areaCm2),
-            current.fields.copy(polygonAreaText = text),
-        )
-    }
-
-    fun updateWoodDisplacementText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()?.coerceIn(0.0, 95.0) ?: current.input.woodDisplacementPct
-        recalculate(
-            current.input.copy(woodDisplacementPct = parsed),
-            current.fields.copy(woodDisplacementText = text),
-        )
-    }
-
-    fun updateWasteMarginText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()?.coerceIn(0.0, 50.0) ?: current.input.wasteMarginPct
-        recalculate(
-            current.input.copy(wasteMarginPct = parsed),
-            current.fields.copy(wasteMarginText = text),
-        )
-    }
-
-    fun updateShopTempText(text: String) {
-        val current = _uiState.value
-        val parsed = text.toDoubleOrNull()
-        val tempC = if (parsed != null) {
-            if (current.input.unitSystem == UnitSystem.IMPERIAL) {
-                ResinCalculatorEngine.fahrenheitToCelsius(parsed)
-            } else {
-                parsed
-            }
-        } else {
-            current.input.shopTempCelsius
-        }
-        recalculate(
-            current.input.copy(shopTempCelsius = tempC.coerceIn(5.0, 45.0)),
-            current.fields.copy(shopTempText = text),
         )
     }
 

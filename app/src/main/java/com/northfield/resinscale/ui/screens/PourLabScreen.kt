@@ -54,6 +54,7 @@ import com.northfield.resinscale.R
 import com.northfield.resinscale.domain.model.MoldGeometry
 import com.northfield.resinscale.domain.model.ResinSystem
 import com.northfield.resinscale.domain.model.UnitSystem
+import com.northfield.resinscale.ui.PourNumericField
 import com.northfield.resinscale.ui.ResinWorkbenchUiState
 import com.northfield.resinscale.ui.components.PourDepthCrossSectionCanvas
 import com.northfield.resinscale.ui.theme.MonoNumericLarge
@@ -69,16 +70,8 @@ fun PourLabScreen(
     onSelectGeometry: (MoldGeometry) -> Unit,
     onToggleUnit: () -> Unit,
     onTitleChange: (String) -> Unit,
-    onLengthChange: (String) -> Unit,
-    onWidthStartChange: (String) -> Unit,
-    onWidthEndChange: (String) -> Unit,
-    onDepthChange: (String) -> Unit,
+    onNumericFieldChange: (PourNumericField, String) -> Unit,
     onScrubDepthMm: (Double) -> Unit,
-    onDiameterChange: (String) -> Unit,
-    onPolygonAreaChange: (String) -> Unit,
-    onWoodDispChange: (String) -> Unit,
-    onWasteChange: (String) -> Unit,
-    onTempChange: (String) -> Unit,
     onAutoSplitLayers: () -> Unit,
     onSavePour: () -> Unit,
     onOpenCatalyst: () -> Unit,
@@ -375,7 +368,7 @@ fun PourLabScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             NumericField(
                                 value = state.fields.lengthText,
-                                onValueChange = onLengthChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.LENGTH, it) },
                                 label = "${stringResource(R.string.dim_length)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -383,7 +376,7 @@ fun PourLabScreen(
                             )
                             NumericField(
                                 value = state.fields.depthText,
-                                onValueChange = onDepthChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.DEPTH, it) },
                                 label = "${stringResource(R.string.dim_depth)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -393,7 +386,7 @@ fun PourLabScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             NumericField(
                                 value = state.fields.widthStartText,
-                                onValueChange = onWidthStartChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.WIDTH_START, it) },
                                 label = "${stringResource(R.string.dim_width_start)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -401,7 +394,7 @@ fun PourLabScreen(
                             )
                             NumericField(
                                 value = state.fields.widthEndText,
-                                onValueChange = onWidthEndChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.WIDTH_END, it) },
                                 label = "${stringResource(R.string.dim_width_end)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -413,7 +406,7 @@ fun PourLabScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             NumericField(
                                 value = state.fields.lengthText,
-                                onValueChange = onLengthChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.LENGTH, it) },
                                 label = "${stringResource(R.string.dim_length)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -421,7 +414,7 @@ fun PourLabScreen(
                             )
                             NumericField(
                                 value = state.fields.widthStartText,
-                                onValueChange = onWidthStartChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.WIDTH_START, it) },
                                 label = "${stringResource(R.string.dim_width)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -430,7 +423,7 @@ fun PourLabScreen(
                         }
                         NumericField(
                             value = state.fields.depthText,
-                            onValueChange = onDepthChange,
+                            onValueChange = { onNumericFieldChange(PourNumericField.DEPTH, it) },
                             label = "${stringResource(R.string.dim_depth)} ($linearUnit)",
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -441,7 +434,7 @@ fun PourLabScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             NumericField(
                                 value = state.fields.diameterText,
-                                onValueChange = onDiameterChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.DIAMETER, it) },
                                 label = "${stringResource(R.string.dim_diameter)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -449,7 +442,7 @@ fun PourLabScreen(
                             )
                             NumericField(
                                 value = state.fields.depthText,
-                                onValueChange = onDepthChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.DEPTH, it) },
                                 label = "${stringResource(R.string.dim_depth)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -460,7 +453,7 @@ fun PourLabScreen(
                     MoldGeometry.SPHERE -> {
                         NumericField(
                             value = state.fields.diameterText,
-                            onValueChange = onDiameterChange,
+                            onValueChange = { onNumericFieldChange(PourNumericField.DIAMETER, it) },
                             label = "${stringResource(R.string.dim_diameter)} ($linearUnit)",
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -471,7 +464,7 @@ fun PourLabScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             NumericField(
                                 value = state.fields.polygonAreaText,
-                                onValueChange = onPolygonAreaChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.POLYGON_AREA, it) },
                                 label = "${stringResource(R.string.dim_polygon_area)} ($areaUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -479,7 +472,7 @@ fun PourLabScreen(
                             )
                             NumericField(
                                 value = state.fields.depthText,
-                                onValueChange = onDepthChange,
+                                onValueChange = { onNumericFieldChange(PourNumericField.DEPTH, it) },
                                 label = "${stringResource(R.string.dim_depth)} ($linearUnit)",
                                 modifier = Modifier
                                     .weight(1f)
@@ -492,7 +485,7 @@ fun PourLabScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     NumericField(
                         value = state.fields.woodDisplacementText,
-                        onValueChange = onWoodDispChange,
+                        onValueChange = { onNumericFieldChange(PourNumericField.WOOD_DISPLACEMENT, it) },
                         label = stringResource(R.string.dim_wood_displacement),
                         modifier = Modifier
                             .weight(1f)
@@ -500,7 +493,7 @@ fun PourLabScreen(
                     )
                     NumericField(
                         value = state.fields.wasteMarginText,
-                        onValueChange = onWasteChange,
+                        onValueChange = { onNumericFieldChange(PourNumericField.WASTE_MARGIN, it) },
                         label = stringResource(R.string.dim_waste_margin),
                         modifier = Modifier
                             .weight(1f)
@@ -508,7 +501,7 @@ fun PourLabScreen(
                     )
                     NumericField(
                         value = state.fields.shopTempText,
-                        onValueChange = onTempChange,
+                        onValueChange = { onNumericFieldChange(PourNumericField.SHOP_TEMP, it) },
                         label = "${stringResource(R.string.dim_shop_temp)} ($tempUnit)",
                         modifier = Modifier
                             .weight(1f)
