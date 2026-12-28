@@ -1,3 +1,4 @@
+import com.diffplug.spotless.LineEnding
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
@@ -139,25 +140,32 @@ detekt {
 }
 
 spotless {
+    lineEndings = LineEnding.UNIX
     kotlin {
         target("src/**/*.kt")
         targetExclude("**/build/**/*.kt")
-        ktlint("1.3.1").editorConfigOverride(
+        ktlint("1.4.1").editorConfigOverride(
             mapOf(
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "max_line_length" to "120",
                 "ktlint_standard_no-wildcard-imports" to "disabled",
-                "ktlint_standard_function-naming" to "disabled",
-                "ktlint_standard_max-line-length" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
                 "ktlint_standard_argument-list-wrapping" to "disabled",
                 "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_string-template-indent" to "disabled",
                 "ktlint_standard_property-naming" to "disabled",
+                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+                "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
             ),
         )
     }
     kotlinGradle {
         target("*.kts")
-        ktlint("1.3.1").editorConfigOverride(
+        ktlint("1.4.1").editorConfigOverride(
             mapOf(
-                "ktlint_standard_max-line-length" to "disabled",
+                "max_line_length" to "120",
+                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
             ),
         )
     }
