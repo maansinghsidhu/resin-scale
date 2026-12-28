@@ -83,14 +83,13 @@ abstract class ResinDatabase : RoomDatabase() {
         @Volatile
         private var instance: ResinDatabase? = null
 
-        fun getInstance(context: Context): ResinDatabase {
-            return instance ?: synchronized(this) {
+        fun getInstance(context: Context): ResinDatabase =
+            instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     ResinDatabase::class.java,
                     "resin_scale.db",
                 ).build().also { instance = it }
             }
-        }
     }
 }
