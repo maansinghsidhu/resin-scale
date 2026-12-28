@@ -24,10 +24,10 @@ appId: com.northfield.resinscale
     direction: DOWN
 - tapOn:
     id: "ai_sample_analyze_button"
-- extendedWaitUntil:
-    visible:
+- scrollUntilVisible:
+    element:
       id: "ai_apply_estimate_button"
-    timeout: 8000
+    direction: DOWN
 - tapOn:
     id: "ai_apply_estimate_button"
 - tapOn:
