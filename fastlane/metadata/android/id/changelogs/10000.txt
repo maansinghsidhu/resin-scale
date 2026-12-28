@@ -1,0 +1,1 @@
+Rilis awal ResinScale dengan dukungan multi-bahasa lengkap, kalkulator epoksi presisi, dan analisis void lempengan Gemini 2.5 Flash.

@@ -1,0 +1,11 @@
+ResinScale, nehir masası ahşap işçileri, reçine sanatçıları ve atölye imalatçıları için hassas bir epoksi reçine hesaplayıcısı, stokiometrik A/B Kısmı gram terazi dönüştürücüsü ve katmanlı döküm derinliği egzoz tezgahıdır.
+
+TEMEL ÖZELLİKLER:
+- İnteraktif Katmanlı Döküm Kesit Tuvali: Her reçine sisteminin termal egzoz sınırının güvenli bir şekilde altında kalmak için döküm derinliğini sürükleyin veya otomatik olarak bölün.
+- Çoklu Geometri Motoru: Nehir kanalları (doğal kenarlı trapez profiller), dikdörtgen plakalar, silindirler, küreler ve özel çokgenler.
+- A/B Kısmı Terazi Dönüştürücü: 1:1, 2:1, 3:1 hacim ve 100:45 ağırlık oranlarını tam gram terazi hedeflerine dönüştürür.
+- Çalışma Ömrü &amp; Jel Süresi Geri Sayımı: +5dk ve Döküldü bildirim eylemleriyle sıcaklık ayarlı çalışma süresi.
+- Gemini 2.5 Flash Plaka Boşluk Analizörü (Pro): Plaka fotoğrafından nehir boşluğu %'sini ve döküm planını tahmin eder.
+- Karışım Fişi Dışa Aktarımları ve İsteğe Bağlı Bulut Senkronizasyonu.
+
+Sıfır reklamla %100 çevrimdışı çalışır. Epoksi dökümlerinizi bugün mükemmelleştirin!

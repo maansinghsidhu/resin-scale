@@ -1,0 +1,18 @@
+ResinScale è un calcolatore di resina epossidica di precisione e uno studio di profondità di colata per falegnami di tavoli fiume, fabbricanti di piani e artisti della resina.
+
+Calcola fl oz, ml, pollici cubi e obiettivi in grammi esatti prima di miscelare una sola goccia — con affidabilità offline al 100% e zero annunci.
+
+CALCOLATORE EPOSSIDICO PRINCIPALE (100% OFFLINE, ZERO ANNUNCI)
+• Motore stampi multi-geometria: Canali fiume con sformo e dislocamento legno %, lastre rettangolari, cilindri, sfere e poligoni personalizzati.
+• Sezione trasversale colata a strati interattiva: Visualizza gli strati rispetto alla profondità massima sicura, individua i rischi termici e suddividi i colate profonde.
+• Rapporti stechiometrici di peso e volume: Converte accuratamente rapporti 1:1, 2:1, 3:1 e 100:45 in obiettivi di tara su bilancia digitale.
+• Conto alla rovescia pot-life: La temperatura regola automaticamente il tempo di lavorazione con notifiche live foreground, estensione +5m e azioni di colata.
+• Analisi pigmenti e costi: Stima polvere di mica, inchiostro alcolico, scarto % e costo materiali per strato, condividendo ticket o file CSV.
+
+FUNZIONALITÀ RESINSCALE PRO
+• Estimatore vuoti lastra Gemini 2.5 Flash: Analizza la foto di una lastra per stimare vuoti, larghezza canale e strati consigliati.
+• Preventivi PDF personalizzati: Esporta programmi di colata multi-strato pronti per il cliente.
+• Archivio stampi salvati & analisi scarti: Memorizza stampi riutilizzabili e monitora l'efficienza.
+• Sincronizzazione cloud facoltativa: Accedi con Google per il backup Firestore isolato.
+
+Privacy al primo posto: Nessun login forzato, nessun tracker pubblicitario e le tue ricette rimangono sul tuo dispositivo.

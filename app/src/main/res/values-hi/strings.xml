@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">पारदर्शी एम्बर डालना स्टूडियो</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">पोर लैब</string>
+    <string name="nav_catalyst">कैटलिस्ट</string>
+    <string name="nav_vault">वॉल्ट</string>
+    <string name="nav_studio">स्टूडियो</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">इंपीरियल (in / fl oz)</string>
+    <string name="unit_metric">मैट्रिक (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">रेज़िन सिस्टम</string>
+    <string name="resin_tabletop_1_1">टेबलटॉप 1:1</string>
+    <string name="resin_deep_pour_2_1">डीप पोर 2:1</string>
+    <string name="resin_casting_3_1">कास्टिंग 3:1</string>
+    <string name="resin_high_build_100_45">हाई-बिल्ड 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">मोल्ड ज्यामिति</string>
+    <string name="geom_river_channel">रिवर चैनल</string>
+    <string name="geom_rectangular_slab">आयताकार स्लैब</string>
+    <string name="geom_cylinder">सिलेंडर</string>
+    <string name="geom_sphere">गोला (Sphere)</string>
+    <string name="geom_custom_polygon">कस्टम बहुभुज</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">प्रोजेक्ट शीर्षक</string>
+    <string name="batch_title_default">अखरोट रिवर डाइनिंग पोर</string>
+    <string name="dim_length">लंबाई</string>
+    <string name="dim_width">चौड़ाई</string>
+    <string name="dim_width_start">चैनल प्रारंभ चौड़ाई</string>
+    <string name="dim_width_end">चैनल अंत चौड़ाई</string>
+    <string name="dim_depth">डालने की गहराई</string>
+    <string name="dim_diameter">व्यास</string>
+    <string name="dim_polygon_area">मोल्ड फुटप्रिंट क्षेत्र</string>
+    <string name="dim_wood_displacement" formatted="false">लकड़ी विस्थापन %</string>
+    <string name="dim_waste_margin" formatted="false">मिश्रण अपशिष्ट मार्जिन %</string>
+    <string name="dim_shop_temp">शॉप तापमान</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">स्तरित पोर क्रॉस-सेक्शन</string>
+    <string name="canvas_subtitle">थर्मल रनवे से नीचे रहने के लिए गहराई खींचें या परतें विभाजित करें</string>
+    <string name="canvas_max_ceiling">अधिकतम सुरक्षित गहराई: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">ऑटो-स्प्लिट परतें</string>
+    <string name="layer_count_label">पोर परतें: %1$d</string>
+    <string name="exotherm_safe">सुरक्षित इलाज ज़ोन</string>
+    <string name="exotherm_caution">अधिकतम गहराई के करीब</string>
+    <string name="exotherm_danger">एक्सोथर्म जोखिम — स्प्लिट पोर</string>
+    <string name="exotherm_warning_detail">सिंगल पास %1$s, %2$s सीमा (%3$s) से अधिक है। %4$d पोर में विभाजित करें।</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">कुल एपॉक्सी (अपशिष्ट सहित)</string>
+    <string name="output_part_a">पार्ट ए रेज़िन</string>
+    <string name="output_part_b">पार्ट बी हार्डनर</string>
+    <string name="output_mix_ratio">अनुपात %1$s</string>
+    <string name="output_per_layer">प्रति परत (%1$d पोर)</string>
+    <string name="output_est_cogs">बैच सामग्री लागत</string>
+    <string name="save_to_vault">पोर सहेजें</string>
+    <string name="open_catalyst_lab">कैटलिस्ट लैब खोलें</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">जेमिनी 2.5 स्लैब वॉयड विश्लेषक</string>
+    <string name="ai_analyzer_subtitle" formatted="false">वॉयड %, परत संख्या और रेज़िन बजट के लिए लाइव-एज स्लैब फोटो + स्केल विश्लेषण करें</string>
+    <string name="ai_pick_photo">स्लैब फोटो चुनें</string>
+    <string name="ai_run_sample">नमूना रिवर स्लैब विश्लेषित करें</string>
+    <string name="ai_analyzing">जेमिनी 2.5 फ्लैश के साथ वॉयड ज्यामिति का अनुमान लगाया जा रहा है…</string>
+    <string name="ai_apply_to_workbench">वर्कबेंच पर अनुमान लागू करें</string>
+    <string name="ai_preview_badge">ऑफ़लाइन पूर्वावलोकन मोड</string>
+    <string name="ai_live_badge">जेमिनी 2.5 फ्लैश लाइव</string>
+    <string name="ai_result_summary">वॉयड: %1$.1f%% · %2$d परतें · %3$s</string>
+    <string name="ai_error_fallback">लाइव क्लाउड मॉडल अनुपलब्ध; deterministic शॉप अनुमान उत्पन्न किया गया।</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">स्टॉइकोमेट्रिक मिश्रण और स्केल लक्ष्य</string>
+    <string name="scale_tare_title">डिजिटल स्केल टेयर अनुक्रम</string>
+    <string name="scale_step_zero">1. ग्राम स्केल पर मिक्सिंग बाल्टी को शून्य करें</string>
+    <string name="scale_step_part_a">2. पार्ट ए रेज़िन को %1$.0f g तक डालें</string>
+    <string name="scale_step_part_b">3. कुल %1$.0f g तक पार्ट बी हार्डनर मिलाएं</string>
+    <string name="pigment_section_title">पिगमेंट, मीका और COGS लागत</string>
+    <string name="pigment_mica_label">मीका पाउडर खुराक</string>
+    <string name="pigment_alcohol_label">अल्कोहॉल इंक बूंदें</string>
+    <string name="cost_resin_per_kg">रेज़िन किट ($ / kg)</string>
+    <string name="cost_pigment_per_batch">पिगमेंट / मोल्ड तैयारी ($)</string>
+    <string name="cost_total_batch">कुल बैच COGS</string>
+    <string name="cost_per_layer">लागत / परत</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">पॉट-लाइफ और जेल-टाइम काउंटडाउन</string>
+    <string name="timer_effective_pot_life">तापमान-समायोजित पॉट लाइफ: %1$d मिनट</string>
+    <string name="timer_start">पॉट-लाइफ टाइमर प्रारंभ करें</string>
+    <string name="timer_extend_5m">+5m बढ़ाएं</string>
+    <string name="timer_mark_poured">डाला गया चिह्नित करें</string>
+    <string name="timer_running">सक्रिय मिक्स काउंटडाउन</string>
+    <string name="timer_gel_warning">जेल चरण निकट — अभी डालें!</string>
+    <string name="timer_complete">पॉट लाइफ समाप्त — डालना बंद करें</string>
+    <string name="notif_channel_name">पॉट-लाइफ मिक्स टाइमर</string>
+    <string name="notif_channel_desc">विस्तार और पोर एक्शन के साथ लाइव एपॉक्सी पॉट-लाइफ काउंटडाउन</string>
+    <string name="notif_title">ResinScale पॉट-लाइफ सक्रिय</string>
+    <string name="notif_body">%1$s · जेल से पहले %2$d मिनट शेष</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">डाला गया</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">मिक्स टिकट और क्लाइंट डिलिवरेबल्स</string>
+    <string name="export_mix_ticket">मिक्स टिकट साझा करें</string>
+    <string name="export_csv">CSV ब्रेकडाउन निर्यात करें</string>
+    <string name="export_pdf_pro">ब्रांडेड PDF कोट निर्यात करें (Pro)</string>
+    <string name="export_success_msg">साझा करने के लिए %1$s तैयार किया गया</string>
+    <string name="export_error_msg">फ़ाइल निर्यात नहीं की जा सकी: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">पोर, मोल्ड या रेज़िन सिस्टम खोजें…</string>
+    <string name="vault_tab_pours">सहेजे गए पोर</string>
+    <string name="vault_tab_systems">रेज़िन सिस्टम</string>
+    <string name="vault_tab_molds">मोल्ड वॉल्ट</string>
+    <string name="vault_empty_title">अभी तक कोई पोर सहेजा नहीं गया</string>
+    <string name="vault_empty_body">अपनी शॉप रेसिपी और अपशिष्ट इतिहास बनाने के लिए पोर लैब से एक पोर सहेजें।</string>
+    <string name="vault_empty_cta">पोर लैब पर जाएं</string>
+    <string name="vault_load_pour">लोड करें</string>
+    <string name="vault_delete_pour">हटाएं</string>
+    <string name="vault_confirm_delete_title">सहेजा गया पोर हटाएं?</string>
+    <string name="vault_confirm_delete_body">स्थानीय वॉल्ट से स्थायी रूप से \"%1$s\" हटाएं?</string>
+    <string name="vault_add_mold">कस्टम मोल्ड जोड़ें</string>
+    <string name="vault_waste_analytics_title">प्रो बैच अपशिष्ट विश्लेषिकी</string>
+    <string name="vault_waste_analytics_summary">औसत अपशिष्ट: %1$.1f%% · कुल डाला गया: %2$.1f L · अनुमानित बचत: $%3$.2f</string>
+    <string name="vault_backup_export">JSON बैकअप निर्यात करें</string>
+    <string name="vault_backup_import">JSON बैकअप आयात करें</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">जेमिनी 2.5 स्लैब फोटो एस्टीमेटर, ब्रांडेड PDF कोट, मोल्ड वॉल्ट और मल्टी-डिवाइस क्लाउड सिंक अनलॉक करें।</string>
+    <string name="studio_pro_active">प्रो अनलॉक किया गया</string>
+    <string name="plan_monthly_title">मासिक स्टूडियो</string>
+    <string name="plan_monthly_price">$3.99 / माह</string>
+    <string name="plan_yearly_title">वार्षिक सर्वोत्तम मूल्य</string>
+    <string name="plan_yearly_price">$24.99 / वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">सर्वोत्तम मूल्य · 48% बचाएं</string>
+    <string name="plan_lifetime_title">आजीवन शॉप अनलॉक</string>
+    <string name="plan_lifetime_price">$49.99 एक बार</string>
+    <string name="billing_subscribe_cta">योजना के साथ जारी रखें</string>
+    <string name="billing_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="billing_pending_msg">प्ले पुष्टिकरण लंबित…</string>
+    <string name="billing_preview_switch">प्रो टियर पूर्वावलोकन (ऑफ़लाइन/टेस्ट मोड)</string>
+    <string name="billing_preview_caption">प्ले बिलिंग शुल्क के बिना परीक्षण के लिए Free और Pro के बीच स्थानीय हकदारी स्विच करता है।</string>
+
+    <string name="sync_section_title">मल्टी-डिवाइस क्लाउड सिंक (वैकल्पिक)</string>
+    <string name="sync_signed_out_desc" formatted="false">100% ऑफ़लाइन काम करता है। जब आपको टेनेंट-आइसोलेटेड Firestore बैकअप चाहिए, तभी Google से साइन इन करें।</string>
+    <string name="sync_sign_in_google">Google से साइन इन करें</string>
+    <string name="sync_now">अभी सिंक करें</string>
+    <string name="sync_sign_out">साइन आउट</string>
+    <string name="sync_last_time">अंतिम सिंक: %1$s</string>
+    <string name="sync_status_offline">ऑफ़लाइन / स्थानीय पूर्वावलोकन सक्रिय</string>
+
+    <string name="prefs_section_title">शॉप उपस्थिति औरdefaults</string>
+    <string name="prefs_theme_label">थीम</string>
+    <string name="prefs_theme_system">सिस्टम</string>
+    <string name="prefs_theme_light">लाइट</string>
+    <string name="prefs_theme_dark">डार्क</string>
+    <string name="prefs_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="prefs_privacy_policy">गोपनीयता नीति</string>
+    <string name="prefs_version">संस्करण %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_upgrade_pro">प्रो में अपग्रेड करें</string>
+    <string name="pro_locked_message">इस क्षमता के लिए ResinScale Pro की आवश्यकता है।</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale क्विक मिक्स</string>
+    <string name="widget_description">नवीनतम एपॉक्सी अनुपात, पार्ट A/B ग्राम लक्ष्य और सक्रिय पॉट-लाइफ काउंटडाउन दिखाता है।</string>
+    <string name="widget_empty">पोर मिलाने के लिए ResinScale खोलें</string>
+    <string name="shortcut_river_short">रिवर पोर</string>
+    <string name="shortcut_river_long">रिवर चैनल पोर वर्कबेंच खोलें</string>
+    <string name="shortcut_timer_short">मिक्स टाइमर</string>
+    <string name="shortcut_timer_long">पॉट-लाइफ काउंटडाउन टाइमर खोलें</string>
+</resources>

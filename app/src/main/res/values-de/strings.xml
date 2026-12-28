@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Durchsichtiges Bernstein-Gießstudio</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Gießlabor</string>
+    <string name="nav_catalyst">Katalysator</string>
+    <string name="nav_vault">Tresor</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperial (in / fl oz)</string>
+    <string name="unit_metric">Metrisch (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Harzsystem</string>
+    <string name="resin_tabletop_1_1">Plattenbeschichtung 1:1</string>
+    <string name="resin_deep_pour_2_1">Tiefguss 2:1</string>
+    <string name="resin_casting_3_1">Formguss 3:1</string>
+    <string name="resin_high_build_100_45">Hochaufbau 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Formgeometrie</string>
+    <string name="geom_river_channel">Flusskanal</string>
+    <string name="geom_rectangular_slab">Rechteckige Platte</string>
+    <string name="geom_cylinder">Zylinder</string>
+    <string name="geom_sphere">Kugel</string>
+    <string name="geom_custom_polygon">Benutzerdefiniertes Polygon</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Projekttitel</string>
+    <string name="batch_title_default">Nussbaum-Flusstisch-Guss</string>
+    <string name="dim_length">Länge</string>
+    <string name="dim_width">Breite</string>
+    <string name="dim_width_start">Kanalstartbreite</string>
+    <string name="dim_width_end">Kanalendbreite</string>
+    <string name="dim_depth">Gießtiefe</string>
+    <string name="dim_diameter">Durchmesser</string>
+    <string name="dim_polygon_area">Formgrundfläche</string>
+    <string name="dim_wood_displacement" formatted="false">Holzverdrängung %</string>
+    <string name="dim_waste_margin" formatted="false">Verschnittzuschlag %</string>
+    <string name="dim_shop_temp">Werkstatt-Temperatur</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Mehrschichtiger Gießquerschnitt</string>
+    <string name="canvas_subtitle">Tiefe ziehen oder Schichten teilen, um thermisches Durchgehen zu vermeiden</string>
+    <string name="canvas_max_ceiling">Max. sichere Tiefe: %1$s</string>
+    <string name="canvas_layer_label">S%1$d · %2$s</string>
+    <string name="auto_split_layers">Schichten automatisch teilen</string>
+    <string name="layer_count_label">Gießschichten: %1$d</string>
+    <string name="exotherm_safe">Sicherer Aushärtungsbereich</string>
+    <string name="exotherm_caution">Annäherung an max. Tiefe</string>
+    <string name="exotherm_danger">Exotherm-Risiko — Guss teilen</string>
+    <string name="exotherm_warning_detail">Einzelner Durchgang %1$s überschreitet %2$s Limit (%3$s). In %4$d Güsse aufteilen.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Epoxidharz gesamt (inkl. Verschnitt)</string>
+    <string name="output_part_a">Komponente A (Harz)</string>
+    <string name="output_part_b">Komponente B (Härter)</string>
+    <string name="output_mix_ratio">Verhältnis %1$s</string>
+    <string name="output_per_layer">Pro Schicht (%1$d Güsse)</string>
+    <string name="output_est_cogs">Chargen-Materialkosten</string>
+    <string name="save_to_vault">Guss speichern</string>
+    <string name="open_catalyst_lab">Katalysator-Labor öffnen</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 Platten-Hohlraumanalysator</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Foto von Baumkantenplatte + Maßstab für Hohlraum-%, Schichtanzahl &amp; Harzbudget analysieren</string>
+    <string name="ai_pick_photo">Plattenfoto auswählen</string>
+    <string name="ai_run_sample">Beispiel-Flussplatte analysieren</string>
+    <string name="ai_analyzing">Hohlraumgeometrie wird mit Gemini 2.5 Flash geschätzt…</string>
+    <string name="ai_apply_to_workbench">Schätzung auf Werkbank anwenden</string>
+    <string name="ai_preview_badge">Offline-Vorschaumodus</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="ai_result_summary">Hohlraum: %1$.1f%% · %2$d Schichten · %3$s</string>
+    <string name="ai_error_fallback">Live-Cloud-Modell nicht verfügbar; deterministische Werkstattschätzung erstellt.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Stöchiometrisches Misch- &amp; Waageziel</string>
+    <string name="scale_tare_title">Digitale Waagen-Tara-Sequenz</string>
+    <string name="scale_step_zero">1. Mischbecher auf Digitalwaage tarieren</string>
+    <string name="scale_step_part_a">2. Komponente A Harz bis %1$.0f g einwiegen</string>
+    <string name="scale_step_part_b">3. Komponente B Härter bis %1$.0f g Gesamtgewicht zugeben</string>
+    <string name="pigment_section_title">Pigment-, Glimmer- &amp; Kostenkalkulation</string>
+    <string name="pigment_mica_label">Glimmerpulver-Dosis</string>
+    <string name="pigment_alcohol_label">Alkohol-Tinte Tropfen</string>
+    <string name="cost_resin_per_kg">Harzset ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigment / Formvorbereitung ($)</string>
+    <string name="cost_total_batch">Gesamte Chargenkosten</string>
+    <string name="cost_per_layer">Kosten / Schicht</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Topfzeit- &amp; Gelierzeit-Countdown</string>
+    <string name="timer_effective_pot_life">Temperaturangepasste Topfzeit: %1$d Min</string>
+    <string name="timer_start">Topfzeit-Timer starten</string>
+    <string name="timer_extend_5m">+5 Min Verlängern</string>
+    <string name="timer_mark_poured">Als gegossen markieren</string>
+    <string name="timer_running">Aktiver Misch-Countdown</string>
+    <string name="timer_gel_warning">Gelierphase nähert sich — jetzt gießen!</string>
+    <string name="timer_complete">Topfzeit abgelaufen — nicht mehr gießen</string>
+    <string name="notif_channel_name">Topfzeit-Mischtimer</string>
+    <string name="notif_channel_desc">Live-Epoxid-Topfzeit-Countdown mit Verlängerungs- und Gießaktionen</string>
+    <string name="notif_title">ResinScale Topfzeit aktiv</string>
+    <string name="notif_body">%1$s · %2$d Min verbleibend vor Gelierung</string>
+    <string name="notif_action_extend">+5 Min</string>
+    <string name="notif_action_poured">Gegossen</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Mischtickets &amp; Kundenangebote</string>
+    <string name="export_mix_ticket">Mischticket teilen</string>
+    <string name="export_csv">CSV-Aufschlüsselung exportieren</string>
+    <string name="export_pdf_pro">Marken-PDF-Angebot exportieren (Pro)</string>
+    <string name="export_success_msg">%1$s zum Teilen vorbereitet</string>
+    <string name="export_error_msg">Datei konnte nicht exportiert werden: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Güsse, Formen oder Harzsysteme suchen…</string>
+    <string name="vault_tab_pours">Gespeicherte Güsse</string>
+    <string name="vault_tab_systems">Harzsysteme</string>
+    <string name="vault_tab_molds">Form-Tresor</string>
+    <string name="vault_empty_title">Noch keine Güsse gespeichert</string>
+    <string name="vault_empty_body">Speichern Sie einen Guss aus dem Gießlabor, um Ihre Werkstattrezept- &amp; Verschnitthistorie aufzubauen.</string>
+    <string name="vault_empty_cta">Zum Gießlabor</string>
+    <string name="vault_load_pour">Laden</string>
+    <string name="vault_delete_pour">Löschen</string>
+    <string name="vault_confirm_delete_title">Gespeicherten Guss löschen?</string>
+    <string name="vault_confirm_delete_body">„%1$s“ dauerhaft aus dem lokalen Tresor entfernen?</string>
+    <string name="vault_add_mold">Benutzerdefinierte Form hinzufügen</string>
+    <string name="vault_waste_analytics_title">Pro-Chargen-Verschnittanalyse</string>
+    <string name="vault_waste_analytics_summary">Ø Verschnitt: %1$.1f%% · Gesamt gegossen: %2$.1f L · Geschätzte Ersparnis: $%3$.2f</string>
+    <string name="vault_backup_export">JSON-Backup exportieren</string>
+    <string name="vault_backup_import">JSON-Backup importieren</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Schaltet Gemini 2.5 Plattenfoto-Schätzer, Marken-PDF-Angebote, Form-Tresor &amp; geräteübergreifende Cloud-Synchronisierung frei.</string>
+    <string name="studio_pro_active">Pro freigeschaltet</string>
+    <string name="plan_monthly_title">Monatliches Studio</string>
+    <string name="plan_monthly_price">$3.99 / Mo</string>
+    <string name="plan_yearly_title">Jahres-Bestwert</string>
+    <string name="plan_yearly_price">$24.99 / Jahr</string>
+    <string name="plan_yearly_badge" formatted="false">BESTER WERT · 48% SPAREN</string>
+    <string name="plan_lifetime_title">Lebenslange Werkstatt-Freischaltung</string>
+    <string name="plan_lifetime_price">$49.99 einmalig</string>
+    <string name="billing_subscribe_cta">Mit Plan fortfahren</string>
+    <string name="billing_restore">Käufe wiederherstellen</string>
+    <string name="billing_pending_msg">Kauf wartet auf Play-Bestätigung…</string>
+    <string name="billing_preview_switch">Pro-Stufe vorschauen (Offline/Testmodus)</string>
+    <string name="billing_preview_caption">Schaltet die lokale Berechtigung zum Testen zwischen Free und Pro um, ohne Play-Abrechnung.</string>
+
+    <string name="sync_section_title">Geräteübergreifende Cloud-Synchronisierung (Optional)</string>
+    <string name="sync_signed_out_desc" formatted="false">Funktioniert 100% offline. Melden Sie sich nur dann mit Google an, wenn Sie ein mandantenisoliertes Firestore-Backup wünschen.</string>
+    <string name="sync_sign_in_google">Mit Google anmelden</string>
+    <string name="sync_now">Jetzt synchronisieren</string>
+    <string name="sync_sign_out">Abmelden</string>
+    <string name="sync_last_time">Zuletzt synchronisiert: %1$s</string>
+    <string name="sync_status_offline">Offline / Lokale Vorschau aktiv</string>
+
+    <string name="prefs_section_title">Werkstatt-Design &amp; Standardwerte</string>
+    <string name="prefs_theme_label">Design</string>
+    <string name="prefs_theme_system">System</string>
+    <string name="prefs_theme_light">Hell</string>
+    <string name="prefs_theme_dark">Dunkel</string>
+    <string name="prefs_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="prefs_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="prefs_version">Version %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_upgrade_pro">Auf Pro upgraden</string>
+    <string name="pro_locked_message">Diese Funktion erfordert ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale Schnellmix</string>
+    <string name="widget_description">Zeigt das aktuelle Epoxidverhältnis, Grammziele für Teil A/B und aktiven Topfzeit-Countdown.</string>
+    <string name="widget_empty">ResinScale öffnen, um einen Guss zu mischen</string>
+    <string name="shortcut_river_short">Flussguss</string>
+    <string name="shortcut_river_long">Flusskanal-Gießwerkbank öffnen</string>
+    <string name="shortcut_timer_short">Mischtimer</string>
+    <string name="shortcut_timer_long">Topfzeit-Countdown-Timer öffnen</string>
+</resources>

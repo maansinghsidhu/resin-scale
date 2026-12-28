@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Studio Penuangan Amber Tembus Pandang</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Lab Penuangan</string>
+    <string name="nav_catalyst">Katalis</string>
+    <string name="nav_vault">Brankas</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperial (in / fl oz)</string>
+    <string name="unit_metric">Metrik (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Sistem Resin</string>
+    <string name="resin_tabletop_1_1">Meja 1:1</string>
+    <string name="resin_deep_pour_2_1">Penuangan Dalam 2:1</string>
+    <string name="resin_casting_3_1">Pengecoran 3:1</string>
+    <string name="resin_high_build_100_45">Ketebalan Tinggi 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Geometri Cetakan</string>
+    <string name="geom_river_channel">Alur Sungai</string>
+    <string name="geom_rectangular_slab">Lempengan Persegi Panjang</string>
+    <string name="geom_cylinder">Silinder</string>
+    <string name="geom_sphere">Bola</string>
+    <string name="geom_custom_polygon">Poligon Kustom</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Judul Proyek</string>
+    <string name="batch_title_default">Penuangan Meja Makan Sungai Kenari</string>
+    <string name="dim_length">Panjang</string>
+    <string name="dim_width">Lebar</string>
+    <string name="dim_width_start">Lebar Awal Alur</string>
+    <string name="dim_width_end">Lebar Akhir Alur</string>
+    <string name="dim_depth">Kedalaman Penuangan</string>
+    <string name="dim_diameter">Diameter</string>
+    <string name="dim_polygon_area">Luas Jejak Cetakan</string>
+    <string name="dim_wood_displacement" formatted="false">Pelepasan Kayu %</string>
+    <string name="dim_waste_margin" formatted="false">Margin Sisa Campuran %</string>
+    <string name="dim_shop_temp">Suhu Bengkel</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Penampang Lintas Penuangan Berlapis</string>
+    <string name="canvas_subtitle">Seret kedalaman atau bagi lapisan untuk menghindari pelarian termal</string>
+    <string name="canvas_max_ceiling">Kedalaman Aman Maks: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">Bagi Lapisan Otomatis</string>
+    <string name="layer_count_label">Lapisan Penuangan: %1$d</string>
+    <string name="exotherm_safe">Zona Pengeringan Aman</string>
+    <string name="exotherm_caution">Mendekati Kedalaman Maks</string>
+    <string name="exotherm_danger">Risiko Eksoterm — Bagi Penuangan</string>
+    <string name="exotherm_warning_detail">Satu kali lewat %1$s melebihi batas %2$s (%3$s). Bagi menjadi %4$d penuangan.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Total Epoksi (dengan sisa)</string>
+    <string name="output_part_a">Resin Bagian A</string>
+    <string name="output_part_b">Pengeras Bagian B</string>
+    <string name="output_mix_ratio">Rasio %1$s</string>
+    <string name="output_per_layer">Per Lapisan (%1$d penuangan)</string>
+    <string name="output_est_cogs">Biaya Bahan Batch</string>
+    <string name="save_to_vault">Simpan Penuangan</string>
+    <string name="open_catalyst_lab">Buka Lab Katalis</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Penganalisis Rongga Lempengan Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analisis foto lempengan tepi alami + skala penggaris untuk % rongga, jumlah lapisan &amp; anggaran resin</string>
+    <string name="ai_pick_photo">Pilih Foto Lempengan</string>
+    <string name="ai_run_sample">Analisis Contoh Lempengan Sungai</string>
+    <string name="ai_analyzing">Memperkirakan geometri rongga dengan Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Terapkan Perkiraan ke Meja Kerja</string>
+    <string name="ai_preview_badge">Mode Pratinjau Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Langsung</string>
+    <string name="ai_result_summary">Rongga: %1$.1f%% · %2$d lapisan · %3$s</string>
+    <string name="ai_error_fallback">Model cloud langsung tidak tersedia; menghasilkan perkiraan bengkel deterministik.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Campuran Stoikiometri &amp; Target Skala</string>
+    <string name="scale_tare_title">Urutan Tare Timbangan Digital</string>
+    <string name="scale_step_zero">1. Nolkan wadah pencampur pada timbangan gram</string>
+    <string name="scale_step_part_a">2. Tuang Resin Bagian A hingga %1$.0f g</string>
+    <string name="scale_step_part_b">3. Tambahkan Pengeras Bagian B hingga total %1$.0f g</string>
+    <string name="pigment_section_title">Biaya Pigmen, Mika &amp; COGS</string>
+    <string name="pigment_mica_label">Dosis Bubuk Mika</string>
+    <string name="pigment_alcohol_label">Tetes Tinta Alkohol</string>
+    <string name="cost_resin_per_kg">Kit Resin ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigmen / Persiapan Cetakan ($)</string>
+    <string name="cost_total_batch">Total COGS Batch</string>
+    <string name="cost_per_layer">Biaya / Lapisan</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Hitung Mundur Pot-Life &amp; Waktu Gel</string>
+    <string name="timer_effective_pot_life">Pot Life Disesuaikan Suhu: %1$d mnt</string>
+    <string name="timer_start">Mulai Timer Pot-Life</string>
+    <string name="timer_extend_5m">+5m Perpanjang</string>
+    <string name="timer_mark_poured">Tandai Dituang</string>
+    <string name="timer_running">Hitung Mundur Campuran Aktif</string>
+    <string name="timer_gel_warning">Tahap gel mendekati — tuang sekarang!</string>
+    <string name="timer_complete">Pot life habis — hentikan penuangan</string>
+    <string name="notif_channel_name">Timer Campuran Pot-Life</string>
+    <string name="notif_channel_desc">Hitung mundur pot-life epoksi langsung dengan tindakan perpanjangan dan penuangan</string>
+    <string name="notif_title">Pot-Life ResinScale Aktif</string>
+    <string name="notif_body">%1$s · %2$d mnt tersisa sebelum gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Dituang</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Tiket Campuran &amp; Hasil Klien</string>
+    <string name="export_mix_ticket">Bagikan Tiket Campuran</string>
+    <string name="export_csv">Ekspor Rincian CSV</string>
+    <string name="export_pdf_pro">Ekspor Kutipan PDF Bermerek (Pro)</string>
+    <string name="export_success_msg">Menyiapkan %1$s untuk dibagikan</string>
+    <string name="export_error_msg">Tidak dapat mengekspor file: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Cari penuangan, cetakan, atau sistem resin…</string>
+    <string name="vault_tab_pours">Penuangan Tersimpan</string>
+    <string name="vault_tab_systems">Sistem Resin</string>
+    <string name="vault_tab_molds">Brankas Cetakan</string>
+    <string name="vault_empty_title">Belum Ada Penuangan Tersimpan</string>
+    <string name="vault_empty_body">Simpan penuangan dari Lab Penuangan untuk membangun riwayat resep &amp; sisa bengkel Anda.</string>
+    <string name="vault_empty_cta">Ke Lab Penuangan</string>
+    <string name="vault_load_pour">Muat</string>
+    <string name="vault_delete_pour">Hapus</string>
+    <string name="vault_confirm_delete_title">Hapus Penuangan Tersimpan?</string>
+    <string name="vault_confirm_delete_body">Hapus \"%1$s\" secara permanen dari brankas lokal?</string>
+    <string name="vault_add_mold">Tambah Cetakan Kustom</string>
+    <string name="vault_waste_analytics_title">Analisis Sisa Batch Pro</string>
+    <string name="vault_waste_analytics_summary">Rata-rata sisa: %1$.1f%% · Total dituang: %2$.1f L · Perkiraan penghematan: $%3$.2f</string>
+    <string name="vault_backup_export">Ekspor Cadangan JSON</string>
+    <string name="vault_backup_import">Impor Cadangan JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Buka estimator foto lempengan Gemini 2.5, kutipan PDF bermerek, brankas cetakan &amp; sinkronisasi awan multi-perangkat.</string>
+    <string name="studio_pro_active">Pro Terbuka</string>
+    <string name="plan_monthly_title">Studio Bulanan</string>
+    <string name="plan_monthly_price">$3.99 / bln</string>
+    <string name="plan_yearly_title">Tahunan Nilai Terbaik</string>
+    <string name="plan_yearly_price">$24.99 / thn</string>
+    <string name="plan_yearly_badge" formatted="false">NILAI TERBAIK · HEMAT 48%</string>
+    <string name="plan_lifetime_title">Buka Kunci Bengkel Seumur Hidup</string>
+    <string name="plan_lifetime_price">$49.99 sekali</string>
+    <string name="billing_subscribe_cta">Lanjutkan dengan Paket</string>
+    <string name="billing_restore">Pulihkan Pembelian</string>
+    <string name="billing_pending_msg">Pembelian tertunda konfirmasi Play…</string>
+    <string name="billing_preview_switch">Pratinjau Tingkat Pro (Mode Offline/Uji)</string>
+    <string name="billing_preview_caption">Mengalihkan hak lokal antara Gratis dan Pro untuk pengujian tanpa biaya Penagihan Play.</string>
+
+    <string name="sync_section_title">Sinkronisasi Awan Multi-Perangkat (Opsional)</string>
+    <string name="sync_signed_out_desc" formatted="false">Bekerja 100% offline. Masuk dengan Google hanya bila Anda menginginkan cadangan Firestore terisolasi penyewa.</string>
+    <string name="sync_sign_in_google">Masuk dengan Google</string>
+    <string name="sync_now">Sinkronkan Sekarang</string>
+    <string name="sync_sign_out">Keluar</string>
+    <string name="sync_last_time">Terakhir disinkronkan: %1$s</string>
+    <string name="sync_status_offline">Offline / Pratinjau Lokal Aktif</string>
+
+    <string name="prefs_section_title">Tampilan &amp; Default Bengkel</string>
+    <string name="prefs_theme_label">Tema</string>
+    <string name="prefs_theme_system">Sistem</string>
+    <string name="prefs_theme_light">Terang</string>
+    <string name="prefs_theme_dark">Gelap</string>
+    <string name="prefs_dynamic_color">Warna Dinamis Material You</string>
+    <string name="prefs_privacy_policy">Kebijakan Privasi</string>
+    <string name="prefs_version">Versi %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+    <string name="pro_locked_message">Kemampuan ini memerlukan ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Campuran Cepat ResinScale</string>
+    <string name="widget_description">Menunjukkan rasio epoksi terbaru, target gram Bagian A/B, dan hitung mundur pot-life aktif.</string>
+    <string name="widget_empty">Buka ResinScale untuk mencampur penuangan</string>
+    <string name="shortcut_river_short">Penuangan Sungai</string>
+    <string name="shortcut_river_long">Buka Meja Kerja Penuangan Alur Sungai</string>
+    <string name="shortcut_timer_short">Timer Campuran</string>
+    <string name="shortcut_timer_long">Buka Timer Hitung Mundur Pot-Life</string>
+</resources>

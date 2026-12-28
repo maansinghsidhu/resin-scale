@@ -1,0 +1,1 @@
+Erste 1.0.0 Veröffentlichung von ResinScale: interaktiver mehrschichtiger Exotherm-Gießcanvas, Multi-Geometrie-Epoxid- & stöchiometrischer A/B-Gramm-Rechner, Topfzeit-Countdown-Benachrichtigung und Gemini 2.5 Flash Hohlraumschätzer.

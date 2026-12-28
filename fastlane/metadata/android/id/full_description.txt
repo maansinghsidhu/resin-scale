@@ -1,0 +1,11 @@
+ResinScale adalah kalkulator resin epoksi presisi, konverter gram stoikiometri Bagian A/B, dan meja kerja kedalaman tuang exotherm berlapis untuk pembuat meja sungai, seniman resin, dan fabrikator bengkel.
+
+FITUR UTAMA:
+- Kanvas Penampang Tuang Berlapis Interaktif: Seret kedalaman tuang atau bagi lapis secara otomatis agar tetap aman di bawah batas termal eksoterm setiap sistem resin.
+- Mesin Multi-Geometri: Alur sungai (trapesium tepi alami), lempengan persegi panjang, silinder, bola, dan poligon kustom.
+- Konverter Skala Bagian A/B: Mengonversi rasio volume 1:1, 2:1, 3:1 dan berat 100:45 ke target gram skala digital yang tepat.
+- Hitung Mundur Pot-Life & Waktu Gel: Waktu kerja yang disesuaikan suhu dengan aksi notifikasi +5m dan Poured.
+- Penganalisis Void Lempengan Gemini 2.5 Flash (Pro): Memperkirakan % void alur sungai dan rencana tuang dari foto lempengan.
+- Ekspor Tiket Campuran & Sinkronisasi Cloud Opsional.
+
+Berjalan 100% offline dengan nol iklan. Sempurnakan penuangan epoksi Anda hari ini!

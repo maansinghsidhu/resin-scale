@@ -1,0 +1,1 @@
+Versión inicial 1.0.0 de ResinScale: lienzo interactivo de exotermia por capas, calculadora estequiométrica de epoxi A/B, temporizador de vida útil en notificaciones, exportaciones CSV/PDF y estimador de huecos Gemini 2.5 Flash.

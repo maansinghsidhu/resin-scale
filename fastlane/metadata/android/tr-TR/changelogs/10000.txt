@@ -1,0 +1,1 @@
+Tam çoklu dil desteği, hassas epoksi hesaplayıcı ve Gemini 2.5 Flash plaka boşluk analizi ile ResinScale ilk sürümü.

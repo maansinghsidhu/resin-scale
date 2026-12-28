@@ -1,0 +1,1 @@
+Versão inicial 1.0.0 do ResinScale: tela interativa de exotermia em camadas, calculadora estequiométrica A/B, timer de pot-life, exportações CSV/PDF e estimador de vazios Gemini 2.5 Flash.

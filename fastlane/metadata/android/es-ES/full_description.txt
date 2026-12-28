@@ -1,0 +1,12 @@
+ResinScale es una calculadora de resina epoxi de precisión y estudio de profundidad de colado diseñado para carpinteros de mesas de río, fabricantes de encimeras y artistas de resina.
+
+Calcula fl oz exactos, mL, pulgadas cúbicas y objetivos en gramos antes de verter una sola gota — con 100% de confiabilidad offline y cero anuncios.
+
+CARACTERÍSTICAS PRINCIPALES:
+• Motor de moldes multi-geometría: canales de río con % de desplazamiento de madera, losas rectangulares, cilindros, esferas y polígonos.
+• Lienzo de sección transversal interactivo: visualiza capas contra el límite de temperatura segura de cada resina para prevenir el descontrol térmico.
+• Relaciones estequiométricas de peso y volumen: convierte proporciones 1:1, 2:1, 3:1 y 100:45 usando pesos específicos en objetivos de báscula.
+• Notificación de cuenta regresiva de vida útil y gelificación: ajuste por temperatura ambiental, notificaciones interactivas y alertas hápticas.
+• Estimador fotográfico de huecos con Gemini 2.5 Flash (Pro): analiza fotos de losas para estimar porcentaje de vacíos y capas recomendadas.
+
+Sin inicio de sesión forzado, sin rastreadores y tus recetas permanecen en tu dispositivo a menos que actives la sincronización opcional en la nube.

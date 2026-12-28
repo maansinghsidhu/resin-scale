@@ -1,0 +1,18 @@
+ResinScale ist ein präziser Epoxidharz-Rechner und Gießtiefen-Studio für Flusstisch-Holzwerker, Arbeitsplatten-Hersteller und Harzkünstler.
+
+Berechnen Sie genaue fl oz, ml, Kubikzoll und Gramm-Waagaziele, bevor Sie einen einzigen Tropfen anmischen — mit 100% Offline-Zuverlässigkeit und ohne Werbung.
+
+KERN-EPOXIDRECHNER (100% OFFLINE, KEINE WERBUNG)
+• Multi-Geometrie-Form-Engine: Konische Flusskanäle mit Baumkanten-Holzverdrängung %, rechteckige Platten, Zylinder, Kugeln und benutzerdefinierte Polygon-Grundflächen.
+• Interaktiver mehrschichtiger Gießquerschnitt: Visualisieren Sie Gießschichten im Vergleich zur max. sicheren Einzelschichttiefe jedes Harzsystems, erkennen Sie thermische Exotherm-Risiken frühzeitig und teilen Sie tiefe Güsse automatisch auf.
+• Stöchiometrische Gewichts- & Volumenverhältnisse: Konvertiert 1:1, 2:1, 3:1 Volumen- und 100:45 Gewichtverhältnisse exakt in digitale Waagen-Tare-Ziele.
+• Topfzeit- & Gelierzeit-Countdown: Die Werkstatttemperatur passt die Topfzeit automatisch an, mit Live-Vordergrund-Benachrichtigung und +5m-Verlängerungs- sowie Gießaktionen.
+• Pigment- & COGS-Aufschlüsselung: Schätzen Sie Glimmerpulver, Alkohol-Tinte, Verschnitt % und Materialkosten pro Schicht, und teilen Sie Mischtickets oder CSV-Tabellen.
+
+RESINSCALE PRO-FUNKTIONEN
+• Gemini 2.5 Flash Platten-Hohlraumschätzer: Analysieren Sie ein Baumkanten-Plattenfoto, um Hohlraum-%, Kanalbreite und empfohlene Schichten zu berechnen.
+• Marken-PDF-Gießangebote: Exportieren Sie kundenfertige, mehrschichtige Gießpläne.
+• Gespeicherter Form-Tresor & Verschnittanalyse: Speichern Sie wiederverwendbare Formen und verfolgen Sie die Werkstatteffizienz.
+• Optionaler Cloud-Sync: Melden Sie sich mit Google für ein mandantenisoliertes Firestore-Backup an.
+
+Datenschutz an erster Stelle: Kein Loginzwang, keine Werbe-Tracker und Ihre Rezepte bleiben auf Ihrem Gerät.

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">半透明琥珀注形スタジオ</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">注形ラボ</string>
+    <string name="nav_catalyst">触媒</string>
+    <string name="nav_vault">ボルト</string>
+    <string name="nav_studio">スタジオ</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">ヤード・ポンド (in / fl oz)</string>
+    <string name="unit_metric">メートル法 (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">樹脂システム</string>
+    <string name="resin_tabletop_1_1">テーブルトップ 1:1</string>
+    <string name="resin_deep_pour_2_1">ディープポール 2:1</string>
+    <string name="resin_casting_3_1">キャスティング 3:1</string>
+    <string name="resin_high_build_100_45">ハイビルド 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">モールド形状</string>
+    <string name="geom_river_channel">リバーチャネル</string>
+    <string name="geom_rectangular_slab">長方形スラブ</string>
+    <string name="geom_cylinder">円柱</string>
+    <string name="geom_sphere">球体</string>
+    <string name="geom_custom_polygon">カスタム多角形</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">プロジェクト名</string>
+    <string name="batch_title_default">ウォールナットリバーダイニング注形</string>
+    <string name="dim_length">長さ</string>
+    <string name="dim_width">幅</string>
+    <string name="dim_width_start">チャンネル開始幅</string>
+    <string name="dim_width_end">チャンネル終了幅</string>
+    <string name="dim_depth">注形深さ</string>
+    <string name="dim_diameter">直径</string>
+    <string name="dim_polygon_area">モールド底面積</string>
+    <string name="dim_wood_displacement" formatted="false">木材置換率 %</string>
+    <string name="dim_waste_margin" formatted="false">ロス余裕 %</string>
+    <string name="dim_shop_temp">工房温度</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">多層注形断面</string>
+    <string name="canvas_subtitle">熱暴走を防ぐために深さをドラッグするか層を分割</string>
+    <string name="canvas_max_ceiling">最大安全深度: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">層を自動分割</string>
+    <string name="layer_count_label">注形レイヤー: %1$d</string>
+    <string name="exotherm_safe">安全硬化ゾーン</string>
+    <string name="exotherm_caution">最大深度接近</string>
+    <string name="exotherm_danger">発熱リスク — 注形を分割してください</string>
+    <string name="exotherm_warning_detail">1回あたりの注形 %1$s が上限 %2$s (%3$s) を超えています。%4$d回に分割してください。</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">エポキシ総量 (ロス含む)</string>
+    <string name="output_part_a">主剤パート A</string>
+    <string name="output_part_b">硬化剤パート B</string>
+    <string name="output_mix_ratio">比率 %1$s</string>
+    <string name="output_per_layer">1層あたり (%1$d回注形)</string>
+    <string name="output_est_cogs">バッチ材料費</string>
+    <string name="save_to_vault">注形を保存</string>
+    <string name="open_catalyst_lab">触媒ラボを開く</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 スラブ空洞アナライザー</string>
+    <string name="ai_analyzer_subtitle" formatted="false">ライブエッジスラブの写真と定規スケールからボイド率%、レイヤー数、樹脂予算を分析</string>
+    <string name="ai_pick_photo">スラブ写真を選択</string>
+    <string name="ai_run_sample">サンプルリバースラブを分析</string>
+    <string name="ai_analyzing">Gemini 2.5 Flashでボイド形状を推定中…</string>
+    <string name="ai_apply_to_workbench">推定値をワークベンチに適用</string>
+    <string name="ai_preview_badge">オフラインプレビューモード</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash ライブ</string>
+    <string name="ai_result_summary">ボイド: %1$.1f%% · %2$d層 · %3$s</string>
+    <string name="ai_error_fallback">ライブクラウドモデルが利用できません。決定論的な工房見積もりを生成しました。</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">化学量論的ミックス &amp; スケール目標</string>
+    <string name="scale_tare_title">デジタルスケール風袋引き手順</string>
+    <string name="scale_step_zero">1. 計量器の上で混合バケツを風袋引きする</string>
+    <string name="scale_step_part_a">2. 主剤パートAを %1$.0f g まで注ぐ</string>
+    <string name="scale_step_part_b">3. 合計 %1$.0f g になるまで硬化剤パートBを追加する</string>
+    <string name="pigment_section_title">顔料、マイカ &amp; 原価計算</string>
+    <string name="pigment_mica_label">マイカパウダー量</string>
+    <string name="pigment_alcohol_label">アルコールインク滴数</string>
+    <string name="cost_resin_per_kg">樹脂キット ($ / kg)</string>
+    <string name="cost_pigment_per_batch">顔料 / モールド準備 ($)</string>
+    <string name="cost_total_batch">総バッチ原価</string>
+    <string name="cost_per_layer">1層あたりのコスト</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">可使時間 &amp; ゲル化時間カウントダウン</string>
+    <string name="timer_effective_pot_life">温度調整済み可使時間: %1$d 分</string>
+    <string name="timer_start">可使時間タイマーを開始</string>
+    <string name="timer_extend_5m">+5分 延長</string>
+    <string name="timer_mark_poured">注形完了にする</string>
+    <string name="timer_running">アクティブミックスカウントダウン</string>
+    <string name="timer_gel_warning">ゲル化が近づいています — すぐに注いでください！</string>
+    <string name="timer_complete">可使時間が経過しました — 注形を中止してください</string>
+    <string name="notif_channel_name">ポットライフミックスタイマー</string>
+    <string name="notif_channel_desc">延長および注形完了アクション付きライブエポキシ可使時間カウントダウン</string>
+    <string name="notif_title">ResinScale 可使時間アクティブ</string>
+    <string name="notif_body">%1$s · ゲル化まで残り %2$d 分</string>
+    <string name="notif_action_extend">+5分</string>
+    <string name="notif_action_poured">注形完了</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">ミックスティケット &amp; 顧客見積書</string>
+    <string name="export_mix_ticket">ミックスティケットを共有</string>
+    <string name="export_csv">CSV内訳をエクスポート</string>
+    <string name="export_pdf_pro">ブランド付きPDF見積書をエクスポート (Pro)</string>
+    <string name="export_success_msg">共有用の %1$s を準備しました</string>
+    <string name="export_error_msg">ファイルをエクスポートできませんでした: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">注形、モールド、樹脂システムを検索…</string>
+    <string name="vault_tab_pours">保存された注形</string>
+    <string name="vault_tab_systems">樹脂システム</string>
+    <string name="vault_tab_molds">モールドボルト</string>
+    <string name="vault_empty_title">保存された注形はありません</string>
+    <string name="vault_empty_body">注形ラボから注形を保存して、レシピとロス履歴を構築しましょう。</string>
+    <string name="vault_empty_cta">注形ラボへ移動</string>
+    <string name="vault_load_pour">読み込み</string>
+    <string name="vault_delete_pour">削除</string>
+    <string name="vault_confirm_delete_title">保存された注形を削除しますか？</string>
+    <string name="vault_confirm_delete_body">「%1$s」をローカルボルトから完全に削除しますか？</string>
+    <string name="vault_add_mold">カスタムモールドを追加</string>
+    <string name="vault_waste_analytics_title">プロバッチロス分析</string>
+    <string name="vault_waste_analytics_summary">平均ロス: %1$.1f%% · 総注形量: %2$.1f L · 推定節約額: $%3$.2f</string>
+    <string name="vault_backup_export">JSONバックアップをエクスポート</string>
+    <string name="vault_backup_import">JSONバックアップをインポート</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Gemini 2.5スラブ写真推定、ブランド付きPDF見積書、モールドボルト、マルチデバイスクラウド同期を解除します。</string>
+    <string name="studio_pro_active">Pro 解除済み</string>
+    <string name="plan_monthly_title">月額スタジオ</string>
+    <string name="plan_monthly_price">$3.99 / 月</string>
+    <string name="plan_yearly_title">年間最得プラン</string>
+    <string name="plan_yearly_price">$24.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">最得 · 48%OFF</string>
+    <string name="plan_lifetime_title">生涯工房アンロック</string>
+    <string name="plan_lifetime_price">$49.99 一括</string>
+    <string name="billing_subscribe_cta">プランで続行</string>
+    <string name="billing_restore">購入を復元</string>
+    <string name="billing_pending_msg">Playストアの確認を待っています…</string>
+    <string name="billing_preview_switch">Proプランをプレビュー (オフライン/テストモード)</string>
+    <string name="billing_preview_caption">Play課金なしで無料版とPro版のローカル権利を切り替えてテストできます。</string>
+
+    <string name="sync_section_title">マルチデバイスクラウド同期 (オプション)</string>
+    <string name="sync_signed_out_desc" formatted="false">完全オフラインで動作します。テナント分離されたFirestoreバックアップが必要な場合のみGoogleでサインインしてください。</string>
+    <string name="sync_sign_in_google">Googleでサインイン</string>
+    <string name="sync_now">今すぐ同期</string>
+    <string name="sync_sign_out">サインアウト</string>
+    <string name="sync_last_time">最終同期: %1$s</string>
+    <string name="sync_status_offline">オフライン / ローカルプレビューアクティブ</string>
+
+    <string name="prefs_section_title">工房の外観 &amp; デフォルト</string>
+    <string name="prefs_theme_label">テーマ</string>
+    <string name="prefs_theme_system">システム</string>
+    <string name="prefs_theme_light">ライト</string>
+    <string name="prefs_theme_dark">ダーク</string>
+    <string name="prefs_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="prefs_privacy_policy">プライバシーポリシー</string>
+    <string name="prefs_version">バージョン %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_confirm">確認</string>
+    <string name="action_save">保存</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+    <string name="pro_locked_message">この機能には ResinScale Pro が必要です。</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale クイックミックス</string>
+    <string name="widget_description">最新のエポキシ比率、パーツA/Bのグラム目標、アクティブな可使時間カウントダウンを表示します。</string>
+    <string name="widget_empty">ResinScaleを開いて注形を混ぜる</string>
+    <string name="shortcut_river_short">リバーポール</string>
+    <string name="shortcut_river_long">リバーチャンネル注形ワークベンチを開く</string>
+    <string name="shortcut_timer_short">ミックスタイマー</string>
+    <string name="shortcut_timer_long">ポットライフカウントダウンタイマーを開く</string>
+</resources>

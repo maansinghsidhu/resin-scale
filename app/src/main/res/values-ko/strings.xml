@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">반투명 호박빛 주조 스튜디오</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">주조 랩</string>
+    <string name="nav_catalyst">촉매제</string>
+    <string name="nav_vault">볼트</string>
+    <string name="nav_studio">스튜디오</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">야드파운드법 (in / fl oz)</string>
+    <string name="unit_metric">미터법 (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">레진 시스템</string>
+    <string name="resin_tabletop_1_1">테이블탑 1:1</string>
+    <string name="resin_deep_pour_2_1">딥 포어 2:1</string>
+    <string name="resin_casting_3_1">캐스팅 3:1</string>
+    <string name="resin_high_build_100_45">하이빌드 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">몰드 형상</string>
+    <string name="geom_river_channel">리버 채널</string>
+    <string name="geom_rectangular_slab">직사각형 슬랩</string>
+    <string name="geom_cylinder">원통형</string>
+    <string name="geom_sphere">구형</string>
+    <string name="geom_custom_polygon">사용자 정의 다각형</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">프로젝트 제목</string>
+    <string name="batch_title_default">월넛 리버 다이닝 주조</string>
+    <string name="dim_length">길이</string>
+    <string name="dim_width">너비</string>
+    <string name="dim_width_start">채널 시작 너비</string>
+    <string name="dim_width_end">채널 끝 너비</string>
+    <string name="dim_depth">주조 깊이</string>
+    <string name="dim_diameter">직경</string>
+    <string name="dim_polygon_area">몰드 바닥 면적</string>
+    <string name="dim_wood_displacement" formatted="false">목재 체적 치환율 %</string>
+    <string name="dim_waste_margin" formatted="false">혼합 폐기 마진 %</string>
+    <string name="dim_shop_temp">작업장 온도</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">레이어드 주조 단면</string>
+    <string name="canvas_subtitle">열폭주를 방지하려면 깊이를 드래그하거나 레이어를 분할하세요</string>
+    <string name="canvas_max_ceiling">최대 안전 깊이: %1$s</string>
+    <string name="canvas_layer_label">L%1$d · %2$s</string>
+    <string name="auto_split_layers">자동 레이어 분할</string>
+    <string name="layer_count_label">주조 레이어: %1$d</string>
+    <string name="exotherm_safe">안전 경화 구역</string>
+    <string name="exotherm_caution">최대 깊이 접근 중</string>
+    <string name="exotherm_danger">발열 위험 — 주조 분할 필요</string>
+    <string name="exotherm_warning_detail">단일 패스 %1$s이(가) %2$s 한계(%3$s)를 초과합니다. %4$d회로 분할하세요.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">총 에폭시 (폐기 포함)</string>
+    <string name="output_part_a">A파트 레진</string>
+    <string name="output_part_b">B파트 경화제</string>
+    <string name="output_mix_ratio">비율 %1$s</string>
+    <string name="output_per_layer">레이어당 (%1$d회 주조)</string>
+    <string name="output_est_cogs">배치 재료비</string>
+    <string name="save_to_vault">주조 저장</string>
+    <string name="open_catalyst_lab">촉매제 랩 열기</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Gemini 2.5 슬랩 보이드 분석기</string>
+    <string name="ai_analyzer_subtitle" formatted="false">라이브엣지 슬랩 사진 + 자 스케일로 보이드 %, 레이어 수 및 레진 예산 분석</string>
+    <string name="ai_pick_photo">슬랩 사진 선택</string>
+    <string name="ai_run_sample">샘플 리버 슬랩 분석</string>
+    <string name="ai_analyzing">Gemini 2.5 Flash로 보이드 형상 추정 중…</string>
+    <string name="ai_apply_to_workbench">작업대에 견적 적용</string>
+    <string name="ai_preview_badge">오프라인 미리보기 모드</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash 라이브</string>
+    <string name="ai_result_summary">보이드: %1$.1f%% · %2$d개 레이어 · %3$s</string>
+    <string name="ai_error_fallback">실시간 클라우드 모델을 사용할 수 없어 결정론적 작업장 견적을 생성했습니다.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">화학량론적 혼합 및 저울 타겟</string>
+    <string name="scale_tare_title">디지털 저울 영점(Tare) 순서</string>
+    <string name="scale_step_zero">1. 그램 저울 위에 혼합 용기 영점 조절</string>
+    <string name="scale_step_part_a">2. A파트 레진을 %1$.0f g까지 붓기</string>
+    <string name="scale_step_part_b">3. B파트 경화제를 총 %1$.0f g까지 추가</string>
+    <string name="pigment_section_title">안료, 운모 및 COGS 비용 산정</string>
+    <string name="pigment_mica_label">운모 가루 용량</string>
+    <string name="pigment_alcohol_label">알코올 잉크 방울수</string>
+    <string name="cost_resin_per_kg">레진 키트 ($ / kg)</string>
+    <string name="cost_pigment_per_batch">안료 / 몰드 준비 ($)</string>
+    <string name="cost_total_batch">총 배치 COGS</string>
+    <string name="cost_per_layer">레이어당 비용</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">가사 시간 및 겔화 카운트다운</string>
+    <string name="timer_effective_pot_life">온도 보정 가사 시간: %1$d분</string>
+    <string name="timer_start">가사 시간 타이머 시작</string>
+    <string name="timer_extend_5m">+5분 연장</string>
+    <string name="timer_mark_poured">주조 완료 표시</string>
+    <string name="timer_running">활성 혼합 카운트다운</string>
+    <string name="timer_gel_warning">겔화 단계 임박 — 지금 부으세요!</string>
+    <string name="timer_complete">가사 시간 경과 — 주조 중지</string>
+    <string name="notif_channel_name">가사 시간 혼합 타이머</string>
+    <string name="notif_channel_desc">연장 및 주조 완료 액션이 포함된 실시간 에폭시 가사 시간 카운트다운</string>
+    <string name="notif_title">ResinScale 가사 시간 활성</string>
+    <string name="notif_body">%1$s · 겔화까지 %2$d분 남음</string>
+    <string name="notif_action_extend">+5분</string>
+    <string name="notif_action_poured">주조 완료</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">혼합 티켓 및 클라이언트 산출물</string>
+    <string name="export_mix_ticket">혼합 티켓 공유</string>
+    <string name="export_csv">CSV 내역 내보내기</string>
+    <string name="export_pdf_pro">브랜드 PDF 견적서 내보내기 (Pro)</string>
+    <string name="export_success_msg">%1$s 공유 준비 완료</string>
+    <string name="export_error_msg">파일을 내보내지 못했습니다: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">주조, 몰드 또는 레진 시스템 검색…</string>
+    <string name="vault_tab_pours">저장된 주조</string>
+    <string name="vault_tab_systems">레진 시스템</string>
+    <string name="vault_tab_molds">몰드 볼트</string>
+    <string name="vault_empty_title">저장된 주조 없음</string>
+    <string name="vault_empty_body">주조 랩에서 주조를 저장하여 작업장 레시피 및 폐기 이력을 만드세요.</string>
+    <string name="vault_empty_cta">주조 랩으로 이동</string>
+    <string name="vault_load_pour">불러오기</string>
+    <string name="vault_delete_pour">삭제</string>
+    <string name="vault_confirm_delete_title">저장된 주조를 삭제하시겠습니까?</string>
+    <string name="vault_confirm_delete_body">로컬 볼트에서 \"%1$s\"을(를) 영구적으로 제거하시겠습니까?</string>
+    <string name="vault_add_mold">사용자 정의 몰드 추가</string>
+    <string name="vault_waste_analytics_title">프로 배치 폐기 분석</string>
+    <string name="vault_waste_analytics_summary">평균 폐기율: %1$.1f%% · 총 주조량: %2$.1f L · 예상 절감액: $%3$.2f</string>
+    <string name="vault_backup_export">JSON 백업 내보내기</string>
+    <string name="vault_backup_import">JSON 백업 가져오기</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Gemini 2.5 슬랩 사진 추정기, 브랜드 PDF 견적서, 몰드 볼트 및 멀티 디바이스 클라우드 동기화 잠금 해제.</string>
+    <string name="studio_pro_active">Pro 잠금 해제됨</string>
+    <string name="plan_monthly_title">월간 스튜디오</string>
+    <string name="plan_monthly_price">$3.99 / 월</string>
+    <string name="plan_yearly_title">연간 베스트 가치</string>
+    <string name="plan_yearly_price">$24.99 / 년</string>
+    <string name="plan_yearly_badge" formatted="false">베스트 가치 · 48% 할인</string>
+    <string name="plan_lifetime_title">평생 작업장 잠금 해제</string>
+    <string name="plan_lifetime_price">$49.99 (일시불)</string>
+    <string name="billing_subscribe_cta">플랜 계속하기</string>
+    <string name="billing_restore">구매 복원</string>
+    <string name="billing_pending_msg">Google Play 확인 대기 중…</string>
+    <string name="billing_preview_switch">Pro 티어 미리보기 (오프라인/테스트 모드)</string>
+    <string name="billing_preview_caption">Google Play 결제 요금 없이 테스트할 수 있도록 로컬 권한을 Free와 Pro 간에 전환합니다.</string>
+
+    <string name="sync_section_title">멀티 디바이스 클라우드 동기화 (선택 사항)</string>
+    <string name="sync_signed_out_desc" formatted="false">100% 오프라인 작동. 테넌트 격리 Firestore 백업이 필요할 때만 Google로 로그인하세요.</string>
+    <string name="sync_sign_in_google">Google로 로그인</string>
+    <string name="sync_now">지금 동기화</string>
+    <string name="sync_sign_out">로그아웃</string>
+    <string name="sync_last_time">마지막 동기화: %1$s</string>
+    <string name="sync_status_offline">오프라인 / 로컬 미리보기 활성화됨</string>
+
+    <string name="prefs_section_title">작업장 외관 및 기본값</string>
+    <string name="prefs_theme_label">테마</string>
+    <string name="prefs_theme_system">시스템</string>
+    <string name="prefs_theme_light">라이트</string>
+    <string name="prefs_theme_dark">다크</string>
+    <string name="prefs_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="prefs_privacy_policy">개인정보 처리방침</string>
+    <string name="prefs_version">버전 %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_save">저장</string>
+    <string name="action_close">닫기</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+    <string name="pro_locked_message">이 기능은 ResinScale Pro가 필요합니다.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">ResinScale 퀵 믹스</string>
+    <string name="widget_description">최신 에폭시 비율, A/B파트 g 타겟 및 활성 가사 시간 카운트다운을 표시합니다.</string>
+    <string name="widget_empty">주조를 혼합하려면 ResinScale을 여세요</string>
+    <string name="shortcut_river_short">리버 주조</string>
+    <string name="shortcut_river_long">리버 채널 주조 작업대 열기</string>
+    <string name="shortcut_timer_short">혼합 타이머</string>
+    <string name="shortcut_timer_long">가사 시간 카운트다운 타이머 열기</string>
+</resources>

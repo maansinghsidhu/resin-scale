@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResinScale</string>
+    <string name="app_tagline">Studio per Colate in Ambra Traslucida</string>
+
+    <!-- Navigation Stations -->
+    <string name="nav_pour_lab">Laboratorio</string>
+    <string name="nav_catalyst">Catalizzatore</string>
+    <string name="nav_vault">Archivio</string>
+    <string name="nav_studio">Studio</string>
+
+    <!-- Units & Resin Systems -->
+    <string name="unit_imperial">Imperiale (in / fl oz)</string>
+    <string name="unit_metric">Metrico (mm / g)</string>
+    <string name="unit_toggle_short_imperial">in / oz</string>
+    <string name="unit_toggle_short_metric">mm / g</string>
+    <string name="resin_system_label">Sistema di Resina</string>
+    <string name="resin_tabletop_1_1">Superfici 1:1</string>
+    <string name="resin_deep_pour_2_1">Colata Profonda 2:1</string>
+    <string name="resin_casting_3_1">Inclusione 3:1</string>
+    <string name="resin_high_build_100_45">Alto Spessore 100:45</string>
+
+    <!-- Mold Geometries -->
+    <string name="geometry_label">Geometria dello Stampo</string>
+    <string name="geom_river_channel">Canale per Fiume</string>
+    <string name="geom_rectangular_slab">Lastra Rettangolare</string>
+    <string name="geom_cylinder">Cilindro</string>
+    <string name="geom_sphere">Sfera</string>
+    <string name="geom_custom_polygon">Poligono Personalizzato</string>
+
+    <!-- Pour Workbench Inputs -->
+    <string name="batch_title_label">Titolo del Progetto</string>
+    <string name="batch_title_default">Colata Tavolo Fiume in Noce</string>
+    <string name="dim_length">Lunghezza</string>
+    <string name="dim_width">Larghezza</string>
+    <string name="dim_width_start">Larghezza Inizio Canale</string>
+    <string name="dim_width_end">Larghezza Fine Canale</string>
+    <string name="dim_depth">Profondità Colata</string>
+    <string name="dim_diameter">Diametro</string>
+    <string name="dim_polygon_area">Area Impronta Stampo</string>
+    <string name="dim_wood_displacement" formatted="false">Dislocamento Legno %</string>
+    <string name="dim_waste_margin" formatted="false">Margine Scarto %</string>
+    <string name="dim_shop_temp">Temperatura Laboratorio</string>
+    <string name="unit_in">in</string>
+    <string name="unit_mm">mm</string>
+    <string name="unit_sq_in">in²</string>
+    <string name="unit_sq_cm">cm²</string>
+    <string name="unit_deg_f">°F</string>
+    <string name="unit_deg_c">°C</string>
+
+    <!-- Canvas & Exotherm Visual -->
+    <string name="canvas_title">Sezione Trasversale Colata a Strati</string>
+    <string name="canvas_subtitle">Trascina la profondità o dividi gli strati per evitare la fuga termica</string>
+    <string name="canvas_max_ceiling">Profondità max sicura: %1$s</string>
+    <string name="canvas_layer_label">S%1$d · %2$s</string>
+    <string name="auto_split_layers">Dividi Strati Automaticamente</string>
+    <string name="layer_count_label">Strati di Colata: %1$d</string>
+    <string name="exotherm_safe">Zona di Cura Sicura</string>
+    <string name="exotherm_caution">Avvicinamento Profondità Max</string>
+    <string name="exotherm_danger">Rischio Esotermico — Dividi Colata</string>
+    <string name="exotherm_warning_detail">Il passaggio singolo di %1$s supera il limite di %2$s (%3$s). Dividere in %4$d colate.</string>
+
+    <!-- Live Stoichiometric Readout -->
+    <string name="output_total_volume">Epossidica Totale (con scarto)</string>
+    <string name="output_part_a">Resina Parte A</string>
+    <string name="output_part_b">Induritore Parte B</string>
+    <string name="output_mix_ratio">Rapporto %1$s</string>
+    <string name="output_per_layer">Per Strato (%1$d colate)</string>
+    <string name="output_est_cogs">Costo Materiale Lotto</string>
+    <string name="save_to_vault">Salva Colata</string>
+    <string name="open_catalyst_lab">Apri Laboratorio Catalizzatore</string>
+
+    <!-- Gemini 2.5 Flash Slab Photo Analyzer -->
+    <string name="ai_analyzer_title">Analizzatore Vuoti Lastra Gemini 2.5</string>
+    <string name="ai_analyzer_subtitle" formatted="false">Analizza foto lastra vivo bordo + scala righello per % vuoti, numero strati &amp; budget resina</string>
+    <string name="ai_pick_photo">Seleziona Foto Lastra</string>
+    <string name="ai_run_sample">Analizza Lastra Fiume Campione</string>
+    <string name="ai_analyzing">Stima geometria vuoti con Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_workbench">Applica Stima al Banco di Lavoro</string>
+    <string name="ai_preview_badge">Modalità Anteprima Offline</string>
+    <string name="ai_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="ai_result_summary">Vuoto: %1$.1f%% · %2$d strati · %3$s</string>
+    <string name="ai_error_fallback">Modello cloud live non disponibile; generata stima deterministica del laboratorio.</string>
+
+    <!-- Catalyst & Mix Lab -->
+    <string name="catalyst_header">Miscela Stchiometrica &amp; Obiettivi Bilancia</string>
+    <string name="scale_tare_title">Sequenza Tara Bilancia Digitale</string>
+    <string name="scale_step_zero">1. Azzera il contenitore di miscelazione sulla bilancia</string>
+    <string name="scale_step_part_a">2. Versa la Resina Parte A fino a %1$.0f g</string>
+    <string name="scale_step_part_b">3. Aggiungi Induritore Parte B fino a %1$.0f g totali</string>
+    <string name="pigment_section_title">Costo Pigmenti, Mica &amp; Materiali</string>
+    <string name="pigment_mica_label">Dose Polvere di Mica</string>
+    <string name="pigment_alcohol_label">Gocce Inchiostro Alcolico</string>
+    <string name="cost_resin_per_kg">Kit Resina ($ / kg)</string>
+    <string name="cost_pigment_per_batch">Pigmento / Preparazione Stampo ($)</string>
+    <string name="cost_total_batch">Costo Totale Lotto</string>
+    <string name="cost_per_layer">Costo / Strato</string>
+
+    <!-- Pot-Life & Gel-Time Countdown -->
+    <string name="timer_section_title">Conto alla Rovescia Pot-Life &amp; Gelificazione</string>
+    <string name="timer_effective_pot_life">Pot Life Regolata per Temp: %1$d min</string>
+    <string name="timer_start">Avvia Timer Pot-Life</string>
+    <string name="timer_extend_5m">+5m Estendi</string>
+    <string name="timer_mark_poured">Segna come Colato</string>
+    <string name="timer_running">Conto alla Rovescia Attivo</string>
+    <string name="timer_gel_warning">Fase di gel in avvicinamento — cola ora!</string>
+    <string name="timer_complete">Pot life scaduto — interrompi colata</string>
+    <string name="notif_channel_name">Timer Miscela Pot-Life</string>
+    <string name="notif_channel_desc">Conto alla rovescia pot-life epossidica live con azioni estendi e colato</string>
+    <string name="notif_title">Pot-Life ResinScale Attivo</string>
+    <string name="notif_body">%1$s · %2$d min rimanenti prima del gel</string>
+    <string name="notif_action_extend">+5m</string>
+    <string name="notif_action_poured">Colato</string>
+
+    <!-- Exports -->
+    <string name="export_section_title">Ticket Miscela &amp; Preventivi Clienti</string>
+    <string name="export_mix_ticket">Condividi Ticket Miscela</string>
+    <string name="export_csv">Esporta Dettaglio CSV</string>
+    <string name="export_pdf_pro">Esporta Preventivo PDF Personalizzato (Pro)</string>
+    <string name="export_success_msg">Preparato %1$s per la condivisione</string>
+    <string name="export_error_msg">Impossibile esportare il file: %1$s</string>
+
+    <!-- Vault & Analytics -->
+    <string name="vault_search_hint">Cerca colate, stampi o sistemi resina…</string>
+    <string name="vault_tab_pours">Colate Salvate</string>
+    <string name="vault_tab_systems">Sistemi di Resina</string>
+    <string name="vault_tab_molds">Archivio Stampi</string>
+    <string name="vault_empty_title">Nessuna Colata Salvata</string>
+    <string name="vault_empty_body">Salva una colata dal Laboratorio per costruire la cronologia ricette e scarti.</string>
+    <string name="vault_empty_cta">Vai al Laboratorio</string>
+    <string name="vault_load_pour">Carica</string>
+    <string name="vault_delete_pour">Elimina</string>
+    <string name="vault_confirm_delete_title">Eliminare Colata Salvata?</string>
+    <string name="vault_confirm_delete_body">Rimuovere permanentemente \"%1$s\" dall'archivio locale?</string>
+    <string name="vault_add_mold">Aggiungi Stampo Personalizzato</string>
+    <string name="vault_waste_analytics_title">Analisi Scarti Lotti Pro</string>
+    <string name="vault_waste_analytics_summary">Scarto medio: %1$.1f%% · Totale colato: %2$.1f L · Risparmio est.: $%3$.2f</string>
+    <string name="vault_backup_export">Esporta Backup JSON</string>
+    <string name="vault_backup_import">Importa Backup JSON</string>
+
+    <!-- Studio, Billing & Multi-Tenant Cloud Sync -->
+    <string name="studio_pro_card_title">ResinScale Pro</string>
+    <string name="studio_pro_card_subtitle">Sblocca stima foto lastra Gemini 2.5, preventivi PDF, archivio stampi &amp; sincronizzazione cloud multi-dispositivo.</string>
+    <string name="studio_pro_active">Pro Sbloccato</string>
+    <string name="plan_monthly_title">Studio Mensile</string>
+    <string name="plan_monthly_price">$3.99 / mese</string>
+    <string name="plan_yearly_title">Miglior Valore Annuale</string>
+    <string name="plan_yearly_price">$24.99 / anno</string>
+    <string name="plan_yearly_badge" formatted="false">MIGLIOR VALORE · RISPARMIA 48%</string>
+    <string name="plan_lifetime_title">Sblocco Studio a Vita</string>
+    <string name="plan_lifetime_price">$49.99 una tantum</string>
+    <string name="billing_subscribe_cta">Continua con il Piano</string>
+    <string name="billing_restore">Ripristina Acquisti</string>
+    <string name="billing_pending_msg">Acquisto in attesa di conferma Play…</string>
+    <string name="billing_preview_switch">Anteprima Livello Pro (Modalità Offline/Test)</string>
+    <string name="billing_preview_caption">Commuta l'abilitazione locale tra Free e Pro per il test senza addebiti Play Billing.</string>
+
+    <string name="sync_section_title">Sincronizzazione Cloud Multi-Dispositivo (Opzionale)</string>
+    <string name="sync_signed_out_desc" formatted="false">Funziona al 100% offline. Accedi con Google solo quando desideri un backup Firestore isolato per tenant.</string>
+    <string name="sync_sign_in_google">Accedi con Google</string>
+    <string name="sync_now">Sincronizza Ora</string>
+    <string name="sync_sign_out">Disconnetti</string>
+    <string name="sync_last_time">Ultima sincronizzazione: %1$s</string>
+    <string name="sync_status_offline">Offline / Anteprima Locale Attiva</string>
+
+    <string name="prefs_section_title">Aspetto Laboratorio &amp; Predefiniti</string>
+    <string name="prefs_theme_label">Tema</string>
+    <string name="prefs_theme_system">Sistema</string>
+    <string name="prefs_theme_light">Chiaro</string>
+    <string name="prefs_theme_dark">Scuro</string>
+    <string name="prefs_dynamic_color">Colore Dinamico Material You</string>
+    <string name="prefs_privacy_policy">Informativa sulla Privacy</string>
+    <string name="prefs_version">Versione %1$s</string>
+
+    <!-- Common Dialogs & Actions -->
+    <string name="action_cancel">Annulla</string>
+    <string name="action_confirm">Conferma</string>
+    <string name="action_save">Salva</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_upgrade_pro">Aggiorna a Pro</string>
+    <string name="pro_locked_message">Questa funzionalità richiede ResinScale Pro.</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Mix Rapido ResinScale</string>
+    <string name="widget_description">Mostra l'ultimo rapporto epossidico, obiettivi grammi Parte A/B e conto alla rovescia pot-life.</string>
+    <string name="widget_empty">Apri ResinScale per miscelare una colata</string>
+    <string name="shortcut_river_short">Colata Fiume</string>
+    <string name="shortcut_river_long">Apri Banco Colata Canale Fiume</string>
+    <string name="shortcut_timer_short">Timer Miscela</string>
+    <string name="shortcut_timer_long">Apri Timer Conto alla Rovescia Pot-Life</string>
+</resources>
