@@ -82,9 +82,8 @@ class PotLifeTimerController(context: Context) {
     private fun launchTickLoop() {
         tickJob?.cancel()
         tickJob = scope.launch {
-            while (true) {
+            while (_timerState.value.isRunning) {
                 val state = _timerState.value
-                if (!state.isRunning) break
                 val remaining = ((state.targetEpochMs - System.currentTimeMillis()) / 1000L)
                     .toInt()
                     .coerceAtLeast(0)
@@ -105,7 +104,6 @@ class PotLifeTimerController(context: Context) {
                         )
                     }
                     PotLifeTimerService.updateNotification(appContext, _timerState.value)
-                    break
                 } else {
                     _timerState.update {
                         it.copy(
@@ -116,8 +114,8 @@ class PotLifeTimerController(context: Context) {
                     if (remaining % 15 == 0) {
                         PotLifeTimerService.updateNotification(appContext, _timerState.value)
                     }
+                    delay(1000L)
                 }
-                delay(1000L)
             }
         }
     }

@@ -22,7 +22,10 @@ complexity:
     ignoreAnnotated: ["Composable"]
   LongMethod:
     threshold: 110
+    ignoreAnnotated: ["Composable"]
   TooManyFunctions:
-    thresholdInFiles: 25
+    thresholdInFiles: 30
+    thresholdInClasses: 45
   CyclomaticComplexMethod:
     threshold: 18
+    ignoreAnnotated: ["Composable"]

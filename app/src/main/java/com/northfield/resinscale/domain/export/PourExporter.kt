@@ -98,7 +98,19 @@ object PourExporter {
         result: PourCalculationResult,
     ): String {
         val sb = StringBuilder()
-        sb.appendLine("Project,ResinSystem,Ratio,Layer,ThicknessMm,VolumeCm3,PartAGrams,PartBGrams,TotalGrams,EstCostUsd")
+        val header = listOf(
+            "Project",
+            "ResinSystem",
+            "Ratio",
+            "Layer",
+            "ThicknessMm",
+            "VolumeCm3",
+            "PartAGrams",
+            "PartBGrams",
+            "TotalGrams",
+            "EstCostUsd",
+        ).joinToString(",")
+        sb.appendLine(header)
         result.layers.forEach { layer ->
             val row = listOf(
                 sanitizeCsvCell(input.projectTitle),
@@ -188,10 +200,24 @@ object PourExporter {
         y += 22f
         val specLines = listOf(
             "Resin System: ${input.resinSystem.name} (${input.resinSystem.brand})",
-            "Mix Ratio: ${input.resinSystem.ratioType.displayRatio} | SG A=${input.resinSystem.partASpecificGravity} B=${input.resinSystem.partBSpecificGravity}",
-            "Mold Geometry: ${input.geometry.name} | Wood Displacement: ${input.woodDisplacementPct.toInt()}% | Waste Margin: ${input.wasteMarginPct.toInt()}%",
-            String.format(Locale.US, "Total Epoxy Required: %.1f fl oz (%.0f mL / %.0f g)", result.totalFluidOunces, result.grossVolumeCm3, result.totalGrams),
-            String.format(Locale.US, "Scale Totals -> Part A: %.0f g | Part B: %.0f g | Pot Life: %d min", result.partAGrams, result.partBGrams, result.tempAdjustedPotLifeMinutes),
+            "Mix Ratio: ${input.resinSystem.ratioType.displayRatio} | " +
+                "SG A=${input.resinSystem.partASpecificGravity} B=${input.resinSystem.partBSpecificGravity}",
+            "Mold: ${input.geometry.name} | Wood: ${input.woodDisplacementPct.toInt()}% | " +
+                "Waste: ${input.wasteMarginPct.toInt()}%",
+            String.format(
+                Locale.US,
+                "Total Epoxy: %.1f fl oz (%.0f mL / %.0f g)",
+                result.totalFluidOunces,
+                result.grossVolumeCm3,
+                result.totalGrams,
+            ),
+            String.format(
+                Locale.US,
+                "Scale Totals -> Part A: %.0f g | Part B: %.0f g | Pot Life: %d min",
+                result.partAGrams,
+                result.partBGrams,
+                result.tempAdjustedPotLifeMinutes,
+            ),
         )
         specLines.forEach { line ->
             canvas.drawText(line, 36f, y, bodyPaint)
@@ -201,7 +227,14 @@ object PourExporter {
         y += 16f
         canvas.drawText("2. Multi-Layer Pour & Thermal Safety Schedule", 36f, y, sectionPaint)
         y += 20f
-        canvas.drawText("Exotherm Status: ${result.exothermRisk.name} (Pass ${String.format(Locale.US, "%.1f", result.passDepthMm)} mm vs Limit ${String.format(Locale.US, "%.1f", result.effectiveMaxDepthMm)} mm)", 36f, y, bodyPaint)
+        val exothermLine = String.format(
+            Locale.US,
+            "Exotherm Status: %s (Pass %.1f mm vs Limit %.1f mm)",
+            result.exothermRisk.name,
+            result.passDepthMm,
+            result.effectiveMaxDepthMm,
+        )
+        canvas.drawText(exothermLine, 36f, y, bodyPaint)
         y += 22f
 
         canvas.drawText("Layer   Depth(mm)   Vol(cm3)   Part A(g)   Part B(g)   Cure Wait", 36f, y, monoPaint)

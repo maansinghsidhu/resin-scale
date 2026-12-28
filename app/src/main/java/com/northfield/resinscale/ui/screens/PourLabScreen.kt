@@ -640,12 +640,18 @@ fun PourLabScreen(
                             modifier = Modifier.padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            val dimSummary = String.format(
+                                Locale.US,
+                                "%.1f×%.2f in",
+                                est.estimatedLengthInches,
+                                est.estimatedDepthInches,
+                            )
                             Text(
                                 text = stringResource(
                                     R.string.ai_result_summary,
                                     est.voidAreaPercent,
                                     est.recommendedLayers,
-                                    String.format(Locale.US, "%.1f×%.2f in", est.estimatedLengthInches, est.estimatedDepthInches),
+                                    dimSummary,
                                 ),
                                 style = MonoNumericSmall,
                                 color = MaterialTheme.colorScheme.primary,

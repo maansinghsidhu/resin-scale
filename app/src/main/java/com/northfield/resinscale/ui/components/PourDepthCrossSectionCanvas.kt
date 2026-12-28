@@ -182,7 +182,11 @@ fun PourDepthCrossSectionCanvas(
                 // Determine channel cavity bounds
                 val hasTimberSides = geometry == MoldGeometry.RIVER_CHANNEL
                 val cavityLeft = if (hasTimberSides) padX + innerW * 0.24f else padX + innerW * 0.08f
-                val cavityRight = if (hasTimberSides) size.width - padX - innerW * 0.24f else size.width - padX - innerW * 0.08f
+                val cavityRight = if (hasTimberSides) {
+                    size.width - padX - innerW * 0.24f
+                } else {
+                    size.width - padX - innerW * 0.08f
+                }
                 val cavityWidth = cavityRight - cavityLeft
 
                 // Draw live-edge timber walls for river channel

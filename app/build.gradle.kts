@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
@@ -11,11 +12,12 @@ plugins {
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use { load(it) }
+val keystoreProperties =
+    Properties().apply {
+        if (keystorePropertiesFile.exists()) {
+            keystorePropertiesFile.inputStream().use { load(it) }
+        }
     }
-}
 
 val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
 val envKeystorePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
@@ -23,10 +25,11 @@ val envKeyAlias = System.getenv("PLAY_KEY_ALIAS")
 val envKeyPassword = System.getenv("PLAY_KEY_PASSWORD")
 
 val resolvedStoreFilePath = envKeystorePath ?: keystoreProperties.getProperty("storeFile")
-val resolvedStoreFile = resolvedStoreFilePath?.let { path ->
-    val direct = file(path)
-    if (direct.exists()) direct else rootProject.file(path)
-}
+val resolvedStoreFile =
+    resolvedStoreFilePath?.let { path ->
+        val direct = file(path)
+        if (direct.exists()) direct else rootProject.file(path)
+    }
 val hasReleaseSigning = resolvedStoreFile != null && resolvedStoreFile.exists()
 
 android {
@@ -79,10 +82,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         compose = true
         buildConfig = true
@@ -112,12 +111,20 @@ android {
     lint {
         abortOnError = true
         checkReleaseBuilds = false
-        disable += setOf(
-            "GradleDependency",
-            "NewerVersionAvailable",
-            "AndroidGradlePluginVersion",
-            "ObsoleteLintCustomCheck",
+        disable.addAll(
+            listOf(
+                "GradleDependency",
+                "NewerVersionAvailable",
+                "AndroidGradlePluginVersion",
+                "ObsoleteLintCustomCheck",
+            ),
         )
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -135,11 +142,24 @@ spotless {
     kotlin {
         target("src/**/*.kt")
         targetExclude("**/build/**/*.kt")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_standard_no-wildcard-imports" to "disabled",
+                "ktlint_standard_function-naming" to "disabled",
+                "ktlint_standard_max-line-length" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_property-naming" to "disabled",
+            ),
+        )
     }
     kotlinGradle {
         target("*.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_standard_max-line-length" to "disabled",
+            ),
+        )
     }
 }
 

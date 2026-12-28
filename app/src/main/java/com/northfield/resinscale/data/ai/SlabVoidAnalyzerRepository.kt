@@ -46,7 +46,10 @@ class SlabVoidAnalyzerRepository(private val context: Context) {
                     You are an epoxy woodworking estimator analyzing a live-edge slab photo.
                     Reference scale length hint: $scaleHintInches inches.
                     Respond ONLY with valid JSON matching this schema:
-                    {"voidAreaPercent":28.5,"estimatedLengthInches":54.0,"estimatedStartWidthInches":6.5,"estimatedEndWidthInches":9.0,"estimatedDepthInches":1.75,"recommendedLayers":2,"confidencePercent":88,"summaryNote":"concise note"}
+                    {"voidAreaPercent":28.5,"estimatedLengthInches":54.0,
+                    "estimatedStartWidthInches":6.5,"estimatedEndWidthInches":9.0,
+                    "estimatedDepthInches":1.75,"recommendedLayers":2,
+                    "confidencePercent":88,"summaryNote":"concise note"}
                 """.trimIndent()
                 val response = model.generateContent(
                     content {

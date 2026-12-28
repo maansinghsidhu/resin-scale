@@ -11,12 +11,14 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.northfield.resinscale.BuildConfig
 import com.northfield.resinscale.data.local.PreferencesRepository
 import com.northfield.resinscale.data.local.ResinDatabase
 import com.northfield.resinscale.data.local.ResinPourEntity
+import com.northfield.resinscale.domain.model.MoldGeometry
 import com.northfield.resinscale.domain.model.SavedPourRecord
 import com.northfield.resinscale.domain.model.SlabPhotoEstimate
 import com.northfield.resinscale.domain.model.SyncState
@@ -147,79 +149,12 @@ class CloudSyncRepository(
             val db = namedFirestore()
             val uid = user.uid
             val localPours = database.pourDao().getAll().map { it.toDomain() }
-
-            localPours.forEach { pour ->
-                val payload = mapOf(
-                    "id" to pour.id,
-                    "title" to pour.title,
-                    "geometry" to pour.geometry.name,
-                    "resinSystemId" to pour.resinSystemId,
-                    "resinSystemName" to pour.resinSystemName,
-                    "totalVolumeCm3" to pour.totalVolumeCm3,
-                    "totalGrams" to pour.totalGrams,
-                    "partAGrams" to pour.partAGrams,
-                    "partBGrams" to pour.partBGrams,
-                    "layerCount" to pour.layerCount,
-                    "depthMm" to pour.depthMm,
-                    "wasteMarginPct" to pour.wasteMarginPct,
-                    "totalCostUsd" to pour.totalCostUsd,
-                    "createdAtEpochMs" to pour.createdAtEpochMs,
-                    "notes" to pour.notes,
-                )
-                db.collection("users").document(uid)
-                    .collection("records").document("resin_pours")
-                    .collection("items").document(pour.id)
-                    .set(payload, SetOptions.merge())
-                    .await()
-            }
-
-            // Pull remote items back to ensure multi-device convergence
-            val snapshot = db.collection("users").document(uid)
-                .collection("records").document("resin_pours")
-                .collection("items")
-                .get()
-                .await()
-
-            val remoteRecords = snapshot.documents.mapNotNull { doc ->
-                val title = doc.getString("title") ?: return@mapNotNull null
-                SavedPourRecord(
-                    id = doc.id,
-                    title = title,
-                    geometry = runCatching {
-                        com.northfield.resinscale.domain.model.MoldGeometry.valueOf(
-                            doc.getString("geometry") ?: "RIVER_CHANNEL",
-                        )
-                    }.getOrDefault(com.northfield.resinscale.domain.model.MoldGeometry.RIVER_CHANNEL),
-                    resinSystemId = doc.getString("resinSystemId") ?: "sys_deep_pour_2_1",
-                    resinSystemName = doc.getString("resinSystemName") ?: "Deep Pour River 2:1",
-                    totalVolumeCm3 = doc.getDouble("totalVolumeCm3") ?: 0.0,
-                    totalGrams = doc.getDouble("totalGrams") ?: 0.0,
-                    partAGrams = doc.getDouble("partAGrams") ?: 0.0,
-                    partBGrams = doc.getDouble("partBGrams") ?: 0.0,
-                    layerCount = (doc.getLong("layerCount") ?: 1L).toInt(),
-                    depthMm = doc.getDouble("depthMm") ?: 0.0,
-                    wasteMarginPct = doc.getDouble("wasteMarginPct") ?: 8.0,
-                    totalCostUsd = doc.getDouble("totalCostUsd") ?: 0.0,
-                    createdAtEpochMs = doc.getLong("createdAtEpochMs") ?: System.currentTimeMillis(),
-                    notes = doc.getString("notes") ?: "",
-                )
-            }
+            pushLocalPours(db, uid, localPours)
+            val remoteRecords = pullRemotePours(db, uid)
             if (remoteRecords.isNotEmpty()) {
                 database.pourDao().upsertAll(remoteRecords.map(ResinPourEntity::fromDomain))
             }
-
-            val prefs = prefsRepo.getSnapshot()
-            db.collection("users").document(uid)
-                .collection("preferences").document("studio")
-                .set(
-                    mapOf(
-                        "themeMode" to prefs.themeMode.name,
-                        "defaultUnitSystem" to prefs.defaultUnitSystem.name,
-                        "defaultWastePct" to prefs.defaultWastePct,
-                    ),
-                    SetOptions.merge(),
-                )
-                .await()
+            pushPreferences(db, uid)
 
             val now = System.currentTimeMillis()
             prefsRepo.setLastSyncedEpochMs(now)
@@ -239,6 +174,86 @@ class CloudSyncRepository(
                 )
             }
         }
+    }
+
+    private suspend fun pushLocalPours(
+        db: FirebaseFirestore,
+        uid: String,
+        pours: List<SavedPourRecord>,
+    ) {
+        pours.forEach { pour ->
+            val payload = mapOf(
+                "id" to pour.id,
+                "title" to pour.title,
+                "geometry" to pour.geometry.name,
+                "resinSystemId" to pour.resinSystemId,
+                "resinSystemName" to pour.resinSystemName,
+                "totalVolumeCm3" to pour.totalVolumeCm3,
+                "totalGrams" to pour.totalGrams,
+                "partAGrams" to pour.partAGrams,
+                "partBGrams" to pour.partBGrams,
+                "layerCount" to pour.layerCount,
+                "depthMm" to pour.depthMm,
+                "wasteMarginPct" to pour.wasteMarginPct,
+                "totalCostUsd" to pour.totalCostUsd,
+                "createdAtEpochMs" to pour.createdAtEpochMs,
+                "notes" to pour.notes,
+            )
+            db.collection("users").document(uid)
+                .collection("records").document("resin_pours")
+                .collection("items").document(pour.id)
+                .set(payload, SetOptions.merge())
+                .await()
+        }
+    }
+
+    private suspend fun pullRemotePours(db: FirebaseFirestore, uid: String): List<SavedPourRecord> {
+        val snapshot = db.collection("users").document(uid)
+            .collection("records").document("resin_pours")
+            .collection("items")
+            .get()
+            .await()
+        return snapshot.documents.mapNotNull(::docToPourRecord)
+    }
+
+    private fun docToPourRecord(doc: DocumentSnapshot): SavedPourRecord? {
+        val title = doc.getString("title") ?: return null
+        val geometry = runCatching {
+            MoldGeometry.valueOf(doc.getString("geometry") ?: "RIVER_CHANNEL")
+        }.getOrDefault(MoldGeometry.RIVER_CHANNEL)
+
+        return SavedPourRecord(
+            id = doc.id,
+            title = title,
+            geometry = geometry,
+            resinSystemId = doc.getString("resinSystemId") ?: "sys_deep_pour_2_1",
+            resinSystemName = doc.getString("resinSystemName") ?: "Deep Pour River 2:1",
+            totalVolumeCm3 = doc.getDouble("totalVolumeCm3") ?: 0.0,
+            totalGrams = doc.getDouble("totalGrams") ?: 0.0,
+            partAGrams = doc.getDouble("partAGrams") ?: 0.0,
+            partBGrams = doc.getDouble("partBGrams") ?: 0.0,
+            layerCount = (doc.getLong("layerCount") ?: 1L).toInt(),
+            depthMm = doc.getDouble("depthMm") ?: 0.0,
+            wasteMarginPct = doc.getDouble("wasteMarginPct") ?: 8.0,
+            totalCostUsd = doc.getDouble("totalCostUsd") ?: 0.0,
+            createdAtEpochMs = doc.getLong("createdAtEpochMs") ?: System.currentTimeMillis(),
+            notes = doc.getString("notes") ?: "",
+        )
+    }
+
+    private suspend fun pushPreferences(db: FirebaseFirestore, uid: String) {
+        val prefs = prefsRepo.getSnapshot()
+        db.collection("users").document(uid)
+            .collection("preferences").document("studio")
+            .set(
+                mapOf(
+                    "themeMode" to prefs.themeMode.name,
+                    "defaultUnitSystem" to prefs.defaultUnitSystem.name,
+                    "defaultWastePct" to prefs.defaultWastePct,
+                ),
+                SetOptions.merge(),
+            )
+            .await()
     }
 
     suspend fun saveAiEstimateHistory(estimate: SlabPhotoEstimate) {
