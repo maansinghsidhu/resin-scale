@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Desbloqueo de Taller de Por Vida</string>
     <string name="plan_lifetime_price">$49.99 pago único</string>
     <string name="billing_subscribe_cta">Continuar con el Plan</string>
+    <string name="billing_subscription_disclosure">Las suscripciones se renuevan automáticamente a menos que se cancelen al menos 24 horas antes del final del período actual en la Configuración de Google Play. De por vida es una compra única.</string>
     <string name="billing_restore">Restaurar Compras</string>
     <string name="billing_pending_msg">Compra pendiente de confirmación de Play…</string>
     <string name="billing_preview_switch">Vista Previa Nivel Pro (Modo Prueba)</string>

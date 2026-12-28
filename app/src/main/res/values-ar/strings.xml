@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">فتح الورشة مدى الحياة</string>
     <string name="plan_lifetime_price">$49.99 مرة واحدة</string>
     <string name="billing_subscribe_cta">المتابعة مع الخطة</string>
+    <string name="billing_subscription_disclosure">تلقائياً ما لم يتم إلغاؤها قبل 24 ساعة على الأقل من نهاية الفترة الحالية في إعدادات Google Play. الإصدار الدائم هو عملية شراء لمرة واحدة.</string>
     <string name="billing_restore">استعادة المشتريات</string>
     <string name="billing_pending_msg">الشراء في انتظار تأكيد Google Play…</string>
     <string name="billing_preview_switch">معاينة مستوى Pro (وضع عدم الاتصال/الاختبار)</string>

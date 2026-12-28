@@ -49,6 +49,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -116,6 +117,9 @@ fun CatalystScreen(
                     Text(
                         text = stringResource(R.string.scale_tare_title),
                         style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
@@ -300,7 +304,9 @@ fun CatalystScreen(
                         textStyle = MonoNumericSmall,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("input_mica_dose"),
                     )
                     OutlinedTextField(
                         value = state.fields.alcoholDropsText,
@@ -309,7 +315,9 @@ fun CatalystScreen(
                         textStyle = MonoNumericSmall,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("input_alcohol_drops"),
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -320,7 +328,9 @@ fun CatalystScreen(
                         textStyle = MonoNumericSmall,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("input_resin_cost_kg"),
                     )
                     OutlinedTextField(
                         value = state.fields.pigmentFixedCostText,
@@ -329,18 +339,21 @@ fun CatalystScreen(
                         textStyle = MonoNumericSmall,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("input_pigment_fixed_cost"),
                     )
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
                         text = "${stringResource(R.string.cost_total_batch)}: ${
                             String.format(Locale.US, "$%.2f", state.result.totalBatchCostUsd)
                         }",
                         style = MonoNumericMedium,
+                        modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = "${stringResource(R.string.cost_per_layer)}: ${

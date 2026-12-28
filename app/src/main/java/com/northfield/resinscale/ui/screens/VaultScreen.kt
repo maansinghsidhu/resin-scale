@@ -1,5 +1,6 @@
 package com.northfield.resinscale.ui.screens
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -34,12 +35,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -62,18 +62,18 @@ fun VaultScreen(
     onSelectSystem: (ResinSystem) -> Unit,
     onLoadMold: (SavedMoldPreset) -> Unit,
     onSaveCurrentMold: (String) -> Unit,
-    onExportJsonBackup: () -> String,
-    onImportJsonBackup: (ByteArray) -> Unit,
+    onExportJsonBackupUri: (Uri) -> Unit,
+    onImportJsonBackupUri: (Uri) -> Unit,
     onGoToPourLab: () -> Unit,
     onRequirePro: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    var selectedTab by remember { mutableIntStateOf(0) }
-    var searchQuery by remember { mutableStateOf("") }
-    var pendingDelete by remember { mutableStateOf<SavedPourRecord?>(null) }
-    var showAddMoldDialog by remember { mutableStateOf(false) }
-    var newMoldName by remember { mutableStateOf("") }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var pendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    var showAddMoldDialog by rememberSaveable { mutableStateOf(false) }
+    var newMoldName by rememberSaveable { mutableStateOf("") }
+    val pendingDelete = state.savedPours.firstOrNull { it.id == pendingDeleteId }
 
     val proLockedMsg = stringResource(R.string.pro_locked_message)
 
@@ -81,11 +81,7 @@ fun VaultScreen(
         contract = ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
         if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(onExportJsonBackup().toByteArray(Charsets.UTF_8))
-                }
-            }
+            onExportJsonBackupUri(uri)
         }
     }
 
@@ -93,12 +89,7 @@ fun VaultScreen(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            val bytes = runCatching {
-                context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            }.getOrNull()
-            if (bytes != null) {
-                onImportJsonBackup(bytes)
-            }
+            onImportJsonBackupUri(uri)
         }
     }
 
@@ -184,7 +175,8 @@ fun VaultScreen(
             when (selectedTab) {
                 0 -> {
                     val filtered = state.savedPours.filter {
-                        query.isEmpty() || it.title.lowercase(Locale.US).contains(query) ||
+                        query.isEmpty() ||
+                            it.title.lowercase(Locale.US).contains(query) ||
                             it.resinSystemName.lowercase(Locale.US).contains(query)
                     }
                     if (filtered.isEmpty()) {
@@ -254,10 +246,16 @@ fun VaultScreen(
                                         )
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        TextButton(onClick = { onLoadPour(pour) }) {
+                                        TextButton(
+                                            onClick = { onLoadPour(pour) },
+                                            modifier = Modifier.testTag("vault_load_pour_${pour.id}"),
+                                        ) {
                                             Text(stringResource(R.string.vault_load_pour))
                                         }
-                                        IconButton(onClick = { pendingDelete = pour }) {
+                                        IconButton(
+                                            onClick = { pendingDeleteId = pour.id },
+                                            modifier = Modifier.testTag("vault_delete_pour_${pour.id}"),
+                                        ) {
                                             Icon(
                                                 Icons.Rounded.Delete,
                                                 contentDescription = stringResource(R.string.vault_delete_pour),
@@ -275,13 +273,17 @@ fun VaultScreen(
                         ) {
                             OutlinedButton(
                                 onClick = { exportBackupLauncher.launch("resinscale_vault_backup.json") },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("vault_backup_export"),
                             ) {
                                 Text(stringResource(R.string.vault_backup_export))
                             }
                             OutlinedButton(
                                 onClick = { importBackupLauncher.launch(arrayOf("application/json")) },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("vault_backup_import"),
                             ) {
                                 Text(stringResource(R.string.vault_backup_import))
                             }
@@ -290,7 +292,8 @@ fun VaultScreen(
                 }
                 1 -> {
                     val filteredSystems = state.resinSystems.filter {
-                        query.isEmpty() || it.name.lowercase(Locale.US).contains(query) ||
+                        query.isEmpty() ||
+                            it.name.lowercase(Locale.US).contains(query) ||
                             it.brand.lowercase(Locale.US).contains(query)
                     }
                     items(filteredSystems, key = { it.id }) { sys ->
@@ -396,7 +399,7 @@ fun VaultScreen(
 
     pendingDelete?.let { record ->
         AlertDialog(
-            onDismissRequest = { pendingDelete = null },
+            onDismissRequest = { pendingDeleteId = null },
             title = {
                 Text(
                     text = stringResource(R.string.vault_confirm_delete_title),
@@ -410,7 +413,7 @@ fun VaultScreen(
                 Button(
                     onClick = {
                         onDeletePour(record.id)
-                        pendingDelete = null
+                        pendingDeleteId = null
                     },
                     modifier = Modifier
                         .semantics { testTagsAsResourceId = true }
@@ -420,7 +423,12 @@ fun VaultScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) {
+                TextButton(
+                    onClick = { pendingDeleteId = null },
+                    modifier = Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("cancel_delete_button"),
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             },
@@ -460,7 +468,12 @@ fun VaultScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showAddMoldDialog = false }) {
+                TextButton(
+                    onClick = { showAddMoldDialog = false },
+                    modifier = Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("cancel_new_mold_button"),
+                ) {
                     Text(stringResource(R.string.action_cancel))
                 }
             },

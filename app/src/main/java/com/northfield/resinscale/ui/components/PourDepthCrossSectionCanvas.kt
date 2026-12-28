@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.resinscale.R
 import com.northfield.resinscale.domain.engine.ResinCalculatorEngine
@@ -64,7 +65,7 @@ fun PourDepthCrossSectionCanvas(
     onAutoSplitLayers: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val isDark = isSystemInDarkTheme()
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val haptic = LocalHapticFeedback.current
     val riskColor = when (result.exothermRisk) {
         ExothermRiskLevel.SAFE -> if (isDark) ExothermSafeDark else ExothermSafeLight
@@ -119,13 +120,15 @@ fun PourDepthCrossSectionCanvas(
                 }
                 Surface(
                     shape = RoundedCornerShape(999.dp),
-                    color = riskColor.copy(alpha = 0.16f),
+                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
                     modifier = Modifier.testTag("exotherm_badge"),
                 ) {
                     Text(
                         text = riskLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = riskColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                     )
                 }
@@ -325,7 +328,7 @@ fun PourDepthCrossSectionCanvas(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.canvas_max_ceiling, maxCeilingStr),
                         style = MonoNumericSmall,

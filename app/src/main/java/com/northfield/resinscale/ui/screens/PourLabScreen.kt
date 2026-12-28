@@ -1,12 +1,9 @@
 package com.northfield.resinscale.ui.screens
 
-import android.graphics.ImageDecoder
-import android.os.Build
-import android.provider.MediaStore
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -44,7 +41,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -75,12 +71,12 @@ fun PourLabScreen(
     onAutoSplitLayers: () -> Unit,
     onSavePour: () -> Unit,
     onOpenCatalyst: () -> Unit,
-    onAnalyzeSlabPhoto: (android.graphics.Bitmap?) -> Unit,
+    onAnalyzeSlabPhoto: () -> Unit,
+    onAnalyzeSlabPhotoUri: (Uri) -> Unit,
     onApplySlabEstimate: () -> Unit,
     onRequirePro: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val unitSystem = state.input.unitSystem
     val linearUnit = if (unitSystem == UnitSystem.IMPERIAL) {
         stringResource(R.string.unit_in)
@@ -102,16 +98,7 @@ fun PourLabScreen(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
         if (uri != null) {
-            val bmp = runCatching {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                    val src = ImageDecoder.createSource(context.contentResolver, uri)
-                    ImageDecoder.decodeBitmap(src)
-                } else {
-                    @Suppress("DEPRECATION")
-                    MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-                }
-            }.getOrNull()
-            onAnalyzeSlabPhoto(bmp)
+            onAnalyzeSlabPhotoUri(uri)
         }
     }
 
@@ -172,11 +159,10 @@ fun PourLabScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 state.resinSystems.forEach { sys ->
                     FilterChip(
@@ -296,7 +282,11 @@ fun PourLabScreen(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.save_to_vault), maxLines = 1)
+                        Text(
+                            text = stringResource(R.string.save_to_vault),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                     Button(
                         onClick = onOpenCatalyst,
@@ -310,7 +300,11 @@ fun PourLabScreen(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.open_catalyst_lab), maxLines = 1)
+                        Text(
+                            text = stringResource(R.string.open_catalyst_lab),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -590,13 +584,17 @@ fun PourLabScreen(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = stringResource(R.string.ai_pick_photo), maxLines = 1)
+                        Text(
+                            text = stringResource(R.string.ai_pick_photo),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
 
                     Button(
                         onClick = {
                             if (state.entitlement.isPro) {
-                                onAnalyzeSlabPhoto(null)
+                                onAnalyzeSlabPhoto()
                             } else {
                                 onRequirePro(proLockedMsg)
                             }
@@ -606,7 +604,11 @@ fun PourLabScreen(
                             .weight(1f)
                             .testTag("ai_sample_analyze_button"),
                     ) {
-                        Text(text = stringResource(R.string.ai_run_sample), maxLines = 1)
+                        Text(
+                            text = stringResource(R.string.ai_run_sample),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
 
@@ -697,12 +699,14 @@ private fun MetricBox(
                 style = MonoNumericMedium,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subValue,
                 style = MonoNumericSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

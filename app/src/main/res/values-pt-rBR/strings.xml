@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Desbloqueio Vitalício da Oficina</string>
     <string name="plan_lifetime_price">$49.99 único</string>
     <string name="billing_subscribe_cta">Continuar com o Plano</string>
+    <string name="billing_subscription_disclosure">As assinaturas são renovadas automaticamente, a menos que sejam canceladas pelo menos 24 horas antes do final do período atual nas Configurações do Google Play. O acesso vitalício é uma compra única.</string>
     <string name="billing_restore">Restaurar Compras</string>
     <string name="billing_pending_msg">Compra pendente de confirmação da Play…</string>
     <string name="billing_preview_switch">Pré-visualizar Nível Pro (Modo Teste)</string>

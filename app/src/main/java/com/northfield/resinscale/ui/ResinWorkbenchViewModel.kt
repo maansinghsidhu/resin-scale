@@ -4,9 +4,15 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.ImageDecoder
+import android.net.Uri
+import android.os.Build
+import android.provider.MediaStore
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.resinscale.BuildConfig
 import com.northfield.resinscale.ResinScaleApp
 import com.northfield.resinscale.data.local.MoldPresetEntity
 import com.northfield.resinscale.data.local.ResinPourEntity
@@ -37,6 +43,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.Locale
 import java.util.UUID
@@ -60,6 +69,7 @@ enum class PourNumericField {
     SHOP_TEMP,
 }
 
+@Serializable
 data class PourInputFields(
     val projectTitle: String = "Walnut River Dining Pour",
     val lengthText: String = "48.0",
@@ -101,6 +111,7 @@ data class ResinWorkbenchUiState(
 
 class ResinWorkbenchViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
     private val app = application as ResinScaleApp
     private val db = app.database
@@ -109,8 +120,10 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
     private val slabAnalyzer = app.slabAnalyzerRepository
     private val cloudSync = app.cloudSyncRepository
     private val timerController = app.timerController
+    private val stateJson = Json { ignoreUnknownKeys = true }
+    private var appliedInitialPrefs = false
 
-    private val _uiState = MutableStateFlow(ResinWorkbenchUiState())
+    private val _uiState = MutableStateFlow(restoreInitialState())
     val uiState: StateFlow<ResinWorkbenchUiState> = _uiState.asStateFlow()
 
     init {
@@ -132,8 +145,30 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
                     prefs = prefs,
                 )
             }.collect { bundle ->
+                val applyPrefsUnit = !appliedInitialPrefs && !savedStateHandle.contains(KEY_INPUT_JSON)
+                appliedInitialPrefs = true
                 _uiState.update { current ->
+                    val nextInput = if (applyPrefsUnit &&
+                        bundle.prefs.defaultUnitSystem != current.input.unitSystem
+                    ) {
+                        current.input.copy(unitSystem = bundle.prefs.defaultUnitSystem)
+                    } else {
+                        current.input
+                    }
+                    val nextFields = if (nextInput != current.input) {
+                        formatFieldsForUnit(nextInput, current.fields)
+                    } else {
+                        current.fields
+                    }
+                    val nextResult = if (nextInput != current.input) {
+                        ResinCalculatorEngine.calculate(nextInput)
+                    } else {
+                        current.result
+                    }
                     current.copy(
+                        input = nextInput,
+                        fields = nextFields,
+                        result = nextResult,
                         savedPours = bundle.pours,
                         resinSystems = bundle.systems,
                         moldPresets = bundle.molds,
@@ -164,6 +199,7 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
     }
 
     fun selectStation(station: WorkbenchStation) {
+        savedStateHandle[KEY_STATION] = station.name
         _uiState.update { it.copy(activeStation = station) }
     }
 
@@ -176,10 +212,12 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
     }
 
     fun openPaywall(reason: String? = null) {
+        savedStateHandle[KEY_PAYWALL] = true
         _uiState.update { it.copy(showPaywallSheet = true, paywallReason = reason) }
     }
 
     fun dismissPaywall() {
+        savedStateHandle[KEY_PAYWALL] = false
         _uiState.update { it.copy(showPaywallSheet = false, paywallReason = null) }
     }
 
@@ -317,6 +355,22 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
             resinSystem = current.input.resinSystem.copy(costPerKgUsd = costPerKg),
         )
         recalculate(nextInput, nextFields)
+    }
+
+    fun analyzeSlabPhotoUri(uri: Uri) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isAnalyzingSlab = true) }
+            val bitmap = withContext(Dispatchers.IO) { decodeScaledBitmap(uri) }
+            val scaleIn = ResinCalculatorEngine.mmToInches(_uiState.value.input.lengthMm).coerceAtLeast(24.0)
+            val estimate = slabAnalyzer.analyzeSlabPhoto(bitmap, scaleIn)
+            _uiState.update {
+                it.copy(
+                    isAnalyzingSlab = false,
+                    slabEstimate = estimate,
+                )
+            }
+            cloudSync.saveAiEstimateHistory(estimate)
+        }
     }
 
     fun analyzeSlabPhoto(bitmap: Bitmap?) {
@@ -471,10 +525,31 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
         PourExporter.writeBrandedPdfQuote(context, _uiState.value.input, _uiState.value.result)
     }
 
-    fun exportVaultBackupJson(): String = PourExporter.exportVaultJson(_uiState.value.savedPours)
-
-    fun importVaultBackupJson(bytes: ByteArray) {
+    fun exportVaultBackupToUri(uri: Uri) {
         viewModelScope.launch {
+            val payload = PourExporter.exportVaultJson(_uiState.value.savedPours)
+            val ok = withContext(Dispatchers.IO) {
+                runCatching {
+                    app.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(payload.toByteArray(Charsets.UTF_8))
+                    }
+                }.isSuccess
+            }
+            showMessage(if (ok) "Exported Vault backup" else "Could not write backup file")
+        }
+    }
+
+    fun importVaultBackupFromUri(uri: Uri) {
+        viewModelScope.launch {
+            val bytes = withContext(Dispatchers.IO) {
+                runCatching {
+                    app.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                }.getOrNull()
+            }
+            if (bytes == null) {
+                showMessage("Could not read backup file")
+                return@launch
+            }
             val parsed = withContext(Dispatchers.IO) { PourExporter.parseVaultJson(bytes) }
             parsed.onSuccess { records ->
                 withContext(Dispatchers.IO) {
@@ -496,6 +571,7 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
     }
 
     fun togglePreviewPro(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         billingManager.setPreviewPro(enabled)
         viewModelScope.launch { prefsRepo.setPreviewProEnabled(enabled) }
     }
@@ -538,6 +614,8 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
 
     private fun recalculate(input: PourCalculationInput, fields: PourInputFields) {
         val result = ResinCalculatorEngine.calculate(input)
+        savedStateHandle[KEY_INPUT_JSON] = stateJson.encodeToString(input)
+        savedStateHandle[KEY_FIELDS_JSON] = stateJson.encodeToString(fields)
         _uiState.update {
             it.copy(
                 input = input,
@@ -545,6 +623,60 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
                 result = result,
             )
         }
+    }
+
+    private fun restoreInitialState(): ResinWorkbenchUiState {
+        val station = savedStateHandle.get<String>(KEY_STATION)?.let {
+            runCatching { WorkbenchStation.valueOf(it) }.getOrNull()
+        } ?: WorkbenchStation.POUR_LAB
+        val restoredInput = savedStateHandle.get<String>(KEY_INPUT_JSON)?.let {
+            runCatching { stateJson.decodeFromString<PourCalculationInput>(it) }.getOrNull()
+        } ?: PourCalculationInput(resinSystem = ResinCatalog.builtInSystems[1])
+        val restoredFields = savedStateHandle.get<String>(KEY_FIELDS_JSON)?.let {
+            runCatching { stateJson.decodeFromString<PourInputFields>(it) }.getOrNull()
+        } ?: PourInputFields()
+        val paywall = savedStateHandle.get<Boolean>(KEY_PAYWALL) ?: false
+        return ResinWorkbenchUiState(
+            activeStation = station,
+            input = restoredInput,
+            fields = restoredFields,
+            result = ResinCalculatorEngine.calculate(restoredInput),
+            showPaywallSheet = paywall,
+        )
+    }
+
+    private fun decodeScaledBitmap(uri: Uri): Bitmap? = runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val src = ImageDecoder.createSource(app.contentResolver, uri)
+            ImageDecoder.decodeBitmap(src) { decoder, info, _ ->
+                val maxSide = maxOf(info.size.width, info.size.height)
+                if (maxSide > 1280) {
+                    decoder.setTargetSampleSize((maxSide / 1280).coerceAtLeast(2))
+                }
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            val raw = MediaStore.Images.Media.getBitmap(app.contentResolver, uri)
+            val maxSide = maxOf(raw.width, raw.height)
+            if (maxSide > 1280) {
+                val scale = 1280f / maxSide
+                Bitmap.createScaledBitmap(
+                    raw,
+                    (raw.width * scale).toInt().coerceAtLeast(1),
+                    (raw.height * scale).toInt().coerceAtLeast(1),
+                    true,
+                )
+            } else {
+                raw
+            }
+        }
+    }.getOrNull()
+
+    companion object {
+        private const val KEY_STATION = "wb_station"
+        private const val KEY_INPUT_JSON = "wb_input_json"
+        private const val KEY_FIELDS_JSON = "wb_fields_json"
+        private const val KEY_PAYWALL = "wb_paywall"
     }
 
     private fun toMm(value: Double, unitSystem: UnitSystem): Double {

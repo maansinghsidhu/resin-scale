@@ -150,6 +150,7 @@
     <string name="plan_lifetime_title">Lebenslange Werkstatt-Freischaltung</string>
     <string name="plan_lifetime_price">$49.99 einmalig</string>
     <string name="billing_subscribe_cta">Mit Plan fortfahren</string>
+    <string name="billing_subscription_disclosure">Abonnements verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor dem Ende des aktuellen Zeitraums in den Google Play-Einstellungen gekündigt werden. Lifetime ist ein einmaliger Kauf.</string>
     <string name="billing_restore">Käufe wiederherstellen</string>
     <string name="billing_pending_msg">Kauf wartet auf Play-Bestätigung…</string>
     <string name="billing_preview_switch">Pro-Stufe vorschauen (Offline/Testmodus)</string>
