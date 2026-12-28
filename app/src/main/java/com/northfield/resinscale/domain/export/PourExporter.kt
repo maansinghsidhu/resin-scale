@@ -165,164 +165,6 @@ object PourExporter {
         return file
     }
 
-    private data class PdfPaints(
-        val header: Paint,
-        val accent: Paint,
-        val title: Paint,
-        val subtitle: Paint,
-        val section: Paint,
-        val body: Paint,
-        val mono: Paint,
-    )
-
-    private fun createPdfPaints(): PdfPaints = PdfPaints(
-        header = Paint().apply {
-            color = Color.rgb(14, 124, 134)
-            style = Paint.Style.FILL
-        },
-        accent = Paint().apply {
-            color = Color.rgb(212, 140, 42)
-            style = Paint.Style.FILL
-        },
-        title = Paint().apply {
-            color = Color.WHITE
-            textSize = 20f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            isAntiAlias = true
-        },
-        subtitle = Paint().apply {
-            color = Color.rgb(230, 245, 247)
-            textSize = 11f
-            isAntiAlias = true
-        },
-        section = Paint().apply {
-            color = Color.rgb(17, 24, 28)
-            textSize = 13f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            isAntiAlias = true
-        },
-        body = Paint().apply {
-            color = Color.rgb(42, 54, 60)
-            textSize = 11f
-            isAntiAlias = true
-        },
-        mono = Paint().apply {
-            color = Color.rgb(17, 24, 28)
-            textSize = 10.5f
-            typeface = Typeface.MONOSPACE
-            isAntiAlias = true
-        },
-    )
-
-    private fun drawPdfHeader(
-        canvas: android.graphics.Canvas,
-        projectTitle: String,
-        paints: PdfPaints,
-    ) {
-        canvas.drawRect(0f, 0f, 595f, 88f, paints.header)
-        canvas.drawRect(0f, 88f, 595f, 94f, paints.accent)
-        canvas.drawText("ResinScale Studio — Pour Quote & Schedule", 36f, 42f, paints.title)
-        canvas.drawText("Project: $projectTitle", 36f, 66f, paints.subtitle)
-    }
-
-    private fun drawPdfSpecs(
-        canvas: android.graphics.Canvas,
-        input: PourCalculationInput,
-        result: PourCalculationResult,
-        paints: PdfPaints,
-        startY: Float,
-    ): Float {
-        var y = startY
-        canvas.drawText("1. Resin System & Geometry Specification", 36f, y, paints.section)
-        y += 22f
-        val specLines = listOf(
-            "Resin System: ${input.resinSystem.name} (${input.resinSystem.brand})",
-            "Mix Ratio: ${input.resinSystem.ratioType.displayRatio} | " +
-                "SG A=${input.resinSystem.partASpecificGravity} B=${input.resinSystem.partBSpecificGravity}",
-            "Mold: ${input.geometry.name} | Wood: ${input.woodDisplacementPct.toInt()}% | " +
-                "Waste: ${input.wasteMarginPct.toInt()}%",
-            String.format(
-                Locale.US,
-                "Total Epoxy: %.1f fl oz (%.0f mL / %.0f g)",
-                result.totalFluidOunces,
-                result.grossVolumeCm3,
-                result.totalGrams,
-            ),
-            String.format(
-                Locale.US,
-                "Scale Totals -> Part A: %.0f g | Part B: %.0f g | Pot Life: %d min",
-                result.partAGrams,
-                result.partBGrams,
-                result.tempAdjustedPotLifeMinutes,
-            ),
-        )
-        specLines.forEach { line ->
-            canvas.drawText(line, 36f, y, paints.body)
-            y += 18f
-        }
-        return y
-    }
-
-    private fun drawPdfLayerSchedule(
-        canvas: android.graphics.Canvas,
-        result: PourCalculationResult,
-        paints: PdfPaints,
-        startY: Float,
-    ): Float {
-        var y = startY
-        canvas.drawText("2. Multi-Layer Pour & Thermal Safety Schedule", 36f, y, paints.section)
-        y += 20f
-        val exothermLine = String.format(
-            Locale.US,
-            "Exotherm Status: %s (Pass %.1f mm vs Limit %.1f mm)",
-            result.exothermRisk.name,
-            result.passDepthMm,
-            result.effectiveMaxDepthMm,
-        )
-        canvas.drawText(exothermLine, 36f, y, paints.body)
-        y += 22f
-        canvas.drawText("Layer   Depth(mm)   Vol(cm3)   Part A(g)   Part B(g)   Cure Wait", 36f, y, paints.mono)
-        y += 16f
-        result.layers.take(15).forEach { layer ->
-            val row = String.format(
-                Locale.US,
-                "L%-6d %-11.1f %-10.0f %-11.0f %-11.0f %dh",
-                layer.layerNumber,
-                layer.thicknessMm,
-                layer.volumeCm3,
-                layer.partAGrams,
-                layer.partBGrams,
-                layer.cureWaitHours,
-            )
-            canvas.drawText(row, 36f, y, paints.mono)
-            y += 16f
-        }
-        return y
-    }
-
-    private fun drawPdfCosts(
-        canvas: android.graphics.Canvas,
-        result: PourCalculationResult,
-        paints: PdfPaints,
-        startY: Float,
-    ) {
-        var y = startY
-        canvas.drawText("3. Material Costing (COGS)", 36f, y, paints.section)
-        y += 20f
-        canvas.drawText(
-            String.format(
-                Locale.US,
-                "Resin Cost: $%.2f | Pigment & Prep: $%.2f | Total Batch Cost: $%.2f",
-                result.resinCostUsd,
-                result.totalBatchCostUsd - result.resinCostUsd,
-                result.totalBatchCostUsd,
-            ),
-            36f,
-            y,
-            paints.body,
-        )
-    }
-
     fun exportVaultJson(pours: List<SavedPourRecord>): String {
         val payload = VaultBackupPayload(
             exportedAtEpochMs = System.currentTimeMillis(),
@@ -343,4 +185,162 @@ object PourExporter {
             payload.pours
         }
     }
+}
+
+private data class PdfPaints(
+    val header: Paint,
+    val accent: Paint,
+    val title: Paint,
+    val subtitle: Paint,
+    val section: Paint,
+    val body: Paint,
+    val mono: Paint,
+)
+
+private fun createPdfPaints(): PdfPaints = PdfPaints(
+    header = Paint().apply {
+        color = Color.rgb(14, 124, 134)
+        style = Paint.Style.FILL
+    },
+    accent = Paint().apply {
+        color = Color.rgb(212, 140, 42)
+        style = Paint.Style.FILL
+    },
+    title = Paint().apply {
+        color = Color.WHITE
+        textSize = 20f
+        typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        isAntiAlias = true
+    },
+    subtitle = Paint().apply {
+        color = Color.rgb(230, 245, 247)
+        textSize = 11f
+        isAntiAlias = true
+    },
+    section = Paint().apply {
+        color = Color.rgb(17, 24, 28)
+        textSize = 13f
+        typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+        isAntiAlias = true
+    },
+    body = Paint().apply {
+        color = Color.rgb(42, 54, 60)
+        textSize = 11f
+        isAntiAlias = true
+    },
+    mono = Paint().apply {
+        color = Color.rgb(17, 24, 28)
+        textSize = 10.5f
+        typeface = Typeface.MONOSPACE
+        isAntiAlias = true
+    },
+)
+
+private fun drawPdfHeader(
+    canvas: android.graphics.Canvas,
+    projectTitle: String,
+    paints: PdfPaints,
+) {
+    canvas.drawRect(0f, 0f, 595f, 88f, paints.header)
+    canvas.drawRect(0f, 88f, 595f, 94f, paints.accent)
+    canvas.drawText("ResinScale Studio — Pour Quote & Schedule", 36f, 42f, paints.title)
+    canvas.drawText("Project: $projectTitle", 36f, 66f, paints.subtitle)
+}
+
+private fun drawPdfSpecs(
+    canvas: android.graphics.Canvas,
+    input: PourCalculationInput,
+    result: PourCalculationResult,
+    paints: PdfPaints,
+    startY: Float,
+): Float {
+    var y = startY
+    canvas.drawText("1. Resin System & Geometry Specification", 36f, y, paints.section)
+    y += 22f
+    val specLines = listOf(
+        "Resin System: ${input.resinSystem.name} (${input.resinSystem.brand})",
+        "Mix Ratio: ${input.resinSystem.ratioType.displayRatio} | " +
+            "SG A=${input.resinSystem.partASpecificGravity} B=${input.resinSystem.partBSpecificGravity}",
+        "Mold: ${input.geometry.name} | Wood: ${input.woodDisplacementPct.toInt()}% | " +
+            "Waste: ${input.wasteMarginPct.toInt()}%",
+        String.format(
+            Locale.US,
+            "Total Epoxy: %.1f fl oz (%.0f mL / %.0f g)",
+            result.totalFluidOunces,
+            result.grossVolumeCm3,
+            result.totalGrams,
+        ),
+        String.format(
+            Locale.US,
+            "Scale Totals -> Part A: %.0f g | Part B: %.0f g | Pot Life: %d min",
+            result.partAGrams,
+            result.partBGrams,
+            result.tempAdjustedPotLifeMinutes,
+        ),
+    )
+    specLines.forEach { line ->
+        canvas.drawText(line, 36f, y, paints.body)
+        y += 18f
+    }
+    return y
+}
+
+private fun drawPdfLayerSchedule(
+    canvas: android.graphics.Canvas,
+    result: PourCalculationResult,
+    paints: PdfPaints,
+    startY: Float,
+): Float {
+    var y = startY
+    canvas.drawText("2. Multi-Layer Pour & Thermal Safety Schedule", 36f, y, paints.section)
+    y += 20f
+    val exothermLine = String.format(
+        Locale.US,
+        "Exotherm Status: %s (Pass %.1f mm vs Limit %.1f mm)",
+        result.exothermRisk.name,
+        result.passDepthMm,
+        result.effectiveMaxDepthMm,
+    )
+    canvas.drawText(exothermLine, 36f, y, paints.body)
+    y += 22f
+    canvas.drawText("Layer   Depth(mm)   Vol(cm3)   Part A(g)   Part B(g)   Cure Wait", 36f, y, paints.mono)
+    y += 16f
+    result.layers.take(15).forEach { layer ->
+        val row = String.format(
+            Locale.US,
+            "L%-6d %-11.1f %-10.0f %-11.0f %-11.0f %dh",
+            layer.layerNumber,
+            layer.thicknessMm,
+            layer.volumeCm3,
+            layer.partAGrams,
+            layer.partBGrams,
+            layer.cureWaitHours,
+        )
+        canvas.drawText(row, 36f, y, paints.mono)
+        y += 16f
+    }
+    return y
+}
+
+private fun drawPdfCosts(
+    canvas: android.graphics.Canvas,
+    result: PourCalculationResult,
+    paints: PdfPaints,
+    startY: Float,
+) {
+    var y = startY
+    canvas.drawText("3. Material Costing (COGS)", 36f, y, paints.section)
+    y += 20f
+    canvas.drawText(
+        String.format(
+            Locale.US,
+            "Resin Cost: $%.2f | Pigment & Prep: $%.2f | Total Batch Cost: $%.2f",
+            result.resinCostUsd,
+            result.totalBatchCostUsd - result.resinCostUsd,
+            result.totalBatchCostUsd,
+        ),
+        36f,
+        y,
+        paints.body,
+    )
 }

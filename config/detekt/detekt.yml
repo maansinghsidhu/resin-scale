@@ -26,6 +26,7 @@ complexity:
   TooManyFunctions:
     thresholdInFiles: 30
     thresholdInClasses: 45
+    thresholdInObjects: 25
   CyclomaticComplexMethod:
     threshold: 18
     ignoreAnnotated: ["Composable"]

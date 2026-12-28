@@ -221,56 +221,54 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
         val current = _uiState.value
         val parsed = text.toDoubleOrNull()
         val unit = current.input.unitSystem
-        val nextInput = when (field) {
-            PourNumericField.LENGTH -> current.input.copy(
-                lengthMm = parsed?.let { toMm(it, unit) } ?: current.input.lengthMm,
-            )
-            PourNumericField.WIDTH_START -> current.input.copy(
-                widthStartMm = parsed?.let { toMm(it, unit) } ?: current.input.widthStartMm,
-            )
-            PourNumericField.WIDTH_END -> current.input.copy(
-                widthEndMm = parsed?.let { toMm(it, unit) } ?: current.input.widthEndMm,
-            )
-            PourNumericField.DEPTH -> current.input.copy(
-                depthMm = parsed?.let { toMm(it, unit) } ?: current.input.depthMm,
-            )
-            PourNumericField.DIAMETER -> current.input.copy(
-                diameterMm = parsed?.let { toMm(it, unit) } ?: current.input.diameterMm,
-            )
-            PourNumericField.POLYGON_AREA -> current.input.copy(
-                polygonAreaCm2 = parsed?.let {
-                    if (unit == UnitSystem.IMPERIAL) it * 6.4516 else it
-                } ?: current.input.polygonAreaCm2,
-            )
-            PourNumericField.WOOD_DISPLACEMENT -> current.input.copy(
-                woodDisplacementPct = parsed?.coerceIn(0.0, 95.0) ?: current.input.woodDisplacementPct,
-            )
-            PourNumericField.WASTE_MARGIN -> current.input.copy(
-                wasteMarginPct = parsed?.coerceIn(0.0, 50.0) ?: current.input.wasteMarginPct,
-            )
-            PourNumericField.SHOP_TEMP -> current.input.copy(
-                shopTempCelsius = parsed?.let {
-                    val tempC = if (unit == UnitSystem.IMPERIAL) {
-                        ResinCalculatorEngine.fahrenheitToCelsius(it)
-                    } else {
-                        it
-                    }
-                    tempC.coerceIn(5.0, 45.0)
-                } ?: current.input.shopTempCelsius,
-            )
+        val nextInput = if (parsed != null) {
+            applyParsedValue(current.input, field, parsed, unit)
+        } else {
+            current.input
         }
-        val nextFields = when (field) {
-            PourNumericField.LENGTH -> current.fields.copy(lengthText = text)
-            PourNumericField.WIDTH_START -> current.fields.copy(widthStartText = text)
-            PourNumericField.WIDTH_END -> current.fields.copy(widthEndText = text)
-            PourNumericField.DEPTH -> current.fields.copy(depthText = text)
-            PourNumericField.DIAMETER -> current.fields.copy(diameterText = text)
-            PourNumericField.POLYGON_AREA -> current.fields.copy(polygonAreaText = text)
-            PourNumericField.WOOD_DISPLACEMENT -> current.fields.copy(woodDisplacementText = text)
-            PourNumericField.WASTE_MARGIN -> current.fields.copy(wasteMarginText = text)
-            PourNumericField.SHOP_TEMP -> current.fields.copy(shopTempText = text)
-        }
+        val nextFields = applyFieldText(current.fields, field, text)
         recalculate(nextInput, nextFields)
+    }
+
+    private fun applyParsedValue(
+        input: PourCalculationInput,
+        field: PourNumericField,
+        value: Double,
+        unit: UnitSystem,
+    ): PourCalculationInput = when (field) {
+        PourNumericField.LENGTH -> input.copy(lengthMm = toMm(value, unit))
+        PourNumericField.WIDTH_START -> input.copy(widthStartMm = toMm(value, unit))
+        PourNumericField.WIDTH_END -> input.copy(widthEndMm = toMm(value, unit))
+        PourNumericField.DEPTH -> input.copy(depthMm = toMm(value, unit))
+        PourNumericField.DIAMETER -> input.copy(diameterMm = toMm(value, unit))
+        PourNumericField.POLYGON_AREA -> input.copy(
+            polygonAreaCm2 = if (unit == UnitSystem.IMPERIAL) value * 6.4516 else value,
+        )
+        PourNumericField.WOOD_DISPLACEMENT -> input.copy(woodDisplacementPct = value.coerceIn(0.0, 95.0))
+        PourNumericField.WASTE_MARGIN -> input.copy(wasteMarginPct = value.coerceIn(0.0, 50.0))
+        PourNumericField.SHOP_TEMP -> input.copy(
+            shopTempCelsius = (if (unit == UnitSystem.IMPERIAL) {
+                ResinCalculatorEngine.fahrenheitToCelsius(value)
+            } else {
+                value
+            }).coerceIn(5.0, 45.0),
+        )
+    }
+
+    private fun applyFieldText(
+        fields: PourInputFields,
+        field: PourNumericField,
+        text: String,
+    ): PourInputFields = when (field) {
+        PourNumericField.LENGTH -> fields.copy(lengthText = text)
+        PourNumericField.WIDTH_START -> fields.copy(widthStartText = text)
+        PourNumericField.WIDTH_END -> fields.copy(widthEndText = text)
+        PourNumericField.DEPTH -> fields.copy(depthText = text)
+        PourNumericField.DIAMETER -> fields.copy(diameterText = text)
+        PourNumericField.POLYGON_AREA -> fields.copy(polygonAreaText = text)
+        PourNumericField.WOOD_DISPLACEMENT -> fields.copy(woodDisplacementText = text)
+        PourNumericField.WASTE_MARGIN -> fields.copy(wasteMarginText = text)
+        PourNumericField.SHOP_TEMP -> fields.copy(shopTempText = text)
     }
 
     fun scrubDepthMm(depthMm: Double) {
