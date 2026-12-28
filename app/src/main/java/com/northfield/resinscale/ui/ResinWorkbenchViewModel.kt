@@ -246,13 +246,14 @@ class ResinWorkbenchViewModel @JvmOverloads constructor(
         )
         PourNumericField.WOOD_DISPLACEMENT -> input.copy(woodDisplacementPct = value.coerceIn(0.0, 95.0))
         PourNumericField.WASTE_MARGIN -> input.copy(wasteMarginPct = value.coerceIn(0.0, 50.0))
-        PourNumericField.SHOP_TEMP -> input.copy(
-            shopTempCelsius = (if (unit == UnitSystem.IMPERIAL) {
+        PourNumericField.SHOP_TEMP -> {
+            val rawTempC = if (unit == UnitSystem.IMPERIAL) {
                 ResinCalculatorEngine.fahrenheitToCelsius(value)
             } else {
                 value
-            }).coerceIn(5.0, 45.0),
-        )
+            }
+            input.copy(shopTempCelsius = rawTempC.coerceIn(5.0, 45.0))
+        }
     }
 
     private fun applyFieldText(
