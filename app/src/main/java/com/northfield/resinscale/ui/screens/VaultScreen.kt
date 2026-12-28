@@ -175,7 +175,8 @@ fun VaultScreen(
             when (selectedTab) {
                 0 -> {
                     val filtered = state.savedPours.filter {
-                        query.isEmpty() || it.title.lowercase(Locale.US).contains(query) ||
+                        query.isEmpty() ||
+                            it.title.lowercase(Locale.US).contains(query) ||
                             it.resinSystemName.lowercase(Locale.US).contains(query)
                     }
                     if (filtered.isEmpty()) {
@@ -291,7 +292,8 @@ fun VaultScreen(
                 }
                 1 -> {
                     val filteredSystems = state.resinSystems.filter {
-                        query.isEmpty() || it.name.lowercase(Locale.US).contains(query) ||
+                        query.isEmpty() ||
+                            it.name.lowercase(Locale.US).contains(query) ||
                             it.brand.lowercase(Locale.US).contains(query)
                     }
                     items(filteredSystems, key = { it.id }) { sys ->
