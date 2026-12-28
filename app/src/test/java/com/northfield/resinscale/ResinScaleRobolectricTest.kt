@@ -13,8 +13,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp-xxhdpi")
 class ResinScaleRobolectricTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
@@ -22,12 +24,12 @@ class ResinScaleRobolectricTest {
     @Test
     fun pourLab_coldStartsWithCanvasAndLiveCalculations() {
         composeRule.onNodeWithTag("pour_depth_canvas").assertIsDisplayed()
-        composeRule.onNodeWithTag("total_volume_readout").assertIsDisplayed()
-        composeRule.onNodeWithTag("part_a_readout").assertIsDisplayed()
-        composeRule.onNodeWithTag("part_b_readout").assertIsDisplayed()
-        composeRule.onNodeWithTag("unit_toggle_button").performClick()
+        composeRule.onNodeWithTag("total_volume_readout").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("part_a_readout").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("part_b_readout").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("unit_toggle_button").performScrollTo().performClick()
         composeRule.onNodeWithTag("geom_cylinder").performScrollTo().performClick()
-        composeRule.onNodeWithTag("total_volume_readout").assertIsDisplayed()
+        composeRule.onNodeWithTag("total_volume_readout").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -41,9 +43,10 @@ class ResinScaleRobolectricTest {
 
         // Open Catalyst Lab & start timer
         composeRule.onNodeWithTag("nav_catalyst").performClick()
-        composeRule.onNodeWithTag("scale_part_a_target").assertIsDisplayed()
+        composeRule.onNodeWithTag("scale_part_a_target").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("start_timer_button").performScrollTo().performClick()
-        composeRule.onNodeWithTag("pot_life_countdown_text").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("pot_life_countdown_text").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("timer_poured_button").performScrollTo().performClick()
 
         // Open Vault & verify saved pour + tabs
@@ -54,7 +57,8 @@ class ResinScaleRobolectricTest {
         // Open Studio & toggle Preview Pro
         composeRule.onNodeWithTag("nav_studio").performClick()
         composeRule.onNodeWithTag("preview_pro_switch").performScrollTo().performClick()
-        composeRule.onNodeWithTag("pro_active_badge").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("pro_active_badge").performScrollTo().assertIsDisplayed()
     }
 
     @Test

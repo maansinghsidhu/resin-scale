@@ -80,9 +80,7 @@ fun CatalystScreen(
     val scope = rememberCoroutineScope()
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
-    ) {
-        onStartTimer()
-    }
+    ) { }
 
     val proLockedMsg = stringResource(R.string.pro_locked_message)
 
@@ -257,6 +255,7 @@ fun CatalystScreen(
                 } else {
                     Button(
                         onClick = {
+                            onStartTimer()
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                 val granted = ContextCompat.checkSelfPermission(
                                     context,
@@ -264,11 +263,7 @@ fun CatalystScreen(
                                 ) == PackageManager.PERMISSION_GRANTED
                                 if (!granted) {
                                     notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                                } else {
-                                    onStartTimer()
                                 }
-                            } else {
-                                onStartTimer()
                             }
                         },
                         modifier = Modifier
